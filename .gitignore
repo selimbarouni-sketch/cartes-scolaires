@@ -1,0 +1,9 @@
+# Ne jamais publier les données des élèves
+*.csv
+*.pdf
+*.json
+*.xlsx
+*.jpg
+*.jpeg
+photos/
+!exemple.csv
