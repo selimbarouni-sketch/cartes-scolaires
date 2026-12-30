@@ -16,6 +16,12 @@ Application web pour créer des cartes d'élèves (format CR80) : éditeur de de
 « Enregistrer le design » crée un fichier sans données d’élèves.
 Échanger les sauvegardes par un support de l’établissement, jamais par ce dépôt.
 
+## Badges
+Le dossier `badges/` contient cantine, bus, externe, interne, sortieoui et sortienon. Pour les remplacer, garder les mêmes noms puis utiliser « Dossier badges ».
+
+## Installer sur le téléphone
+Ouvrir le site (GitHub Pages), puis Android : menu de Chrome, « Installer l’application » ; iPhone : Safari, Partager, « Sur l’écran d’accueil ».
+
 ## Confidentialité
 Les données restent dans le navigateur ; l'application ne les envoie nulle part.
 Ne jamais ajouter de fichiers d'élèves (CSV, PDF, photos, sauvegardes) à ce dépôt.

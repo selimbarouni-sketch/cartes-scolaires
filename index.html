@@ -1,21 +1,36 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Cartes scolaires</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#214e8c"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
-body{margin:0;font:14px Segoe UI,Arial,sans-serif;background:#eef1f5;color:#14213d}
-header,#tools,#design,#props,#team,#share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:#fff;border-bottom:1px solid #d5dbe4}
-header b{font-size:18px;margin-right:12px}
-button,select,input[type=text],.f{font:inherit;padding:6px 10px;border:1px solid #b8c1cf;border-radius:6px;background:#fff;cursor:pointer}
-button.p{background:#214e8c;color:#fff;border-color:#214e8c}
+:root{--main:#214e8c;--main2:#3b7bd1;--bg:#eef2f8;--panel:#fff;--ink:#14213d;--line:#dbe2ee;--soft:#e8f0fc}
+[data-theme=vert]{--main:#176b4d;--main2:#2aa574;--bg:#edf6f1;--soft:#e0f3ea}
+[data-theme=bordeaux]{--main:#8c2133;--main2:#c4485c;--bg:#f8eff0;--soft:#f8e4e7}
+[data-theme=violet]{--main:#5b2a86;--main2:#8e58c4;--bg:#f3eef9;--soft:#ede3f8}
+[data-theme=sombre]{--main:#2b5797;--main2:#4c86d6;--bg:#10151f;--panel:#1a2231;--ink:#e8edf7;--line:#2e394d;--soft:#26344d}
+body{margin:0;font:14px Segoe UI,system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+#top{display:flex;align-items:center;gap:14px;padding:12px 16px;background:linear-gradient(120deg,var(--main),var(--main2));color:#fff}
+#logo{height:56px;background:#fff;border-radius:12px;padding:4px 8px}
+#top div{flex:1}#top h1{margin:0;font-size:20px}#top small{opacity:.85}
+header,#tools,#design,#props,#team,#share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:9px 14px;margin:8px 12px 0;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+button,select,input,.f{font:inherit;color:var(--ink);padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+input[type=checkbox]{padding:0}
+button,select,.f{cursor:pointer}
+button,.f{font-weight:600;transition:transform .1s,box-shadow .1s,background .1s}
+button:hover,.f:hover{background:var(--soft);transform:translateY(-1px);box-shadow:0 3px 8px #0002}
+button.p,#actList,#all{background:linear-gradient(120deg,var(--main),var(--main2));color:#fff;border-color:transparent}
 .f input{display:none}
-main{display:grid;grid-template-columns:320px 1fr;gap:16px;padding:16px}
-#list{height:70vh;overflow:auto;background:#fff;border:1px solid #d5dbe4;border-radius:8px}
-#list div{padding:5px 10px;cursor:pointer}#list div.on{background:#dbe7f8}
-#list em{color:#c00000;font-style:normal;font-size:12px}
-#prev svg{width:100%;max-width:560px;height:auto;background:#fff;box-shadow:0 1px 6px #0003;border-radius:14px;margin:0 16px 16px 0}
-figure{margin:0 16px 0 0;display:inline-block;width:100%;max-width:560px}#prev g[data-k]{cursor:move}#prev{user-select:none;touch-action:none}
-#msg{padding:0 16px;color:#8a5300}
+main{display:grid;grid-template-columns:320px 1fr;gap:16px;padding:12px}
+#list{height:70vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+#list div{padding:7px 12px;cursor:pointer;border-bottom:1px solid var(--line)}#list div.on{background:var(--soft);font-weight:600}
+#list em{color:#d33;font-style:normal;font-size:12px}
+figure{margin:0 16px 0 0;display:inline-block;width:100%;max-width:560px}
+#prev{user-select:none}#prev g[data-k]{cursor:move}#prev.picked svg{touch-action:none}
+#prev svg{width:100%;max-width:560px;height:auto;background:#fff;box-shadow:0 4px 18px #0003;border-radius:18px;margin:0 0 16px}
+#msg{padding:0 18px;color:var(--main2);font-weight:600}
 #print{display:none}
-#view{position:fixed;inset:0;overflow:auto;background:#eef1f5;padding:0 16px;z-index:9}#view[hidden]{display:none}
-#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:14px;padding-bottom:16px}#cards>div{display:flex;gap:6px;content-visibility:auto;contain-intrinsic-size:auto 170px}#cards svg{width:50%;height:auto;box-shadow:0 1px 4px #0003}
+#view{position:fixed;inset:0;overflow:auto;background:var(--bg);padding:0 16px;z-index:9}#view[hidden]{display:none}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(520px,100%),1fr));gap:14px;padding-bottom:16px}#cards>div{display:flex;gap:6px;content-visibility:auto;contain-intrinsic-size:auto 170px}#cards svg{width:50%;height:auto;box-shadow:0 1px 4px #0003}
+@media(max-width:760px){main{grid-template-columns:1fr}#list{height:35vh}#top h1{font-size:17px}#logo{height:42px}header,#tools,#design,#props,#team,#share{margin:6px 6px 0;padding:8px}button,select,.f{padding:9px 12px}input[data-p=text]{width:100%}}
 @media print{
  @page{size:85.6mm 54mm;margin:0}
  body{background:#fff;margin:0}
@@ -25,11 +40,13 @@ figure{margin:0 16px 0 0;display:inline-block;width:100%;max-width:560px}#prev g
  #print svg:last-child{break-after:auto}
 }
 </style></head><body>
-<header><b>Cartes scolaires</b>
+<div id="top"><img id="logo" alt="Logo de l’établissement"><div><h1>Cartes scolaires</h1><small>LFI Victor Hugo – Djerba</small></div>
+<select id="theme"><option value="">Bleu</option><option value="vert">Vert</option><option value="bordeaux">Bordeaux</option><option value="violet">Violet</option><option value="sombre">Sombre</option></select></div>
+<header>
 <select id="proj"></select><button id="new">Nouveau projet</button><button id="ren">Renommer</button><button id="del">Supprimer</button>
 <label class="f">Importer CSV<input id="csv" type="file" accept=".csv"></label>
 <label class="f">Dossier photos<input id="photos" type="file" webkitdirectory multiple></label>
-<button id="save">Sauvegarder (.json)</button><label class="f">Restaurer<input id="load" type="file" accept=".json"></label>
+<label class="f">Photos (fichiers)<input id="pfiles" type="file" accept="image/*" multiple></label><button id="save">Sauvegarder (.json)</button><label class="f">Restaurer<input id="load" type="file" accept=".json"></label>
 </header>
 <div id="tools">
 <select id="cls"></select><input type="text" id="q" placeholder="Rechercher un nom">
@@ -37,11 +54,11 @@ figure{margin:0 16px 0 0;display:inline-block;width:100%;max-width:560px}#prev g
 <label><input type="checkbox" id="rev"> Verso en ordre inverse</label><button id="all">Aperçu du publipostage</button><button class="p" data-side="front">Imprimer RECTO</button><button class="p" data-side="back">Imprimer VERSO</button>
 </div>
 <div id="design"><b>Design :</b><select id="face"><option value="front">Recto</option><option value="back">Verso</option></select>
-<button id="addT">+ Texte</button><select id="field"></select><button id="addR">+ Bande</button><label class="f">+ Image<input id="addI" type="file" accept="image/*"></label><button id="reset">Modèle d’origine</button></div>
+<label class="f">Logo<input id="logoin" type="file" accept="image/*"></label><label class="f">Dossier badges<input id="bdir" type="file" webkitdirectory multiple></label><label class="f">Badges (fichiers)<input id="bfiles" type="file" accept="image/*" multiple></label><select id="tint"><option value="">Couleur : par classe</option><option value="#214e8c">Couleur : bleu</option><option value="#176b4d">Couleur : vert</option><option value="#8c2133">Couleur : bordeaux</option><option value="#14213d">Couleur : marine</option></select><button id="addT">+ Texte</button><select id="field"></select><button id="addR">+ Bande</button><label class="f">+ Image<input id="addI" type="file" accept="image/*"></label><button id="reset">Modèle d’origine</button></div>
 <div id="props"></div>
 <div id="team"><b>Badges :</b><select id="act">
 <option value="bus1">Ajouter Bus</option><option value="bus0">Retirer Bus</option>
-<option value="ext">Externe</option><option value="dp">Demi-pensionnaire (avec Cantine)</option><option value="reg0">Effacer le régime</option>
+<option value="ext">Externe</option><option value="dp">Interne (avec Cantine)</option><option value="reg0">Effacer le régime</option>
 <option value="s1">Sortie autorisée</option><option value="s0">Sortie non autorisée</option><option value="s">Effacer la sortie</option></select>
 <button id="actOne">Élève sélectionné</button><button id="actList">Toute la liste affichée</button></div>
 <div id="share"><b>Partage :</b><button id="dsave">Enregistrer le design</button><label class="f">Charger un design<input id="dload" type="file" accept=".json"></label>
@@ -2387,16 +2404,23 @@ const defaults=title=>({
   TX(494,266,32,'Présentez ce code au scan',{c:'#555555',m:500}),
   BX('img',531,297,201,69,{src:'cantine',si:'BadgeCantine'}),BX('img',531,378,201,69,{src:'bus',si:'BadgeBus'}),
   TX(506,590,32,'**{Prenom} {Nom}**  –  {Classe}',{a:'middle',m:930}),BX('rect',38,602,974,28,{c:'@Couleur'})]});
-const pill=(t,c)=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="420" height="68"><rect width="420" height="68" rx="12" fill="${c}"/><text x="210" y="46" font-family="Calibri,Carlito,Arial" font-size="34" font-weight="700" fill="#fff" text-anchor="middle">${t}</text></svg>`);
-A.externe=pill('EXTERNE','#c00000');A.demi=pill('DEMI-PENSIONNAIRE','#1d6b45');
+const pill=(t,c,w,h,s)=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="${w}" height="${h}" rx="14" fill="${c}"/><text x="${w/2}" y="${h/2+s*.35}" font-family="Calibri,Carlito,Arial" font-size="${s}" font-weight="700" letter-spacing="2" fill="#fff" text-anchor="middle">${t}</text></svg>`);
+Object.assign(A,{cantine:pill('CANTINE','#8a6a22',420,144,52),bus:pill('BUS','#1f5a49',420,144,52),
+ externe:pill('EXTERNE','#c00000',420,68,36),interne:pill('INTERNE','#1d4f91',420,68,36),
+ sortieoui:pill('SORTIE AUTORISÉE','#1d7a45',420,60,30),sortienon:pill('SORTIE NON AUTORISÉE','#b45309',420,60,30)});
+A.demi=A.interne;
+const STATUS=/^(externe|interne|demi|sortieoui|sortienon)$/;
+const asset=k=>P.badges?.[k]||A[k]||k;
 function upgrade(){
- if(!P.rows[0]||!('BadgeExterne' in P.rows[0])||P.layout.front.some(e=>e.src=='externe'))return;
- P.layout.front=P.layout.front.filter(e=>e.text!='{DemiPension}'&&e.text!='{Transport}');
- P.layout.front.push(BX('img',411,450,420,68,{src:'externe',si:'BadgeExterne'}),BX('img',411,450,420,68,{src:'demi',si:'BadgeDP'}),TX(411,565,38,'{Sortie}',{b:1}));
- save();
+ if((P.v||0)>=2||!P.rows[0]||!('BadgeExterne' in P.rows[0]))return;
+ P.layout.front=P.layout.front.filter(e=>!STATUS.test(e.src)&&!['{DemiPension}','{Transport}','{Sortie}'].includes(e.text));
+ P.layout.front.push(BX('img',411,448,420,68,{src:'externe',si:'BadgeExterne'}),BX('img',411,448,420,68,{src:'interne',si:'BadgeDP'}),
+  BX('img',411,528,420,60,{src:'sortieoui',si:'Sortie=Sortie autorisée'}),BX('img',411,528,420,60,{src:'sortienon',si:'Sortie=Sortie non autorisée'}));
+ P.v=2;save();
 }
+const met=(e,r)=>{const [k,v]=String(e.si).split('=');return v?r[k]===v:on(r[k])};
 const fill=(s,r)=>String(s).replace(/\{([^{}]+)\}/g,(_,k)=>r[k]??'');
-const paint=(c,r)=>c&&c[0]=='@'?color(r[c.slice(1)],c=='@CouleurTexte'?'#ffffff':'#214e8c'):color(c,'#14213d');
+const paint=(c,r)=>c=='@Couleur'&&P.tint?color(P.tint,'#214e8c'):c&&c[0]=='@'?color(r[c.slice(1)],c=='@CouleurTexte'?'#ffffff':'#214e8c'):color(c,'#14213d');
 const on=v=>v&&!/^(0|non|no|false)$/i.test(v);
 function qr(v,e){
  if(!v)return'';
@@ -2408,9 +2432,9 @@ function qr(v,e){
 const img=(href,e,f)=>`<image href="${esc(href)}" x="${+e.x}" y="${+e.y}" width="${+e.w}" height="${+e.h}" preserveAspectRatio="${f}"/>`;
 const box=(e,fillc)=>`<rect x="${+e.x}" y="${+e.y}" width="${+e.w}" height="${+e.h}" fill="${fillc}"/>`;
 function draw(e,r,edit){
- if(e.si&&!on(r[e.si]))return edit&&!/^(externe|demi)$/.test(e.src)?`<rect x="${+e.x}" y="${+e.y}" width="${+e.w}" height="${+e.h}" fill="#fff" stroke="#999" stroke-dasharray="8 6"/>`:'';
+ if(e.si&&!met(e,r))return edit&&!STATUS.test(e.src)?`<rect x="${+e.x}" y="${+e.y}" width="${+e.w}" height="${+e.h}" fill="#fff" stroke="#999" stroke-dasharray="8 6"/>`:'';
  if(e.t=='rect')return box(e,paint(e.c,r));
- if(e.t=='img')return img(A[e.src]||e.src,e,'xMidYMid meet');
+ if(e.t=='img')return img(asset(e.src),e,'xMidYMid meet');
  if(e.t=='photo'){const p=photoOf(r);return p?img(p,e,'xMidYMid slice'):box(e,'#e3e6eb')}
  if(e.t=='qr')return (edit?box(e,'#fff'):'')+qr(r.QR,e);
  let s=fill(e.text,r);if(edit&&!s.trim())s=e.text;
@@ -2427,6 +2451,7 @@ function preview(){
  fit($('prev'));outline();
 }
 function outline(){
+ $('prev').classList.toggle('picked',!!pick);
  document.querySelectorAll('#prev .sel').forEach(n=>n.remove());
  if(!cur())return;
  const s=$('prev').querySelector(`svg[data-face=${pick.side}]`),b=s.querySelector(`g[data-k="${pick.k}"]`).getBBox();
@@ -2451,12 +2476,12 @@ $('props').onclick=ev=>{const l=cur()&&P.layout[pick.side];if(!l)return;
  if(ev.target.id=='rm'){l.splice(pick.k,1);pick=null;props();changed()}
  if(ev.target.id=='up'){l.push(...l.splice(pick.k,1));pick.k=l.length-1;changed()}};
 $('prev').onpointerdown=ev=>{
- const g=ev.target.closest('g[data-k]');pick=g?{side:g.closest('svg').dataset.face,k:+g.dataset.k}:null;props();outline();
- if(!pick)return;ev.preventDefault();document.activeElement.blur();
+ const g=ev.target.closest('g[data-k]');const was=pick&&g&&pick.k==+g.dataset.k&&pick.side==g.closest('svg').dataset.face;pick=g?{side:g.closest('svg').dataset.face,k:+g.dataset.k}:null;props();outline();
+ if(!pick||(ev.pointerType=='touch'&&!was))return;ev.preventDefault();document.activeElement.blur();
  const e=cur(),scale=1012/g.closest('svg').getBoundingClientRect().width,x=e.x,y=e.y,sx=ev.clientX,sy=ev.clientY;
  const move=m=>{e.x=Math.round(x+(m.clientX-sx)*scale);e.y=Math.round(y+(m.clientY-sy)*scale);preview()};
- const up=()=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up);save();props()};
- addEventListener('pointermove',move);addEventListener('pointerup',up)};
+ const up=()=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);save();props()};
+ addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up)};
 addEventListener('keydown',ev=>{const e=cur(),d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[ev.key];
  if(!e||!d||/INPUT|SELECT/.test(document.activeElement.tagName))return;ev.preventDefault();
  const n=ev.shiftKey?10:1;e.x+=d[0]*n;e.y+=d[1]*n;props();changed()});
@@ -2466,7 +2491,7 @@ $('addR').onclick=()=>addEl(BX('rect',300,300,300,40,{c:'@Couleur'}));
 $('addI').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>addEl(BX('img',400,250,200,150,{src:r.result}));r.readAsDataURL(f);ev.target.value=''};
 $('field').onchange=ev=>{const v=ev.target.value;ev.target.value='';if(!v)return;
  const e=cur();if(e&&e.t=='text'){e.text+=`{${v}}`;props();changed()}else addEl(TX(100,320,40,`{${v}}`))};
-$('reset').onclick=()=>{if(!confirm('Revenir au modèle d’origine pour ce projet ?'))return;P.layout=defaults('LFI Victor Hugo – Djerba');pick=null;props();changed()};
+$('reset').onclick=()=>{if(!confirm('Revenir au modèle d’origine pour ce projet ?'))return;P.layout=defaults('LFI Victor Hugo – Djerba');P.v=0;upgrade();pick=null;props();changed()};
 function list(){
  const c=$('cls').value,q=$('q').value.toLowerCase();
  shown=P.rows.filter(r=>(!c||r.Classe==c)&&(r.Nom+' '+r.Prenom).toLowerCase().includes(q));
@@ -2480,7 +2505,7 @@ async function open(p){
  P=p;sel=null;pick=null;P.layout||=defaults(P.title||'LFI Victor Hugo – Djerba');upgrade();Object.values(urls).forEach(URL.revokeObjectURL);urls={};
  for(const f of await req(store('f').getAll(IDBKeyRange.bound([p.id,''],[p.id,'\uffff']))))urls[f.name]=URL.createObjectURL(f.blob);
  $('proj').innerHTML=projects.map(x=>`<option value="${esc(x.id)}" ${x===P?'selected':''}>${esc(x.name)}</option>`).join('');
- $('field').innerHTML='<option value="">Insérer un champ…</option>'+Object.keys(P.rows[0]||{Nom:1,Prenom:1,Classe:1}).map(k=>`<option>${esc(k)}</option>`).join('');props();$('q').value='';
+ $('tint').value=P.tint||'';$('logo').src=asset('logo1');$('field').innerHTML='<option value="">Insérer un champ…</option>'+Object.keys(P.rows[0]||{Nom:1,Prenom:1,Classe:1}).map(k=>`<option>${esc(k)}</option>`).join('');props();$('q').value='';
  $('cls').innerHTML='<option value="">Toutes les classes</option>'+[...new Set(P.rows.map(r=>r.Classe))].sort().map(c=>`<option>${esc(c)}</option>`).join('');
  list();
 }
@@ -2496,8 +2521,8 @@ $('csv').onchange=async e=>{const file=e.target.files[0];if(!file)return;const b
  const rows=parseCSV(t);
  if(!rows.length||!('Nom' in rows[0])){alert('CSV non reconnu : colonne « Nom » absente.');return}
  if(P.rows.length&&!confirm(`Remplacer les ${P.rows.length} élèves de ce projet ?`))return;
- P.rows=rows;await save();open(P)};
-$('photos').onchange=async e=>{const files=[...e.target.files].filter(f=>/\.(jpe?g|png)$/i.test(f.name));e.target.value='';
+ P.rows=rows;upgrade();await save();open(P)};
+$('photos').onchange=$('pfiles').onchange=async e=>{const files=[...e.target.files].filter(f=>/\.(jpe?g|png)$/i.test(f.name));e.target.value='';
  const wanted=new Set(P.rows.map(r=>(r.Photo||'').toLowerCase()));
  const found=files.filter(f=>wanted.has(f.name.toLowerCase()));
  try{const s=store('f','readwrite');await Promise.all(found.map(f=>req(s.put({pid:P.id,name:f.name.toLowerCase(),blob:f}))))}catch{alert('Photos non enregistrées (espace insuffisant ?)')}
@@ -2512,7 +2537,7 @@ $('all').onclick=()=>{
 $('close').onclick=()=>{$('view').hidden=true;$('cards').innerHTML=''};
 const ACT={bus1:{BadgeBus:'oui'},bus0:{BadgeBus:''},
  ext:{DemiPension:'EXTERNE',BadgeExterne:'oui',BadgeDP:'',BadgeCantine:''},
- dp:{DemiPension:'DEMI-PENSIONNAIRE',BadgeExterne:'',BadgeDP:'oui',BadgeCantine:'oui'},
+ dp:{DemiPension:'INTERNE',BadgeExterne:'',BadgeDP:'oui',BadgeCantine:'oui'},
  reg0:{DemiPension:'',BadgeExterne:'',BadgeDP:'',BadgeCantine:''},
  s1:{Sortie:'Sortie autorisée'},s0:{Sortie:'Sortie non autorisée'},s:{Sortie:''}};
 const EDIT=['DemiPension','Sortie','BadgeCantine','BadgeExterne','BadgeDP','BadgeBus'];
@@ -2527,10 +2552,10 @@ $('actOne').onclick=()=>apply(sel?[sel]:[]);
 $('actList').onclick=()=>apply(shown);
 const fname=()=>P.name.replace(/[^\p{L}\p{N} _-]/gu,'');
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
-$('dsave').onclick=()=>download('design '+fname()+'.json',JSON.stringify({layout:P.layout}),'application/json');
+$('dsave').onclick=()=>download('design '+fname()+'.json',JSON.stringify({layout:P.layout,v:P.v,tint:P.tint,badges:P.badges}),'application/json');
 const okLayout=l=>l&&['front','back'].every(s=>Array.isArray(l[s])&&l[s].every(e=>e&&(e.t!='img'||A[e.src]||String(e.src).startsWith('data:image/'))));
 $('dload').onchange=async ev=>{try{const d=JSON.parse(await ev.target.files[0].text());if(!okLayout(d.layout))throw 0;
- if(confirm(`Remplacer le design du projet « ${P.name} » ?`)){P.layout=d.layout;pick=null;upgrade();save();props();preview()}}catch{alert('Fichier de design non valide')}ev.target.value=''};
+ if(confirm(`Remplacer le design du projet « ${P.name} » ?`)){P.layout=d.layout;P.v=d.v;P.tint=d.tint;P.badges=okImages(d.badges);pick=null;upgrade();save();props();preview()}}catch{alert('Fichier de design non valide')}ev.target.value=''};
 $('merge').onchange=async ev=>{try{const d=JSON.parse(await ev.target.files[0].text());if(!Array.isArray(d.rows))throw 0;
  const mine=new Map(P.rows.map(r=>[r.QR,r]));let n=0,unknown=0;
  for(const t of d.rows){const r=mine.get(t.QR);if(!r){unknown++;continue}let hit=0;
@@ -2539,6 +2564,19 @@ $('merge').onchange=async ev=>{try{const d=JSON.parse(await ev.target.files[0].t
 $('xcsv').onclick=()=>{const keys=[...new Set(P.rows.flatMap(Object.keys))].filter(k=>k!='_m');
  const q=v=>/[;"\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
  download(fname()+'.csv','\uFEFF'+[keys,...P.rows.map(r=>keys.map(k=>String(r[k]??'')))].map(l=>l.map(q).join(';')).join('\r\n'),'text/csv')};
+const okImages=o=>Object.fromEntries(Object.entries(o||{}).filter(([k,v])=>A[k]&&String(v).startsWith('data:image/')));
+const read=f=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(f)});
+async function setImages(list){
+ const got={};for(const [k,f] of list)if(A[k])got[k]=await read(f);
+ P.badges={...P.badges,...got};await save();$('logo').src=asset('logo1');preview();
+ say(Object.keys(got).length?`Images remplacées : ${Object.keys(got).join(', ')}`:'Aucune image reconnue (noms attendus : cantine, bus, externe, interne, sortieoui, sortienon).')}
+$('bdir').onchange=$('bfiles').onchange=async e=>{const l=[...e.target.files].filter(f=>/\.(png|jpe?g|svg)$/i.test(f.name)).map(f=>[f.name.toLowerCase().replace(/\.\w+$/,''),f]);e.target.value='';await setImages(l)};
+$('logoin').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)await setImages([['logo1',f]])};
+$('tint').onchange=e=>{P.tint=e.target.value;save();preview()};
+const setTheme=t=>{document.documentElement.dataset.theme=t;$('theme').value=t};
+try{setTheme(localStorage.theme||'')}catch{}
+$('theme').onchange=e=>{setTheme(e.target.value);try{localStorage.theme=e.target.value}catch{}};
+if(location.protocol.startsWith('http')&&'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');navigator.storage?.persist?.()}
 async function build(side){
  const rows=$('scope').value=='one'?(sel?[sel]:[]):shown;
  $('print').innerHTML=(side=='back'&&$('rev').checked?[...rows].reverse():rows).map(r=>card(side,r)).join('');
@@ -2553,7 +2591,7 @@ document.querySelectorAll('[data-side]').forEach(b=>b.onclick=async()=>{
  print()});
 $('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(P)],{type:'application/json'}));a.download=P.name.replace(/[^\p{L}\p{N} _-]/gu,'')+'.json';a.click()};
 $('load').onchange=async e=>{try{const p=JSON.parse(await e.target.files[0].text());if(!Array.isArray(p.rows))throw 0;
- await add({...blank(String(p.name||'Restauré')),title:String(p.title||''),layout:okLayout(p.layout)?p.layout:undefined,rows:p.rows})}catch{alert('Fichier non valide')}e.target.value=''};
+ await add({...blank(String(p.name||'Restauré')),title:String(p.title||''),layout:okLayout(p.layout)?p.layout:undefined,v:p.v,tint:p.tint,badges:okImages(p.badges),rows:p.rows})}catch{alert('Fichier non valide')}e.target.value=''};
 (async()=>{const o=indexedDB.open('cartes',1);
  o.onupgradeneeded=()=>{o.result.createObjectStore('p',{keyPath:'id'});o.result.createObjectStore('f',{keyPath:['pid','name']})};
  db=await req(o);projects=await req(store('p').getAll());

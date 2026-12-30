@@ -1,3 +1,3 @@
 Nom;Prenom;Classe;QR;Couleur;CouleurTexte;Photo;DemiPension;Sortie;BadgeCantine;BadgeExterne;BadgeDP;BadgeBus
 EXEMPLE;Alice;6e A;DEMO-0001;#214e8c;#ffffff;DEMO-0001.jpg;EXTERNE;Sortie autorisée;;oui;;
-EXEMPLE;Karim;5e B;DEMO-0002;#218c45;#ffffff;DEMO-0002.jpg;DEMI-PENSIONNAIRE;Sortie non autorisée;oui;;oui;oui
+EXEMPLE;Karim;5e B;DEMO-0002;#218c45;#ffffff;DEMO-0002.jpg;INTERNE;Sortie non autorisée;oui;;oui;oui
