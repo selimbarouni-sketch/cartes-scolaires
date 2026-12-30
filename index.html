@@ -1,7 +1,7 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Cartes scolaires</title>
 <style>
 body{margin:0;font:14px Segoe UI,Arial,sans-serif;background:#eef1f5;color:#14213d}
-header,#tools,#design,#props{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:#fff;border-bottom:1px solid #d5dbe4}
+header,#tools,#design,#props,#team,#share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:#fff;border-bottom:1px solid #d5dbe4}
 header b{font-size:18px;margin-right:12px}
 button,select,input[type=text],.f{font:inherit;padding:6px 10px;border:1px solid #b8c1cf;border-radius:6px;background:#fff;cursor:pointer}
 button.p{background:#214e8c;color:#fff;border-color:#214e8c}
@@ -39,6 +39,13 @@ figure{margin:0 16px 0 0;display:inline-block;width:100%;max-width:560px}#prev g
 <div id="design"><b>Design :</b><select id="face"><option value="front">Recto</option><option value="back">Verso</option></select>
 <button id="addT">+ Texte</button><select id="field"></select><button id="addR">+ Bande</button><label class="f">+ Image<input id="addI" type="file" accept="image/*"></label><button id="reset">Modèle d’origine</button></div>
 <div id="props"></div>
+<div id="team"><b>Badges :</b><select id="act">
+<option value="bus1">Ajouter Bus</option><option value="bus0">Retirer Bus</option>
+<option value="ext">Externe</option><option value="dp">Demi-pensionnaire (avec Cantine)</option><option value="reg0">Effacer le régime</option>
+<option value="s1">Sortie autorisée</option><option value="s0">Sortie non autorisée</option><option value="s">Effacer la sortie</option></select>
+<button id="actOne">Élève sélectionné</button><button id="actList">Toute la liste affichée</button></div>
+<div id="share"><b>Partage :</b><button id="dsave">Enregistrer le design</button><label class="f">Charger un design<input id="dload" type="file" accept=".json"></label>
+<label class="f">Fusionner le travail d’un collègue<input id="merge" type="file" accept=".json"></label><button id="xcsv">Exporter CSV</button></div>
 <p id="msg"></p>
 <main><div id="list"></div><div id="prev"></div></main>
 <div id="view" hidden><p><button id="close">Fermer l’aperçu</button> <b id="count"></b></p><div id="cards"></div></div>
@@ -2503,6 +2510,35 @@ $('all').onclick=()=>{
  $('view').hidden=false;$('cards').innerHTML=shown.map(r=>`<div>${card('front',r)}${card('back',r)}</div>`).join('');
  $('cards').querySelectorAll('div').forEach(d=>{d.style.contentVisibility='visible';fit(d);d.style.contentVisibility=''})};
 $('close').onclick=()=>{$('view').hidden=true;$('cards').innerHTML=''};
+const ACT={bus1:{BadgeBus:'oui'},bus0:{BadgeBus:''},
+ ext:{DemiPension:'EXTERNE',BadgeExterne:'oui',BadgeDP:'',BadgeCantine:''},
+ dp:{DemiPension:'DEMI-PENSIONNAIRE',BadgeExterne:'',BadgeDP:'oui',BadgeCantine:'oui'},
+ reg0:{DemiPension:'',BadgeExterne:'',BadgeDP:'',BadgeCantine:''},
+ s1:{Sortie:'Sortie autorisée'},s0:{Sortie:'Sortie non autorisée'},s:{Sortie:''}};
+const EDIT=['DemiPension','Sortie','BadgeCantine','BadgeExterne','BadgeDP','BadgeBus'];
+function apply(rows){
+ if(!rows.length)return;
+ const v=ACT[$('act').value],label=$('act').selectedOptions[0].text;
+ if(rows.length>1&&!confirm(`« ${label} » pour ${rows.length} élèves ?`))return;
+ if('BadgeExterne' in v||'Sortie' in v)for(const r of P.rows)for(const k of EDIT)r[k]??='';
+ for(const r of rows)Object.assign(r,v,{_m:{...r._m,...Object.fromEntries(Object.keys(v).map(k=>[k,Date.now()]))}});
+ upgrade();save();preview();say(`« ${label} » appliqué à ${rows.length} élève(s).`)}
+$('actOne').onclick=()=>apply(sel?[sel]:[]);
+$('actList').onclick=()=>apply(shown);
+const fname=()=>P.name.replace(/[^\p{L}\p{N} _-]/gu,'');
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+$('dsave').onclick=()=>download('design '+fname()+'.json',JSON.stringify({layout:P.layout}),'application/json');
+const okLayout=l=>l&&['front','back'].every(s=>Array.isArray(l[s])&&l[s].every(e=>e&&(e.t!='img'||A[e.src]||String(e.src).startsWith('data:image/'))));
+$('dload').onchange=async ev=>{try{const d=JSON.parse(await ev.target.files[0].text());if(!okLayout(d.layout))throw 0;
+ if(confirm(`Remplacer le design du projet « ${P.name} » ?`)){P.layout=d.layout;pick=null;upgrade();save();props();preview()}}catch{alert('Fichier de design non valide')}ev.target.value=''};
+$('merge').onchange=async ev=>{try{const d=JSON.parse(await ev.target.files[0].text());if(!Array.isArray(d.rows))throw 0;
+ const mine=new Map(P.rows.map(r=>[r.QR,r]));let n=0,unknown=0;
+ for(const t of d.rows){const r=mine.get(t.QR);if(!r){unknown++;continue}let hit=0;
+  for(const k of EDIT){const when=+t._m?.[k]||0;if(when>(+r._m?.[k]||0)){r[k]=String(t[k]??'');r._m={...r._m,[k]:when};hit=1}}n+=hit}
+ upgrade();await save();await open(P);say(`${n} élève(s) mis à jour${unknown?`, ${unknown} inconnu(s) ignoré(s)`:''}.`)}catch{alert('Fichier non valide')}ev.target.value=''};
+$('xcsv').onclick=()=>{const keys=[...new Set(P.rows.flatMap(Object.keys))].filter(k=>k!='_m');
+ const q=v=>/[;"\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
+ download(fname()+'.csv','\uFEFF'+[keys,...P.rows.map(r=>keys.map(k=>String(r[k]??'')))].map(l=>l.map(q).join(';')).join('\r\n'),'text/csv')};
 async function build(side){
  const rows=$('scope').value=='one'?(sel?[sel]:[]):shown;
  $('print').innerHTML=(side=='back'&&$('rev').checked?[...rows].reverse():rows).map(r=>card(side,r)).join('');
@@ -2517,7 +2553,7 @@ document.querySelectorAll('[data-side]').forEach(b=>b.onclick=async()=>{
  print()});
 $('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(P)],{type:'application/json'}));a.download=P.name.replace(/[^\p{L}\p{N} _-]/gu,'')+'.json';a.click()};
 $('load').onchange=async e=>{try{const p=JSON.parse(await e.target.files[0].text());if(!Array.isArray(p.rows))throw 0;
- await add({...blank(String(p.name||'Restauré')),title:String(p.title||''),layout:p.layout,rows:p.rows})}catch{alert('Fichier non valide')}e.target.value=''};
+ await add({...blank(String(p.name||'Restauré')),title:String(p.title||''),layout:okLayout(p.layout)?p.layout:undefined,rows:p.rows})}catch{alert('Fichier non valide')}e.target.value=''};
 (async()=>{const o=indexedDB.open('cartes',1);
  o.onupgradeneeded=()=>{o.result.createObjectStore('p',{keyPath:'id'});o.result.createObjectStore('f',{keyPath:['pid','name']})};
  db=await req(o);projects=await req(store('p').getAll());
