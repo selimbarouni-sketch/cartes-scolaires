@@ -32,9 +32,11 @@ figure{margin:0 16px 0 0;display:inline-block;width:100%;max-width:560px}
 #cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(520px,100%),1fr));gap:14px;padding-bottom:16px}#cards>div{display:flex;gap:6px;content-visibility:auto;contain-intrinsic-size:auto 170px}#cards svg{width:50%;height:auto;box-shadow:0 1px 4px #0003}
  #tabs{display:flex;gap:6px;margin:10px 12px 0;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:999px}
  #tabs button{border-color:transparent;padding:9px 22px}
- body[data-tab=eleves] #tabs [data-go=eleves],body[data-tab=fields] #tabs [data-go=fields],body[data-tab=design] #tabs [data-go=design],body[data-tab=print] #tabs [data-go=print],body[data-tab=projet] #tabs [data-go=projet]{background:var(--main);color:#fff}
- body[data-tab=eleves] .bar:not([data-in~=eleves]),body[data-tab=fields] .bar:not([data-in~=fields]),body[data-tab=design] .bar:not([data-in~=design]),body[data-tab=print] .bar:not([data-in~=print]),body[data-tab=projet] .bar:not([data-in~=projet]){display:none}
- body[data-tab=projet] main{display:none}body[data-tab=design] main{grid-template-columns:1fr}body[data-tab=design] #list{display:none}
+ body[data-tab=eleves] #tabs [data-go=eleves],body[data-tab=staff] #tabs [data-go=staff],body[data-tab=guide] #tabs [data-go=guide],body[data-tab=fields] #tabs [data-go=fields],body[data-tab=design] #tabs [data-go=design],body[data-tab=print] #tabs [data-go=print],body[data-tab=projet] #tabs [data-go=projet]{background:var(--main);color:#fff}
+ body[data-tab=eleves] .bar:not([data-in~=eleves]),body[data-tab=staff] .bar:not([data-in~=staff]),body[data-tab=guide] .bar,body[data-tab=fields] .bar:not([data-in~=fields]),body[data-tab=design] .bar:not([data-in~=design]),body[data-tab=print] .bar:not([data-in~=print]),body[data-tab=projet] .bar:not([data-in~=projet]){display:none}
+ body[data-tab=projet] main,body[data-tab=guide] main,body[data-tab=guide] #msg,body[data-tab=guide] #who{display:none}
+ #guide{display:none;margin:10px 12px;padding:8px 20px;background:var(--panel);border:1px solid var(--line);border-radius:14px;line-height:1.55;max-width:820px}body[data-tab=guide] #guide{display:block}#guide a{color:var(--main2)}
+ #who{margin:8px 12px 0;padding:8px 14px;border-radius:12px;background:var(--soft);border:1px solid var(--main2)}#who[hidden]{display:none}#list input{margin-right:8px;vertical-align:middle}#tabs{flex-wrap:wrap;border-radius:18px}body[data-tab=design] main{grid-template-columns:1fr}body[data-tab=design] #list{display:none}
  summary{cursor:pointer;list-style:none;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-weight:600}summary::-webkit-details-marker{display:none}
  details[open]{flex-basis:100%}details>div{display:flex;flex-wrap:wrap;gap:8px;padding-top:8px;align-items:center}
  #values label{display:flex;flex-direction:column;font-size:12px;gap:2px}#values input{width:170px}#values b{flex-basis:100%}#gallery{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding:2px}#gallery button{border-radius:10px;padding:5px;flex:0 0 auto}#gallery svg{width:150px;height:95px;display:block;border:1px solid var(--line)}#gallery button.on{outline:3px solid var(--main)}
@@ -47,15 +49,15 @@ figure{margin:0 16px 0 0;display:inline-block;width:100%;max-width:560px}
  #print svg{display:block;width:85.6mm;height:53.9mm;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  #print svg:last-child{break-after:auto}
 }
-@media(max-width:760px){main{grid-template-columns:1fr}#list{height:35vh}#top h1{font-size:17px}#logo{height:42px}.bar{margin:6px 6px 0;padding:8px}#tabs{position:fixed;bottom:0;left:0;right:0;z-index:8;margin:0;border-radius:0;padding:4px;gap:2px}#tabs button{flex:1;min-width:0;padding:10px 0;font-size:12px}body{padding-bottom:70px}button,select,.f{padding:9px 12px}input[data-p=text]{width:100%}}
+@media(max-width:760px){main{grid-template-columns:1fr}#list{height:35vh}#top h1{font-size:17px}#logo{height:42px}.bar{margin:6px 6px 0;padding:8px}#tabs{position:fixed;bottom:0;left:0;right:0;z-index:8;margin:0;border-radius:0;padding:4px;gap:2px;flex-wrap:nowrap;overflow-x:auto}#tabs button{flex:0 0 auto;padding:10px 9px;font-size:12px}body{padding-bottom:70px}button,select,.f{padding:9px 12px}input[data-p=text]{width:100%}}
 </style></head><body data-tab="eleves">
 <div id="top"><img id="logo" alt="Logo de l’établissement"><div><h1>Cartes scolaires</h1><small>LFI Victor Hugo – Djerba</small></div></div>
-<nav id="tabs"><button data-go="eleves">👥 Élèves</button><button data-go="fields">🔗 Publipostage</button><button data-go="design">🎨 Design</button><button data-go="print">🖨️ Imprimer</button><button data-go="projet">💾 Projet</button></nav>
+<nav id="tabs"><button data-go="eleves">👥 Élèves</button><button data-go="staff">🧑‍💼 Personnel</button><button data-go="fields">🔗 Publipostage</button><button data-go="design">🎨 Design</button><button data-go="print">🖨️ Imprimer</button><button data-go="projet">💾 Projet</button><button data-go="guide">❓ Guide</button></nav>
 
 <div class="bar" data-in="eleves">
 <label class="f">Importer CSV<input id="csv" type="file" accept=".csv"></label>
-<details><summary>Ajouter les photos</summary><div><label class="f">Un dossier<input id="photos" type="file" webkitdirectory multiple></label><label class="f">Des fichiers<input id="pfiles" type="file" accept="image/*" multiple></label></div></details>
-<details><summary>Plus ⋯</summary><div><button id="xcsv">Exporter CSV</button></div></details>
+<label class="f">📁 Dossier photos<input id="photos" type="file" webkitdirectory multiple></label><label class="f">🖼️ Photos (fichiers)<input id="pfiles" type="file" accept="image/*" multiple></label>
+<button id="xcsv">Exporter CSV</button>
 </div>
 <div class="bar" data-in="eleves" id="team"><b>Badges :</b><select id="act">
 <option value="bus1">Ajouter Bus</option><option value="bus0">Retirer Bus</option>
@@ -63,6 +65,11 @@ figure{margin:0 16px 0 0;display:inline-block;width:100%;max-width:560px}
 <option value="s1">Sortie autorisée</option><option value="s0">Sortie non autorisée</option><option value="s">Effacer la sortie</option></select>
 <button id="actOne">Élève sélectionné</button><button id="actList">Toute la liste affichée</button></div>
 
+<div class="bar" data-in="staff"><b>Ajouter une personne :</b><input type="text" id="s_nom" placeholder="Nom"><input type="text" id="s_pre" placeholder="Prénom">
+<select id="s_cat"><option>Professeur</option><option>AED</option><option>Direction</option><option>Administration</option><option>Visiteur</option></select>
+<input type="text" id="s_fon" placeholder="Fonction (ex. : Mathématiques)"><input type="text" id="s_num" placeholder="N° (facultatif)"><label class="f">📷 Photo<input id="s_photo" type="file" accept="image/*"></label><button class="p" id="s_add">Ajouter</button></div>
+<div class="bar" data-in="staff"><button id="s_visit">+ 10 badges visiteurs</button><label class="f">Importer CSV personnel<input id="s_csv" type="file" accept=".csv"></label><label class="f">Photos (fichiers)<input id="s_pfiles" type="file" accept="image/*" multiple></label><label class="f">Photo de la personne sélectionnée<input id="s_one" type="file" accept="image/*"></label><button id="s_del">Supprimer la sélection</button></div>
+<div id="who" hidden>Vous travaillez sur les cartes du <b>personnel</b>. Les menus Publipostage, Design et Imprimer s’appliquent à ces cartes. Cliquez sur « Élèves » pour revenir.</div>
 <div class="bar" data-in="fields"><b>Fichier de données :</b><button class="p" id="link">Lier mon fichier CSV</button><span id="linked">Aucun fichier lié</span></div>
 <div class="bar" data-in="fields"><b>Nouveau champ :</b><input type="text" id="nf" placeholder="Ex. : Casier"><button id="addF">Créer le champ</button></div>
 <div class="bar" data-in="fields"><b>Placer sur la carte :</b><select id="pf"></select><select id="pside"><option value="front">Recto</option><option value="back">Verso</option></select><button id="place">Ajouter à la carte</button></div>
@@ -71,20 +78,33 @@ figure{margin:0 16px 0 0;display:inline-block;width:100%;max-width:560px}
 <div class="bar" data-in="design"><b>Modèles :</b><div id="gallery"></div></div>
 <div class="bar" data-in="design"><b>Couleurs :</b><span id="colors"></span><button id="aflec">Couleurs AFLEC</button><button id="nocol">Couleurs d’origine</button></div>
 <div class="bar" data-in="design"><select id="face"><option value="front">Recto</option><option value="back">Verso</option></select>
-<details><summary>+ Ajouter</summary><div><button id="addT">Texte</button><select id="field"></select><button id="addR">Bande</button><label class="f">Image<input id="addI" type="file" accept="image/*"></label></div></details>
-<details><summary>Plus ⋯</summary><div><label class="f">Changer le logo<input id="logoin" type="file" accept="image/*"></label><label class="f">Dossier badges<input id="bdir" type="file" webkitdirectory multiple></label><label class="f">Badges (fichiers)<input id="bfiles" type="file" accept="image/*" multiple></label><button id="dsave">Enregistrer le design</button><label class="f">Charger un design<input id="dload" type="file" accept=".json"></label><button id="reset">Modèle d’origine</button></div></details></div>
+<button id="undo" title="Ctrl+Z">↩️ Annuler</button><button id="addT">+ Texte</button><select id="field"></select><button id="addR">+ Bande</button><label class="f">+ Image<input id="addI" type="file" accept="image/*"></label><button id="reset">Modèle d’origine</button></div>
+<div class="bar" data-in="design"><b>Logo, badges, fichiers :</b><label class="f">Changer le logo<input id="logoin" type="file" accept="image/*"></label><label class="f">Dossier badges<input id="bdir" type="file" webkitdirectory multiple></label><label class="f">Badges (fichiers)<input id="bfiles" type="file" accept="image/*" multiple></label><button id="dsave">Enregistrer le design</button><label class="f">Charger un design<input id="dload" type="file" accept=".json"></label></div>
 <div class="bar" data-in="design" id="props"></div>
 
-<div class="bar" data-in="print"><select id="scope"><option value="one">Élève sélectionné</option><option value="list">Liste affichée</option></select>
+<div class="bar" data-in="print"><b>Imprimer :</b><select id="scope"><option value="one">La carte sélectionnée</option><option value="checked">Les cartes cochées</option><option value="list">Toute la liste affichée</option></select>
 <button id="all">Aperçu du publipostage</button><button class="p" data-side="front">1. Imprimer RECTO</button><button class="p" data-side="back">2. Imprimer VERSO</button>
-<details><summary>Plus ⋯</summary><div><label><input type="checkbox" id="rev"> Verso en ordre inverse</label></div></details></div>
+</div>
+<div class="bar" data-in="print"><button id="checkAll">☑️ Tout cocher</button><button id="checkNone">Tout décocher</button><label><input type="checkbox" id="todo"> Non imprimées seulement</label><button id="unprint">Effacer « imprimée »</button></div>
+<div class="bar" data-in="print"><b>Réglage ZC100 :</b><label><input type="checkbox" id="rev"> Verso en ordre inverse</label><label><input type="checkbox" id="rot"> Verso tourné à 180°</label>
+<label>Décalage horizontal (mm) <input type="number" id="dx" step="0.1" min="-5" max="5" style="width:70px"></label><label>vertical <input type="number" id="dy" step="0.1" min="-5" max="5" style="width:70px"></label>
+<button data-test="front">Carte test recto</button><button data-test="back">Carte test verso</button></div>
 
 <div class="bar" data-in="projet"><b>Projet :</b><select id="proj"></select><button id="new">Nouveau</button><button id="ren">Renommer</button><button id="del">Supprimer</button></div>
 <div class="bar" data-in="projet"><b>Changer de PC :</b><button class="p" id="save">Sauvegarde complète (avec photos)</button><label class="f">Restaurer une sauvegarde<input id="load" type="file" accept=".json"></label></div>
 <div class="bar" data-in="projet"><b>Travail à plusieurs :</b><label class="f">Fusionner le travail d’un collègue<input id="merge" type="file" accept=".json"></label></div>
 <div class="bar" data-in="projet"><b>Apparence :</b><select id="theme"><option value="">Bleu</option><option value="vert">Vert</option><option value="bordeaux">Bordeaux</option><option value="violet">Violet</option><option value="sombre">Sombre</option></select></div>
 
-<div class="bar" data-in="eleves fields print" id="filter"><select id="cls"></select><input type="text" id="q" placeholder="Rechercher un nom"></div>
+<div class="bar" data-in="eleves staff fields print" id="filter"><select id="cls"></select><input type="text" id="q" placeholder="Rechercher un nom"></div>
+<section id="guide">
+<h2>Imprimer sur la Zebra ZC100 (recto puis verso)</h2>
+<h3>Réglages</h3><ol><li>Pilote Zebra installé, ruban en place, cartes au format CR80.</li><li>Options d’impression Windows, onglet <b>Setup</b> : orientation <b>Landscape</b>. Source : <b>Input Hopper</b> (chargeur) ou <b>Manual Feed Slot</b> (carte par carte).</li><li>Fenêtre d’impression du navigateur : marges <b>Aucune</b>, échelle <b>100 %</b>, <b>Graphiques d’arrière-plan</b> activés, 1 copie.</li></ol>
+<h3>Essai à faire une fois</h3><p>Marquez une carte vierge (« dessus » et une flèche), imprimez la <b>Carte test recto</b>, rechargez, imprimez la <b>Carte test verso</b>. Notez comment vous avez rechargé la carte.</p>
+<h3>Une carte à la fois</h3><ol><li>Sélectionnez la personne et vérifiez l’aperçu.</li><li>Imprimer, « La carte sélectionnée », <b>1. Imprimer RECTO</b>.</li><li>Rechargez la carte, puis <b>2. Imprimer VERSO</b>.</li><li>Vérifiez le nom et, pour les élèves, le QR code.</li></ol>
+<h3>Une série</h3><ol><li>Essayez d’abord avec 2 cartes.</li><li>Filtrez ou cochez, puis <b>1. Imprimer RECTO</b> (100 cartes au maximum dans le chargeur).</li><li>Retirez la pile sans la mélanger et rechargez-la comme lors de l’essai.</li><li><b>2. Imprimer VERSO</b>, puis contrôlez la première et la dernière carte.</li></ol>
+<h3>Problèmes</h3><ul><li>Verso à l’envers : cochez « Verso tourné à 180° ».</li><li>Verso sur le mauvais élève : cochez « Verso en ordre inverse ».</li><li>Impression décalée : réglez le décalage en mm.</li><li>Voyant Card rouge fixe : chargeur vide ; clignotant : bourrage.</li><li>Voyant Ribbon ambre : ruban bientôt vide.</li><li>Voyant Cleaning ambre clignotant : Printing Preferences, Help &amp; Support, Clean Now.</li></ul>
+<p>Source : <a href="https://www.zebra.com/content/dam/zebra_new_ia/en-us/manuals/printers/card/zc100-zc300/zc100-zc300-ug-en.pdf" target="_blank" rel="noopener">guide Zebra ZC100/ZC300</a></p>
+</section>
 <p id="msg"></p>
 <main><div id="list"></div><div id="prev"></div></main>
 <div id="view" hidden><p><button id="close">Fermer l’aperçu</button> <b id="count"></b></p><div id="cards"></div></div>
@@ -2394,7 +2414,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 let db,projects=[],P,urls={},sel=null,shown=[];
 const req=r=>new Promise((ok,ko)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
 const store=(n,m='readonly')=>db.transaction(n,m).objectStore(n);
-async function save(){queueCSV();try{await req(store('p','readwrite').put(P))}catch(e){say('Enregistrement impossible : faites une sauvegarde .json')}}
+async function save(){snapshot();queueCSV();try{await req(store('p','readwrite').put(P))}catch(e){say('Enregistrement impossible : faites une sauvegarde .json')}}
 const say=t=>$('msg').textContent=t;
 const blank=name=>({id:Date.now()+'-'+Math.random().toString(36).slice(2),name,title:'LFI Victor Hugo – Djerba',rows:[]});
 
@@ -2440,7 +2460,7 @@ function upgrade(){
   BX('img',411,528,420,60,{src:'sortieoui',si:'Sortie=Sortie autorisée'}),BX('img',411,528,420,60,{src:'sortienon',si:'Sortie=Sortie non autorisée'}));
  P.v=2;save();
 }
-const met=(e,r)=>{const [k,v]=String(e.si).split('=');return v?r[k]===v:on(r[k])};
+const met=(e,r)=>{const m=String(e.si).match(/^([^!=]+)(!?=)(.*)$/);return m?(r[m[1]]===m[3])==(m[2]=='='):on(r[e.si])};
 const fill=(s,r)=>String(s).replace(/\{([^{}]+)\}/g,(_,k)=>r[k]??'');
 const DEF={c1:'#214e8c',c2:'#e8593b',c3:'#c9a14a',ink:'#14213d',bg:'#ffffff'};
 let pal={};
@@ -2458,7 +2478,7 @@ function qr(v,e){
 const img=(href,e,f)=>`<image href="${esc(href)}" x="${+e.x}" y="${+e.y}" width="${+e.w}" height="${+e.h}" preserveAspectRatio="${f}"/>`;
 const box=(e,f)=>`<rect x="${+e.x}" y="${+e.y}" width="${+e.w}" height="${+e.h}" rx="${+e.rx||0}" fill="${f}"/>`;
 function draw(e,r,edit){
- if(e.si&&!met(e,r))return edit&&!STATUS.test(e.src)?`<rect x="${+e.x}" y="${+e.y}" width="${+e.w}" height="${+e.h}" fill="none" stroke="#999" stroke-dasharray="8 6"/>`:'';
+ if(e.si&&!met(e,r))return edit&&!STATUS.test(e.src)&&!/^(Classe|Numero)/.test(e.si)?`<rect x="${+e.x}" y="${+e.y}" width="${+e.w}" height="${+e.h}" fill="none" stroke="#999" stroke-dasharray="8 6"/>`:'';
  if(e.t=='rect')return e.sc?box(e,paint(e.c,r)).replace('/>',` stroke="${paint(e.sc,r)}" stroke-width="${+e.sw||4}"/>`):box(e,paint(e.c,r));
  if(e.t=='path')return `<path d="${esc(e.d)}" transform="translate(${+e.x} ${+e.y})" fill="${paint(e.c,r)}"/>`;
  if(e.t=='img')return img(asset(e.src),e,'xMidYMid meet');
@@ -2497,7 +2517,7 @@ function props(){
   if(type=='check')return `<label>${l} <input type="checkbox" data-p="${k}" ${e[k]?'checked':''}></label>`;
   if(Array.isArray(type))return `<label>${l} <select data-p="${k}">${type.map((v,i)=>`<option value="${v}" ${e[k]==v?'selected':''}>${['Gauche','Centre','Droite'][i]}</option>`).join('')}</select></label>`;
   return `<label>${l} <input data-p="${k}" size="${k=='text'?36:k=='si'||k=='c'?14:5}" value="${esc(e[k]??'')}"></label>`}).join('')
-  +'<button id="up">Au premier plan</button><button id="rm">Supprimer l’élément</button>';
+  +'<button id="dup">Dupliquer</button><button id="mid">Centrer</button><button id="up">Au premier plan</button><button id="rm">Supprimer l’élément</button>';
 }
 const changed=()=>{save();preview()};
 $('props').oninput=ev=>{const k=ev.target.dataset.p,e=cur();if(!k||!e)return;
@@ -2521,22 +2541,23 @@ $('addR').onclick=()=>addEl(BX('rect',300,300,300,40,{c:'@Couleur'}));
 $('addI').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>addEl(BX('img',400,250,200,150,{src:r.result}));r.readAsDataURL(f);ev.target.value=''};
 $('field').onchange=ev=>{const v=ev.target.value;ev.target.value='';if(!v)return;
  const e=cur();if(e&&e.t=='text'){e.text+=`{${v}}`;props();changed()}else addEl(TX(100,320,40,`{${v}}`))};
-$('reset').onclick=()=>{if(!confirm('Revenir au modèle d’origine pour ce projet ?'))return;P.layout=defaults('LFI Victor Hugo – Djerba');P.v=0;P.tpl='classique';P.pal={};upgrade();pick=null;save();restyle()};
+$('reset').onclick=()=>{if(!confirm('Revenir au modèle d’origine pour ce projet ?'))return;if(P.kind=='staff'){P.layout=TPL.S1.layout();P.tpl='S1';P.pal={...TPL.S1.pal}}else{P.layout=defaults('LFI Victor Hugo – Djerba');P.v=0;P.tpl='classique';P.pal={};upgrade()}pick=null;save();restyle()};
 function list(){
  const c=$('cls').value,q=$('q').value.toLowerCase();
- shown=P.rows.filter(r=>(!c||r.Classe==c)&&(r.Nom+' '+r.Prenom).toLowerCase().includes(q));
+ shown=P.rows.filter(r=>(!c||r.Classe==c)&&(!$('todo').checked||!r.Imprime)&&(r.Nom+' '+r.Prenom).toLowerCase().includes(q));
  if(!shown.includes(sel))sel=shown[0]||null;
- $('list').innerHTML=shown.map((r,i)=>`<div data-i="${i}" class="${r===sel?'on':''}">${esc(r.Nom)} ${esc(r.Prenom)} · ${esc(r.Classe)} ${photoOf(r)?'':'<em>sans photo</em>'}</div>`).join('');
- const miss=P.rows.filter(r=>!photoOf(r)).length;
- say(P.rows.length?`${P.rows.length} élèves, ${shown.length} affichés, ${miss} sans photo.`:'');
+ $('list').innerHTML=shown.map((r,i)=>`<div data-i="${i}" class="${r===sel?'on':''}"><input type="checkbox" data-c="${i}" ${marked.has(r)?'checked':''}>${esc(r.Nom||r.Numero||'')} ${esc(r.Prenom)} · ${esc(r.Classe)} ${photoOf(r)||r.Classe=='Visiteur'?'':'<em>sans photo</em>'}${r.Imprime?' ✅':''}</div>`).join('');
+ const miss=P.rows.filter(r=>!photoOf(r)&&r.Classe!='Visiteur').length;
+ say(P.rows.length?`${P.rows.length} ${P.kind=='staff'?'personne(s)':'élèves'}, ${shown.length} affiché(s), ${miss} sans photo.`:'');
  preview();values();
 }
 async function open(p){
- P=p;sel=null;pick=null;P.layout||=defaults(P.title||'LFI Victor Hugo – Djerba');upgrade();Object.values(urls).forEach(URL.revokeObjectURL);urls={};
+ P=p;sel=null;pick=null;marked.clear();lastBatch=null;P.layout||=defaults(P.title||'LFI Victor Hugo – Djerba');upgrade();Object.values(urls).forEach(URL.revokeObjectURL);urls={};
  for(const f of await req(store('f').getAll(IDBKeyRange.bound([p.id,''],[p.id,'\uffff']))))urls[f.name]=URL.createObjectURL(f.blob);
  $('proj').innerHTML=projects.map(x=>`<option value="${esc(x.id)}" ${x===P?'selected':''}>${esc(x.name)}</option>`).join('');
  if(P.tint){P.pal={...P.pal,c1:P.tint};delete P.tint}$('rev').checked=!!P.rev;gallery();colors();fieldLists();status(link&&link.pid==P.id?`Lié à ${link.handle.name}`:'Aucun fichier lié');$('logo').src=asset('logo1');$('field').innerHTML='<option value="">Insérer un champ…</option>'+Object.keys(P.rows[0]||{Nom:1,Prenom:1,Classe:1}).map(k=>`<option>${esc(k)}</option>`).join('');props();$('q').value='';
- $('cls').innerHTML='<option value="">Toutes les classes</option>'+[...new Set(P.rows.map(r=>r.Classe))].sort().map(c=>`<option>${esc(c)}</option>`).join('');
+ $('cls').innerHTML=`<option value="">${p.kind=='staff'?'Toutes les catégories':'Toutes les classes'}</option>`+[...new Set(P.rows.map(r=>r.Classe))].sort().map(c=>`<option>${esc(c)}</option>`).join('');
+ $('who').hidden=p.kind!='staff';$('dx').value=P.cal?.dx||0;$('dy').value=P.cal?.dy||0;$('rot').checked=!!P.cal?.rot;
  list();
 }
 async function add(p){projects.push(p);P=p;await save();await open(p)}
@@ -2545,7 +2566,7 @@ $('new').onclick=()=>{const n=prompt('Nom du projet');if(n)add(blank(n))};
 $('ren').onclick=()=>{const n=prompt('Nouveau nom',P.name);if(n){P.name=n;save();open(P)}};
 $('del').onclick=async()=>{if(!confirm(`Supprimer le projet « ${P.name} » et ses photos ?`))return;
  await req(store('p','readwrite').delete(P.id));await req(store('f','readwrite').delete(IDBKeyRange.bound([P.id,''],[P.id,'\uffff'])));
- projects=projects.filter(p=>p!==P);projects.length?open(projects[0]):add(blank('Projet 1'))};
+ projects=projects.filter(p=>p!==P);const next=projects.find(p=>p.kind!='staff');next?open(next):add(blank('Projet 1'))};
 $('csv').onchange=async e=>{const file=e.target.files[0];if(!file)return;const b=await file.arrayBuffer();e.target.value='';
  let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(b)}catch{t=new TextDecoder('windows-1252').decode(b)}
  const rows=parseCSV(t);
@@ -2558,7 +2579,7 @@ $('photos').onchange=$('pfiles').onchange=async e=>{const files=[...e.target.fil
  try{const s=store('f','readwrite');await Promise.all(found.map(f=>req(s.put({pid:P.id,name:f.name.toLowerCase(),blob:f}))))}catch{alert('Photos non enregistrées (espace insuffisant ?)')}
  await open(P);if(!found.length)alert('Aucun fichier ne correspond à la colonne Photo. Importez d’abord le CSV.')};
 $('cls').onchange=$('q').oninput=list;
-$('list').onclick=e=>{const d=e.target.closest('[data-i]');if(!d)return;sel=shown[d.dataset.i];
+$('list').onclick=e=>{const c=e.target.dataset.c;if(c!==undefined){e.target.checked?marked.add(shown[c]):marked.delete(shown[c]);return}const d=e.target.closest('[data-i]');if(!d)return;sel=shown[d.dataset.i];
  $('list').querySelector('.on')?.classList.remove('on');d.classList.add('on');preview();values()};
 $('all').onclick=()=>{
  $('count').textContent=`${shown.length} élève(s) : recto et verso`;
@@ -2631,11 +2652,24 @@ const TPL={
  E:{name:'E · Vagues',pal:{c1:'#127c78',c2:'#e8593b'},layout:()=>({front:[WAVE('M0 0H1012V150Q760 240 500 175T0 200Z','@c1'),WAVE('M0 638V585Q250 540 520 600T1012 565V638Z','@c2'),RC(35,22,330,125,'#ffffff',{rx:20}),L1(68,25,264,120),TI(970,90,48,YEAR,{c:'#ffffff',b:1,a:'end'}),PH(60,235,250,320,125),TI(350,330,70,'{Nom}',{c:'@c1',b:1,m:620}),TI(350,395,48,'{Prenom}',{m:620}),TI(350,455,42,'Classe : **{Classe}**'),...regime([350,485,290,62],[655,485,320,62])],
   back:[WAVE('M0 0H1012V120Q760 190 500 130T0 150Z','@c1'),WAVE('M0 638V585Q250 540 520 600T1012 565V638Z','@c2'),TI(506,85,46,SCHOOL,{c:'#ffffff',b:1,a:'middle',m:900}),QR(80,215,300),TI(450,265,42,INFO,{c:'@c1',b:1,m:540}),TI(450,315,32,SCAN),...meals([450,355,220,75],[690,355,220,75]),TI(450,490,34,WHO,{m:540})]})},
  F:{name:'F · Cadre épuré',pal:{c1:'#214e8c'},layout:()=>({front:[RC(16,16,980,606,'none',{rx:30,sc:'@c1',sw:6}),L1(45,35),L2(765,58),PH(732,205,230,295,14),TI(55,270,30,'NOM'),TI(55,335,70,'{Nom}',{b:1,m:650}),TI(55,385,30,'PRÉNOM'),TI(55,440,50,'{Prenom}',{m:650}),TI(55,490,30,'CLASSE'),TI(55,550,52,'{Classe}',{c:'@c1',b:1}),...regime([290,515,290,62],[600,515,370,62])],
-  back:[RC(16,16,980,606,'none',{rx:30,sc:'@c1',sw:6}),TI(506,90,46,SCHOOL,{c:'@c1',b:1,a:'middle',m:900}),QR(370,135,272),TI(506,475,36,INFO,{b:1,a:'middle'}),...meals([270,495,220,75],[522,495,220,75]),who(605)]})}
+  back:[RC(16,16,980,606,'none',{rx:30,sc:'@c1',sw:6}),TI(506,90,46,SCHOOL,{c:'@c1',b:1,a:'middle',m:900}),QR(370,135,272),TI(506,475,36,INFO,{b:1,a:'middle'}),...meals([270,495,220,75],[522,495,220,75]),who(605)]})},
+ S1:{staff:true,name:'Prestige',pal:{c2:'#c9a14a',c3:'#101c38'},layout:()=>({front:[RC(0,0,1012,190,'@c3'),RC(0,190,1012,10,'@c2'),RC(30,28,370,140,'#ffffff',{rx:14}),L1(66,30),TI(970,92,42,'LFI Victor Hugo',{c:'#ffffff',b:1,a:'end',m:520}),TI(970,145,30,'DJERBA · AFLEC',{c:'@c2',a:'end'}),
+   {...PH(48,232,250,322,12),si:'Classe!=Visiteur'},TI(340,315,64,'{Nom}',{b:1,m:630,si:'Classe!=Visiteur'}),TI(340,375,46,'{Prenom}',{m:630,si:'Classe!=Visiteur'}),RC(340,405,90,6,'@c2',{si:'Classe!=Visiteur'}),TI(340,465,38,'{Fonction}',{m:630,si:'Classe!=Visiteur'}),
+   TI(506,390,130,'VISITEUR',{c:'@Couleur',b:1,a:'middle',si:'Classe=Visiteur',m:900}),TI(506,480,56,'{Numero}',{b:1,a:'middle',si:'Classe=Visiteur'}),
+   RC(0,572,1012,66,'@Couleur'),TI(506,617,38,'{Classe}',{c:'#ffffff',b:1,a:'middle'})],
+  back:[RC(0,0,1012,638,'@c3'),RC(321,50,370,150,'#ffffff',{rx:16}),L1(357,57),TI(506,285,44,'Carte professionnelle',{c:'@c2',b:1,a:'middle',si:'Classe!=Visiteur'}),TI(506,285,44,'Badge visiteur',{c:'@c2',b:1,a:'middle',si:'Classe=Visiteur'}),
+   TI(506,350,30,'Cette carte est strictement personnelle.',{c:'#ffffff',a:'middle',si:'Classe!=Visiteur'}),TI(506,350,30,'À porter de façon visible et à restituer à l’accueil.',{c:'#ffffff',a:'middle',si:'Classe=Visiteur',m:900}),TI(506,395,30,'En cas de perte, merci de la rapporter au lycée.',{c:'#ffffff',a:'middle',m:900}),
+   RC(120,440,772,3,'@c2'),TI(506,500,36,'Lycée Français International Victor Hugo',{c:'#ffffff',b:1,a:'middle',m:900}),TI(506,548,30,'Djerba · Année scolaire '+YEAR,{c:'#ffffff',a:'middle'}),TI(506,605,28,'{Numero}',{c:'@c2',a:'middle',si:'Numero'})]})},
+ S2:{staff:true,name:'Épuré',pal:{ink:'#101c38'},layout:()=>({front:[RC(0,0,28,638,'@Couleur'),L1(60,26),L2(778,45),RC(60,182,912,3,'#d5d9e0'),
+   {...PH(722,218,250,322,12),si:'Classe!=Visiteur'},TI(60,300,66,'{Nom}',{b:1,m:630,si:'Classe!=Visiteur'}),TI(60,362,46,'{Prenom}',{m:630,si:'Classe!=Visiteur'}),TI(60,440,36,'{Fonction}',{m:630,si:'Classe!=Visiteur'}),
+   TI(506,380,130,'VISITEUR',{c:'@Couleur',b:1,a:'middle',si:'Classe=Visiteur',m:900}),TI(506,470,56,'{Numero}',{b:1,a:'middle',si:'Classe=Visiteur'}),
+   RC(60,480,420,64,'@Couleur',{rx:8,si:'Classe!=Visiteur'}),TI(270,524,36,'{Classe}',{c:'#ffffff',b:1,a:'middle',m:400,si:'Classe!=Visiteur'}),TI(506,605,26,'Lycée Français International Victor Hugo · Djerba · '+YEAR,{a:'middle',m:900})],
+  back:[RC(0,0,28,638,'@Couleur'),L1(357,50),TI(520,290,44,'Lycée Français International Victor Hugo',{b:1,a:'middle',m:900}),TI(520,345,32,'Djerba',{a:'middle'}),
+   TI(520,430,30,'Cette carte est strictement personnelle.',{a:'middle',si:'Classe!=Visiteur'}),TI(520,430,30,'Badge à restituer à l’accueil en quittant l’établissement.',{a:'middle',si:'Classe=Visiteur',m:900}),TI(520,478,30,'En cas de perte, merci de la rapporter au lycée.',{a:'middle',m:900}),TI(520,575,30,'{Numero}',{c:'@Couleur',b:1,a:'middle',si:'Numero'})]})}
 };
 const SAMPLE={Nom:'EXEMPLE',Prenom:'Alice',Classe:'4e A',QR:'DEMO-0001',BadgeExterne:'',BadgeDP:'oui',Sortie:'Sortie autorisée'};
 function gallery(){
- $('gallery').innerHTML=Object.entries(TPL).map(([k,t])=>`<button data-t="${k}" class="${(P.tpl||'classique')==k?'on':''}">${card('front',SAMPLE,0,{layout:t.layout(),pal:t.pal})}${t.name}</button>`).join('');
+ $('gallery').innerHTML=Object.entries(TPL).filter(([k,t])=>!!t.staff==(P.kind=='staff')).map(([k,t])=>`<button data-t="${k}" class="${(P.tpl||'classique')==k?'on':''}">${card('front',P.kind=='staff'?{Nom:'EXEMPLE',Prenom:'Alice',Classe:'Professeur',Fonction:'Mathématiques',Couleur:'#1d4f91'}:SAMPLE,0,{layout:t.layout(),pal:t.pal})}${t.name}</button>`).join('');
  pal=P.pal||{}}
 const CNAMES={c1:'Principale',c2:'Secondaire',c3:'Accent',ink:'Texte',bg:'Fond'};
 function colors(){
@@ -2651,22 +2685,31 @@ $('aflec').onclick=()=>{P.pal={...P.pal,c1:'#235890',c2:'#e61022',c3:'#39a837'};
 $('nocol').onclick=()=>{P.pal={...TPL[P.tpl||'classique'].pal};save();restyle()};
 $('rev').onchange=e=>{P.rev=e.target.checked;save()};
 const okDesigns=o=>Object.fromEntries(Object.entries(o||{}).filter(([k,d])=>TPL[k]&&okLayout(d?.layout)));
+const filesOf=id=>req(store('f').getAll(IDBKeyRange.bound([id,''],[id,'\uffff'])));
+async function pack(p,extra){const files=await filesOf(p.id),parts=[JSON.stringify({...p,...extra}).slice(0,-1),',"photos":{'];
+ for(const [i,f] of files.entries())parts.push((i?',':'')+JSON.stringify(f.name)+':'+JSON.stringify(await read(f.blob)));
+ parts.push('}}');return {parts,n:files.length}}
 $('save').onclick=async()=>{
  say('Préparation de la sauvegarde…');
- const files=await req(store('f').getAll(IDBKeyRange.bound([P.id,''],[P.id,'\uffff'])));
- const parts=[JSON.stringify({...P,theme:$('theme').value}).slice(0,-1),',"photos":{'];
- for(const [i,f] of files.entries())parts.push((i?',':'')+JSON.stringify(f.name)+':'+JSON.stringify(await read(f.blob)));
- parts.push('}}');
- download(fname()+' sauvegarde.json',new Blob(parts),'application/json');
- say(`Sauvegarde créée : ${P.rows.length} élèves, ${files.length} photos, design et réglages. Ce fichier contient des données d’élèves.`)};
+ const main=P.kind=='staff'?projects.find(p=>p.kind!='staff'):P,staff=projects.find(p=>p.kind=='staff');
+ const a=await pack(main,{theme:$('theme').value,staff:undefined}),parts=a.parts;let n=a.n;
+ if(staff){const b=await pack(staff);parts[parts.length-1]='}';parts.push(',"staff":',...b.parts,'}');n+=b.n}
+ download(main.name.replace(/[^\p{L}\p{N} _-]/gu,'')+' sauvegarde.json',new Blob(parts),'application/json');
+ say(`Sauvegarde créée : ${main.rows.length} élèves, ${staff?.rows.length||0} personnel(s), ${n} photos. Ce fichier contient des données personnelles.`)};
+async function unpack(p){
+ const n={...blank(String(p.name||'Restauré')),kind:p.kind=='staff'?'staff':undefined,cal:p.cal,title:String(p.title||''),layout:okLayout(p.layout)?p.layout:undefined,v:p.v,tint:p.tint,pal:p.pal,tpl:TPL[p.tpl]?p.tpl:undefined,designs:okDesigns(p.designs),rev:!!p.rev,badges:okImages(p.badges),rows:p.rows};
+ const photos=Object.entries(p.photos||{}).filter(([,v])=>String(v).startsWith('data:image/'));
+ for(const [name,url] of photos){const blob=await (await fetch(url)).blob();await req(store('f','readwrite').put({pid:n.id,name,blob}))}
+ return {n,count:photos.length}}
+async function drop(p){await req(store('p','readwrite').delete(p.id));await req(store('f','readwrite').delete(IDBKeyRange.bound([p.id,''],[p.id,'\uffff'])));projects=projects.filter(x=>x!==p)}
 $('load').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;
  try{say('Restauration…');const p=JSON.parse(await file.text());if(!Array.isArray(p.rows))throw 0;
-  const n={...blank(String(p.name||'Restauré')),title:String(p.title||''),layout:okLayout(p.layout)?p.layout:undefined,v:p.v,tint:p.tint,pal:p.pal,tpl:TPL[p.tpl]?p.tpl:undefined,designs:okDesigns(p.designs),rev:!!p.rev,badges:okImages(p.badges),rows:p.rows};
-  const photos=Object.entries(p.photos||{}).filter(([,v])=>String(v).startsWith('data:image/'));
-  for(const [name,url] of photos){const blob=await (await fetch(url)).blob();await req(store('f','readwrite').put({pid:n.id,name,blob}))}
-  await add(n);if(p.theme!==undefined){setTheme(p.theme);try{localStorage.theme=p.theme}catch{}}
-  say(`Projet restauré : ${n.rows.length} élèves, ${photos.length} photos.`)}catch{alert('Fichier non valide ou espace insuffisant')}};
-$('tabs').onclick=e=>{const t=e.target.dataset.go;if(!t)return;document.body.dataset.tab=t;pick=null;props();preview()};
+  let extra='',more=0;
+  if(p.staff&&Array.isArray(p.staff.rows)){const old=projects.find(x=>x.kind=='staff');
+   if(!old||confirm('Remplacer le personnel actuel par celui de la sauvegarde ?')){const s=await unpack({...p.staff,kind:'staff'});if(old)await drop(old);projects.push(s.n);await req(store('p','readwrite').put(s.n));extra=`, ${s.n.rows.length} personnel(s)`;more=s.count}}
+  const {n,count}=await unpack(p);await add(n);if(p.theme!==undefined){setTheme(p.theme);try{localStorage.theme=p.theme}catch{}}
+  say(`Restauré : ${n.rows.length} ${n.kind=='staff'?'personnes':'élèves'}${extra}, ${count+more} photos.`)}catch{alert('Fichier non valide ou espace insuffisant')}};
+$('tabs').onclick=async e=>{const t=e.target.dataset.go;if(!t)return;await goTab(t);document.body.dataset.tab=t;pick=null;props();preview()};
 const columns=()=>[...new Set(P.rows.flatMap(Object.keys))].filter(k=>k!='_m');
 function csvText(rows){const keys=columns(),q=v=>/[;"\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
  return [keys,...rows.map(r=>keys.map(k=>String(r[k]??'')))].map(l=>l.map(q).join(';')).join('\r\n')}
@@ -2697,14 +2740,14 @@ function loadRows(rows){
  for(const r of rows){const o=r.QR&&old.get(r.QR);if(!o)continue;const m={...o._m};for(const k in m)if((r[k]??'')!==(o[k]??''))m[k]=Date.now();if(o._m)r._m=m}
  P.rows=rows;sel=rows.find(r=>r.QR&&r.QR===keep)||null;pick=null;classes();upgrade();fieldLists();list()}
 function classes(){const c=$('cls').value;
- $('cls').innerHTML='<option value="">Toutes les classes</option>'+[...new Set(P.rows.map(r=>r.Classe))].sort().map(x=>`<option>${esc(x)}</option>`).join('');
+ $('cls').innerHTML=`<option value="">${P.kind=='staff'?'Toutes les catégories':'Toutes les classes'}</option>`+[...new Set(P.rows.map(r=>r.Classe))].sort().map(x=>`<option>${esc(x)}</option>`).join('');
  $('cls').value=c;if($('cls').selectedIndex<0)$('cls').value=''}
 function fieldLists(){const o=columns().map(k=>`<option>${esc(k)}</option>`).join('');$('pf').innerHTML=o;$('field').innerHTML='<option value="">Insérer un champ…</option>'+o}
 function values(){
  $('values').innerHTML=sel?`<b>Valeurs de ${esc(sel.Prenom)} ${esc(sel.Nom)}</b>`+columns().map((k,i)=>`<div><label>${esc(k)}<input data-f="${i}" value="${esc(sel[k]??'')}" ${k=='QR'?'readonly':''}></label>${k=='QR'||k=='Nom'||k=='Prenom'||k=='Photo'?'':`<button data-all="${i}" title="Copier cette valeur sur toute la liste affichée">→ liste</button>`}</div>`).join(''):'Importez ou liez un CSV, puis choisissez un élève.'}
 const setValue=(r,k,v)=>{r[k]=v;r._m={...r._m,[k]:Date.now()}};
 $('values').oninput=e=>{const k=columns()[e.target.dataset.f];if(!k||!sel||k=='QR')return;setValue(sel,k,e.target.value);save();preview()};
-$('values').onchange=e=>{if(e.target.dataset.f===undefined)return;classes();const row=$('list').querySelector('.on');if(row)row.firstChild.textContent=`${sel.Nom} ${sel.Prenom} · ${sel.Classe} `};
+$('values').onchange=e=>{if(e.target.dataset.f===undefined)return;classes();const row=$('list').querySelector('.on');if(row)row.childNodes[1].textContent=`${sel.Nom} ${sel.Prenom} · ${sel.Classe} `};
 $('values').onclick=e=>{const k=columns()[e.target.dataset.all];if(!k||!sel)return;
  if(!confirm(`Copier « ${sel[k]??''} » dans « ${k} » pour ${shown.length} élève(s) ?`))return;
  for(const r of shown)setValue(r,k,sel[k]??'');save();classes();list();say(`Champ « ${k} » rempli pour ${shown.length} élève(s).`)};
@@ -2725,22 +2768,70 @@ $('link').onclick=async()=>{
   link=null;loadRows(rows);await save();link={handle,pid:P.id,mtime:file.lastModified,text:csvText(P.rows)};status(`Lié à ${handle.name}`)
  }catch(e){if(e.name!='AbortError')alert('Impossible de lier ce fichier')}};
 setInterval(syncCSV,2000);
-async function build(side){
- const rows=$('scope').value=='one'?(sel?[sel]:[]):shown;
- $('print').innerHTML=(side=='back'&&$('rev').checked?[...rows].reverse():rows).map(r=>card(side,r)).join('');
- const box=$('print');box.style.cssText='display:block;position:absolute;left:-9999px;width:1012px';fit(box);box.style.cssText='';
- await Promise.all([...box.querySelectorAll('image')].map(i=>i.decode?i.decode().catch(()=>{}):0));
- return rows;
+const marked=new Set();let lastBatch=null;
+const chosen=()=>$('scope').value=='one'?(sel?[sel]:[]):$('scope').value=='checked'?P.rows.filter(r=>marked.has(r)):shown;
+function place(svg,side){const c=P.cal||{};return svg.replace('<svg ',`<svg style="transform:translate(${+c.dx||0}mm,${+c.dy||0}mm) rotate(${side=='back'&&c.rot?180:0}deg)" `)}
+async function ready(){const box=$('print');box.style.cssText='display:block;position:absolute;left:-9999px;width:1012px';fit(box);box.style.cssText='';
+ await Promise.all([...box.querySelectorAll('image')].map(i=>i.decode?i.decode().catch(()=>{}):0))}
+async function build(side,rows=chosen()){
+ $('print').innerHTML=(side=='back'&&$('rev').checked?[...rows].reverse():rows).map(r=>place(card(side,r),side)).join('');
+ await ready();return rows;
 }
 document.querySelectorAll('[data-side]').forEach(b=>b.onclick=async()=>{
- const side=b.dataset.side,rows=await build(side);if(!rows.length)return;
- const miss=side=='front'?rows.filter(r=>!photoOf(r)).length:0;
+ const side=b.dataset.side;let rows=chosen();
+ if(side=='back'&&lastBatch&&(lastBatch.length!=rows.length||lastBatch.some((r,i)=>r!==rows[i]))&&confirm(`Imprimer le verso des mêmes ${lastBatch.length} carte(s) que le dernier recto ?`))rows=lastBatch;
+ if(!rows.length){alert('Aucune carte choisie.');return}
+ const miss=side=='front'?rows.filter(r=>!photoOf(r)&&r.Classe!='Visiteur').length:0;
  if((rows.length>1||miss)&&!confirm(`${rows.length} carte(s) ${side=='front'?'RECTO':'VERSO'}${miss?`, dont ${miss} SANS PHOTO`:''}. Continuer ?`))return;
- print()});
+ await build(side,rows);print();
+ if(side=='front'){lastBatch=[...rows];say(`Recto envoyé (${rows.length}). Rechargez les cartes, puis « 2. Imprimer VERSO ».`)}
+ else{lastBatch=null;if(confirm(`Les ${rows.length} carte(s) sont-elles bien imprimées ? (OK : les marquer « imprimées »)`)){const d=new Date().toLocaleDateString('fr');for(const r of P.rows)r.Imprime??='';for(const r of rows)setValue(r,'Imprime',d);save();list()}}});
+$('checkAll').onclick=()=>{shown.forEach(r=>marked.add(r));$('scope').value='checked';list()};
+$('checkNone').onclick=()=>{marked.clear();list()};
+$('todo').onchange=list;
+$('unprint').onclick=()=>{const rows=chosen();if(!rows.length||!confirm(`Effacer la marque « imprimée » de ${rows.length} carte(s) ?`))return;for(const r of rows)if(r.Imprime)setValue(r,'Imprime','');save();list()};
+const calib=()=>{P.cal={dx:+$('dx').value||0,dy:+$('dy').value||0,rot:$('rot').checked};save()};
+$('dx').onchange=$('dy').onchange=$('rot').onchange=calib;
+document.querySelectorAll('[data-test]').forEach(b=>b.onclick=async()=>{const side=b.dataset.test;calib();
+ $('print').innerHTML=place(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1012 638" font-family="Arial"><rect x="24" y="24" width="964" height="590" fill="none" stroke="#000" stroke-width="4"/><text x="506" y="130" font-size="60" text-anchor="middle">▲ HAUT ▲</text><text x="506" y="350" font-size="120" font-weight="700" text-anchor="middle">${side=='front'?'RECTO':'VERSO'}</text><text x="60" y="580" font-size="44">GAUCHE</text><text x="952" y="580" font-size="44" text-anchor="end">DROITE</text></svg>`,side);print()});
 
+// ---------- personnel
+const CATS={Professeur:'#1d4f91',AED:'#127c78',Direction:'#7a1f2b',Administration:'#4b3f72',Visiteur:'#b45309'};
+const staffRow=o=>{const cat=Object.keys(CATS).find(k=>k.toLowerCase()==String(o.Classe||o.Categorie||'').toLowerCase())||'Professeur';
+ return {Nom:o.Nom||'',Prenom:o.Prenom||'',Classe:cat,Fonction:o.Fonction||'',Numero:o.Numero||'',Couleur:color(o.Couleur,CATS[cat]),Photo:o.Photo||'',Imprime:o.Imprime||'',QR:o.QR||'P-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}};
+const blankStaff=()=>({...blank('Personnel'),kind:'staff',tpl:'S1',v:2,pal:{...TPL.S1.pal},layout:TPL.S1.layout()});
+async function goTab(t){
+ if(t=='staff'&&P.kind!='staff'){const s=projects.find(p=>p.kind=='staff');s?await open(s):await add(blankStaff())}
+ if(t=='eleves'&&P.kind=='staff'){const s=projects.find(p=>p.kind!='staff');s?await open(s):await add(blank('Projet 1'))}}
+const refresh=async()=>{await save();await open(P)};
+async function putPhoto(row,file){if(!file)return;row.Photo=row.QR+(file.type=='image/png'?'.png':'.jpg');await req(store('f','readwrite').put({pid:P.id,name:row.Photo.toLowerCase(),blob:file}))}
+$('s_add').onclick=async()=>{const nom=$('s_nom').value.trim(),cat=$('s_cat').value;
+ if(!nom&&cat!='Visiteur'){alert('Saisissez au moins le nom.');return}
+ const r=staffRow({Nom:nom.toUpperCase(),Prenom:$('s_pre').value.trim(),Classe:cat,Fonction:$('s_fon').value.trim(),Numero:$('s_num').value.trim()});
+ await putPhoto(r,$('s_photo').files[0]);P.rows.push(r);for(const id of ['s_nom','s_pre','s_fon','s_num','s_photo'])$(id).value='';
+ await refresh();sel=r;$('list').querySelectorAll('div').forEach((d,i)=>d.classList.toggle('on',shown[i]===r));preview();values();say(`${r.Prenom} ${r.Nom||'Visiteur'} ajouté(e).`)};
+$('s_visit').onclick=async()=>{const n=P.rows.filter(r=>r.Classe=='Visiteur').length;
+ for(let i=1;i<=10;i++)P.rows.push(staffRow({Classe:'Visiteur',Numero:'V-'+String(n+i).padStart(3,'0')}));await refresh()};
+$('s_one').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!sel){alert('Choisissez une personne.');return}await putPhoto(sel,f);await refresh()};
+$('s_csv').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const rows=parseCSV(await readText(f));
+ if(!rows.length||!('Nom' in rows[0])){alert('CSV non reconnu : colonnes attendues Nom;Prenom;Categorie;Fonction;Numero;Photo');return}
+ if(P.rows.length&&!confirm(`Remplacer les ${P.rows.length} personne(s) ?`))return;P.rows=rows.map(staffRow);await refresh()};
+$('s_pfiles').onchange=async e=>{const files=[...e.target.files];e.target.value='';const want=new Set(P.rows.map(r=>r.Photo.toLowerCase()));let n=0;
+ for(const f of files)if(want.has(f.name.toLowerCase())){await req(store('f','readwrite').put({pid:P.id,name:f.name.toLowerCase(),blob:f}));n++}await open(P);say(`${n} photo(s) ajoutée(s).`)};
+$('s_del').onclick=async()=>{const rows=marked.size?P.rows.filter(r=>marked.has(r)):sel?[sel]:[];if(!rows.length||!confirm(`Supprimer ${rows.length} personne(s) ?`))return;
+ P.rows=P.rows.filter(r=>!rows.includes(r));await refresh()};
+
+// ---------- design : annuler, dupliquer, centrer
+const history_={};
+function snapshot(){const s=JSON.stringify([P.layout,P.pal,P.tpl]),h=history_[P.id]||=[];if(h.at(-1)!==s){h.push(s);if(h.length>60)h.shift()}}
+$('undo').onclick=()=>{const h=history_[P.id];if(!h||h.length<2){say('Rien à annuler.');return}h.pop();[P.layout,P.pal,P.tpl]=JSON.parse(h.at(-1));pick=null;save();restyle()};
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='z'&&document.body.dataset.tab=='design'&&!/INPUT|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$('undo').click()}});
+$('props').addEventListener('click',ev=>{const e=cur();if(!e)return;const l=P.layout[pick.side];
+ if(ev.target.id=='dup'){l.push({...e,x:e.x+25,y:e.y+25});pick.k=l.length-1;props();changed()}
+ if(ev.target.id=='mid'){if(e.t=='text'){e.a='middle';e.x=506}else if(e.t!='path')e.x=Math.round((1012-e.w)/2);props();changed()}});
 
 (async()=>{const o=indexedDB.open('cartes',1);
  o.onupgradeneeded=()=>{o.result.createObjectStore('p',{keyPath:'id'});o.result.createObjectStore('f',{keyPath:['pid','name']})};
  db=await req(o);projects=await req(store('p').getAll());
- projects.length?open(projects[0]):add(blank('Projet 1'))})();
+ const first=projects.find(p=>p.kind!='staff');first?open(first):add(blank('Projet 1'))})();
 </script></body></html>
