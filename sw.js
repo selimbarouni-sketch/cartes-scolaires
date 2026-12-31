@@ -1,4 +1,4 @@
-const C='cartes-v6',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
+const C='cartes-v7',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
 // réseau d'abord (mises à jour), cache si hors connexion
