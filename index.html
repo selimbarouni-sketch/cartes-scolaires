@@ -32,12 +32,12 @@ figure{margin:0 16px 0 0;display:inline-block;width:100%;max-width:560px}
 #cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(520px,100%),1fr));gap:14px;padding-bottom:16px}#cards>div{display:flex;gap:6px;content-visibility:auto;contain-intrinsic-size:auto 170px}#cards svg{width:50%;height:auto;box-shadow:0 1px 4px #0003}
  #tabs{display:flex;gap:6px;margin:10px 12px 0;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:999px}
  #tabs button{border-color:transparent;padding:9px 22px}
- body[data-tab=eleves] #tabs [data-go=eleves],body[data-tab=design] #tabs [data-go=design],body[data-tab=print] #tabs [data-go=print],body[data-tab=projet] #tabs [data-go=projet]{background:var(--main);color:#fff}
- body[data-tab=eleves] .bar:not([data-in~=eleves]),body[data-tab=design] .bar:not([data-in~=design]),body[data-tab=print] .bar:not([data-in~=print]),body[data-tab=projet] .bar:not([data-in~=projet]){display:none}
+ body[data-tab=eleves] #tabs [data-go=eleves],body[data-tab=fields] #tabs [data-go=fields],body[data-tab=design] #tabs [data-go=design],body[data-tab=print] #tabs [data-go=print],body[data-tab=projet] #tabs [data-go=projet]{background:var(--main);color:#fff}
+ body[data-tab=eleves] .bar:not([data-in~=eleves]),body[data-tab=fields] .bar:not([data-in~=fields]),body[data-tab=design] .bar:not([data-in~=design]),body[data-tab=print] .bar:not([data-in~=print]),body[data-tab=projet] .bar:not([data-in~=projet]){display:none}
  body[data-tab=projet] main{display:none}body[data-tab=design] main{grid-template-columns:1fr}body[data-tab=design] #list{display:none}
  summary{cursor:pointer;list-style:none;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-weight:600}summary::-webkit-details-marker{display:none}
  details[open]{flex-basis:100%}details>div{display:flex;flex-wrap:wrap;gap:8px;padding-top:8px;align-items:center}
- #gallery{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding:2px}#gallery button{border-radius:10px;padding:5px;flex:0 0 auto}#gallery svg{width:150px;height:95px;display:block;border:1px solid var(--line)}#gallery button.on{outline:3px solid var(--main)}
+ #values label{display:flex;flex-direction:column;font-size:12px;gap:2px}#values input{width:170px}#values b{flex-basis:100%}#gallery{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding:2px}#gallery button{border-radius:10px;padding:5px;flex:0 0 auto}#gallery svg{width:150px;height:95px;display:block;border:1px solid var(--line)}#gallery button.on{outline:3px solid var(--main)}
  #colors{display:flex;flex-wrap:wrap;gap:10px}#colors input,#props input[type=color]{width:42px;height:30px;padding:2px;border-radius:8px;cursor:pointer}
  @media print{
  @page{size:85.6mm 54mm;margin:0}
@@ -50,7 +50,7 @@ figure{margin:0 16px 0 0;display:inline-block;width:100%;max-width:560px}
 @media(max-width:760px){main{grid-template-columns:1fr}#list{height:35vh}#top h1{font-size:17px}#logo{height:42px}.bar{margin:6px 6px 0;padding:8px}#tabs{position:fixed;bottom:0;left:0;right:0;z-index:8;margin:0;border-radius:0;padding:4px;gap:2px}#tabs button{flex:1;min-width:0;padding:10px 0;font-size:12px}body{padding-bottom:70px}button,select,.f{padding:9px 12px}input[data-p=text]{width:100%}}
 </style></head><body data-tab="eleves">
 <div id="top"><img id="logo" alt="Logo de l’établissement"><div><h1>Cartes scolaires</h1><small>LFI Victor Hugo – Djerba</small></div></div>
-<nav id="tabs"><button data-go="eleves">👥 Élèves</button><button data-go="design">🎨 Design</button><button data-go="print">🖨️ Imprimer</button><button data-go="projet">💾 Projet</button></nav>
+<nav id="tabs"><button data-go="eleves">👥 Élèves</button><button data-go="fields">🔗 Publipostage</button><button data-go="design">🎨 Design</button><button data-go="print">🖨️ Imprimer</button><button data-go="projet">💾 Projet</button></nav>
 
 <div class="bar" data-in="eleves">
 <label class="f">Importer CSV<input id="csv" type="file" accept=".csv"></label>
@@ -62,6 +62,11 @@ figure{margin:0 16px 0 0;display:inline-block;width:100%;max-width:560px}
 <option value="ext">Externe</option><option value="dp">Interne (avec Cantine)</option><option value="reg0">Effacer le régime</option>
 <option value="s1">Sortie autorisée</option><option value="s0">Sortie non autorisée</option><option value="s">Effacer la sortie</option></select>
 <button id="actOne">Élève sélectionné</button><button id="actList">Toute la liste affichée</button></div>
+
+<div class="bar" data-in="fields"><b>Fichier de données :</b><button class="p" id="link">Lier mon fichier CSV</button><span id="linked">Aucun fichier lié</span></div>
+<div class="bar" data-in="fields"><b>Nouveau champ :</b><input type="text" id="nf" placeholder="Ex. : Casier"><button id="addF">Créer le champ</button></div>
+<div class="bar" data-in="fields"><b>Placer sur la carte :</b><select id="pf"></select><select id="pside"><option value="front">Recto</option><option value="back">Verso</option></select><button id="place">Ajouter à la carte</button></div>
+<div class="bar" data-in="fields" id="values"></div>
 
 <div class="bar" data-in="design"><b>Modèles :</b><div id="gallery"></div></div>
 <div class="bar" data-in="design"><b>Couleurs :</b><span id="colors"></span><button id="aflec">Couleurs AFLEC</button><button id="nocol">Couleurs d’origine</button></div>
@@ -79,7 +84,7 @@ figure{margin:0 16px 0 0;display:inline-block;width:100%;max-width:560px}
 <div class="bar" data-in="projet"><b>Travail à plusieurs :</b><label class="f">Fusionner le travail d’un collègue<input id="merge" type="file" accept=".json"></label></div>
 <div class="bar" data-in="projet"><b>Apparence :</b><select id="theme"><option value="">Bleu</option><option value="vert">Vert</option><option value="bordeaux">Bordeaux</option><option value="violet">Violet</option><option value="sombre">Sombre</option></select></div>
 
-<div class="bar" data-in="eleves print" id="filter"><select id="cls"></select><input type="text" id="q" placeholder="Rechercher un nom"></div>
+<div class="bar" data-in="eleves fields print" id="filter"><select id="cls"></select><input type="text" id="q" placeholder="Rechercher un nom"></div>
 <p id="msg"></p>
 <main><div id="list"></div><div id="prev"></div></main>
 <div id="view" hidden><p><button id="close">Fermer l’aperçu</button> <b id="count"></b></p><div id="cards"></div></div>
@@ -2389,7 +2394,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 let db,projects=[],P,urls={},sel=null,shown=[];
 const req=r=>new Promise((ok,ko)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
 const store=(n,m='readonly')=>db.transaction(n,m).objectStore(n);
-async function save(){try{await req(store('p','readwrite').put(P))}catch(e){say('Enregistrement impossible : faites une sauvegarde .json')}}
+async function save(){queueCSV();try{await req(store('p','readwrite').put(P))}catch(e){say('Enregistrement impossible : faites une sauvegarde .json')}}
 const say=t=>$('msg').textContent=t;
 const blank=name=>({id:Date.now()+'-'+Math.random().toString(36).slice(2),name,title:'LFI Victor Hugo – Djerba',rows:[]});
 
@@ -2524,13 +2529,13 @@ function list(){
  $('list').innerHTML=shown.map((r,i)=>`<div data-i="${i}" class="${r===sel?'on':''}">${esc(r.Nom)} ${esc(r.Prenom)} · ${esc(r.Classe)} ${photoOf(r)?'':'<em>sans photo</em>'}</div>`).join('');
  const miss=P.rows.filter(r=>!photoOf(r)).length;
  say(P.rows.length?`${P.rows.length} élèves, ${shown.length} affichés, ${miss} sans photo.`:'');
- preview();
+ preview();values();
 }
 async function open(p){
  P=p;sel=null;pick=null;P.layout||=defaults(P.title||'LFI Victor Hugo – Djerba');upgrade();Object.values(urls).forEach(URL.revokeObjectURL);urls={};
  for(const f of await req(store('f').getAll(IDBKeyRange.bound([p.id,''],[p.id,'\uffff']))))urls[f.name]=URL.createObjectURL(f.blob);
  $('proj').innerHTML=projects.map(x=>`<option value="${esc(x.id)}" ${x===P?'selected':''}>${esc(x.name)}</option>`).join('');
- if(P.tint){P.pal={...P.pal,c1:P.tint};delete P.tint}$('rev').checked=!!P.rev;gallery();colors();$('logo').src=asset('logo1');$('field').innerHTML='<option value="">Insérer un champ…</option>'+Object.keys(P.rows[0]||{Nom:1,Prenom:1,Classe:1}).map(k=>`<option>${esc(k)}</option>`).join('');props();$('q').value='';
+ if(P.tint){P.pal={...P.pal,c1:P.tint};delete P.tint}$('rev').checked=!!P.rev;gallery();colors();fieldLists();status(link&&link.pid==P.id?`Lié à ${link.handle.name}`:'Aucun fichier lié');$('logo').src=asset('logo1');$('field').innerHTML='<option value="">Insérer un champ…</option>'+Object.keys(P.rows[0]||{Nom:1,Prenom:1,Classe:1}).map(k=>`<option>${esc(k)}</option>`).join('');props();$('q').value='';
  $('cls').innerHTML='<option value="">Toutes les classes</option>'+[...new Set(P.rows.map(r=>r.Classe))].sort().map(c=>`<option>${esc(c)}</option>`).join('');
  list();
 }
@@ -2546,7 +2551,7 @@ $('csv').onchange=async e=>{const file=e.target.files[0];if(!file)return;const b
  const rows=parseCSV(t);
  if(!rows.length||!('Nom' in rows[0])){alert('CSV non reconnu : colonne « Nom » absente.');return}
  if(P.rows.length&&!confirm(`Remplacer les ${P.rows.length} élèves de ce projet ?`))return;
- P.rows=rows;upgrade();await save();open(P)};
+ if(link?.pid==P.id){link=null;status('Aucun fichier lié')}P.rows=rows;upgrade();await save();open(P)};
 $('photos').onchange=$('pfiles').onchange=async e=>{const files=[...e.target.files].filter(f=>/\.(jpe?g|png)$/i.test(f.name));e.target.value='';
  const wanted=new Set(P.rows.map(r=>(r.Photo||'').toLowerCase()));
  const found=files.filter(f=>wanted.has(f.name.toLowerCase()));
@@ -2554,7 +2559,7 @@ $('photos').onchange=$('pfiles').onchange=async e=>{const files=[...e.target.fil
  await open(P);if(!found.length)alert('Aucun fichier ne correspond à la colonne Photo. Importez d’abord le CSV.')};
 $('cls').onchange=$('q').oninput=list;
 $('list').onclick=e=>{const d=e.target.closest('[data-i]');if(!d)return;sel=shown[d.dataset.i];
- $('list').querySelector('.on')?.classList.remove('on');d.classList.add('on');preview()};
+ $('list').querySelector('.on')?.classList.remove('on');d.classList.add('on');preview();values()};
 $('all').onclick=()=>{
  $('count').textContent=`${shown.length} élève(s) : recto et verso`;
  $('view').hidden=false;$('cards').innerHTML=shown.map(r=>`<div>${card('front',r)}${card('back',r)}</div>`).join('');
@@ -2584,11 +2589,9 @@ $('dload').onchange=async ev=>{try{const d=JSON.parse(await ev.target.files[0].t
 $('merge').onchange=async ev=>{try{const d=JSON.parse(await ev.target.files[0].text());if(!Array.isArray(d.rows))throw 0;
  const mine=new Map(P.rows.map(r=>[r.QR,r]));let n=0,unknown=0;
  for(const t of d.rows){const r=mine.get(t.QR);if(!r){unknown++;continue}let hit=0;
-  for(const k of EDIT){const when=+t._m?.[k]||0;if(when>(+r._m?.[k]||0)){r[k]=String(t[k]??'');r._m={...r._m,[k]:when};hit=1}}n+=hit}
+  for(const k of new Set([...EDIT,...Object.keys(t._m||{})])){if(k=='__proto__'||k=='QR')continue;const when=+t._m?.[k]||0;if(when>(+r._m?.[k]||0)){r[k]=String(t[k]??'');r._m={...r._m,[k]:when};hit=1}}n+=hit}
  upgrade();await save();await open(P);say(`${n} élève(s) mis à jour${unknown?`, ${unknown} inconnu(s) ignoré(s)`:''}.`)}catch{alert('Fichier non valide')}ev.target.value=''};
-$('xcsv').onclick=()=>{const keys=[...new Set(P.rows.flatMap(Object.keys))].filter(k=>k!='_m');
- const q=v=>/[;"\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
- download(fname()+'.csv','\uFEFF'+[keys,...P.rows.map(r=>keys.map(k=>String(r[k]??'')))].map(l=>l.map(q).join(';')).join('\r\n'),'text/csv')};
+$('xcsv').onclick=()=>download(fname()+'.csv','\uFEFF'+csvText(P.rows),'text/csv');
 const okImages=o=>Object.fromEntries(Object.entries(o||{}).filter(([k,v])=>A[k]&&String(v).startsWith('data:image/')));
 const read=f=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(f)});
 async function setImages(list){
@@ -2664,6 +2667,64 @@ $('load').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!
   await add(n);if(p.theme!==undefined){setTheme(p.theme);try{localStorage.theme=p.theme}catch{}}
   say(`Projet restauré : ${n.rows.length} élèves, ${photos.length} photos.`)}catch{alert('Fichier non valide ou espace insuffisant')}};
 $('tabs').onclick=e=>{const t=e.target.dataset.go;if(!t)return;document.body.dataset.tab=t;pick=null;props();preview()};
+const columns=()=>[...new Set(P.rows.flatMap(Object.keys))].filter(k=>k!='_m');
+function csvText(rows){const keys=columns(),q=v=>/[;"\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
+ return [keys,...rows.map(r=>keys.map(k=>String(r[k]??'')))].map(l=>l.map(q).join(';')).join('\r\n')}
+let link=null,timer,busy=false;
+const readText=async file=>{const b=await file.arrayBuffer();try{return new TextDecoder('utf-8',{fatal:true}).decode(b)}catch{return new TextDecoder('windows-1252').decode(b)}};
+const status=t=>$('linked').textContent=t;
+function queueCSV(){if(!link||!P||P.id!=link.pid)return;clearTimeout(timer);timer=setTimeout(syncCSV,600)}
+// lit le fichier s'il a changé, sinon y écrit les modifications de l'application
+async function syncCSV(){
+ if(!link||busy||P.id!=link.pid)return;busy=true;
+ try{const file=await link.handle.getFile();
+  if(file.lastModified!==link.mtime){
+   const rows=parseCSV(await readText(file));
+   if(rows.length&&'Nom' in rows[0]){
+    const mineChanged=csvText(P.rows)!==link.text;
+    if(!mineChanged||confirm('Le fichier CSV a changé. Le recharger ? (Annuler : garder les données de l’application)')){loadRows(rows);link.text=csvText(P.rows);await save();status(`${link.handle.name} : rechargé à ${new Date().toLocaleTimeString('fr')}`)}
+    else link.text=null;
+    link.mtime=file.lastModified}
+  }
+  const text=csvText(P.rows);
+  if(text!==link.text){const w=await link.handle.createWritable();await w.write('\uFEFF'+text);await w.close();
+   link.text=text;link.mtime=(await link.handle.getFile()).lastModified;status(`${link.handle.name} : mis à jour à ${new Date().toLocaleTimeString('fr')}`)}
+ }catch{status('Écriture impossible : fermez le CSV dans Excel (nouvel essai automatique)')}
+ finally{busy=false}
+}
+function loadRows(rows){
+ const old=new Map(P.rows.map(r=>[r.QR,r])),keep=sel?.QR;
+ for(const r of rows){const o=r.QR&&old.get(r.QR);if(!o)continue;const m={...o._m};for(const k in m)if((r[k]??'')!==(o[k]??''))m[k]=Date.now();if(o._m)r._m=m}
+ P.rows=rows;sel=rows.find(r=>r.QR&&r.QR===keep)||null;pick=null;classes();upgrade();fieldLists();list()}
+function classes(){const c=$('cls').value;
+ $('cls').innerHTML='<option value="">Toutes les classes</option>'+[...new Set(P.rows.map(r=>r.Classe))].sort().map(x=>`<option>${esc(x)}</option>`).join('');
+ $('cls').value=c;if($('cls').selectedIndex<0)$('cls').value=''}
+function fieldLists(){const o=columns().map(k=>`<option>${esc(k)}</option>`).join('');$('pf').innerHTML=o;$('field').innerHTML='<option value="">Insérer un champ…</option>'+o}
+function values(){
+ $('values').innerHTML=sel?`<b>Valeurs de ${esc(sel.Prenom)} ${esc(sel.Nom)}</b>`+columns().map((k,i)=>`<div><label>${esc(k)}<input data-f="${i}" value="${esc(sel[k]??'')}" ${k=='QR'?'readonly':''}></label>${k=='QR'||k=='Nom'||k=='Prenom'||k=='Photo'?'':`<button data-all="${i}" title="Copier cette valeur sur toute la liste affichée">→ liste</button>`}</div>`).join(''):'Importez ou liez un CSV, puis choisissez un élève.'}
+const setValue=(r,k,v)=>{r[k]=v;r._m={...r._m,[k]:Date.now()}};
+$('values').oninput=e=>{const k=columns()[e.target.dataset.f];if(!k||!sel||k=='QR')return;setValue(sel,k,e.target.value);save();preview()};
+$('values').onchange=e=>{if(e.target.dataset.f===undefined)return;classes();const row=$('list').querySelector('.on');if(row)row.firstChild.textContent=`${sel.Nom} ${sel.Prenom} · ${sel.Classe} `};
+$('values').onclick=e=>{const k=columns()[e.target.dataset.all];if(!k||!sel)return;
+ if(!confirm(`Copier « ${sel[k]??''} » dans « ${k} » pour ${shown.length} élève(s) ?`))return;
+ for(const r of shown)setValue(r,k,sel[k]??'');save();classes();list();say(`Champ « ${k} » rempli pour ${shown.length} élève(s).`)};
+$('addF').onclick=()=>{const k=$('nf').value.trim();
+ if(!P.rows.length){alert('Importez d’abord un CSV.');return}
+ if(!k||/[{}*;"]/.test(k)||k=='_m'||k=='__proto__'||columns().some(c=>c.toLowerCase()==k.toLowerCase())){alert('Nom de champ vide, déjà utilisé ou avec un caractère interdit.');return}
+ for(const r of P.rows)r[k]='';$('nf').value='';save();fieldLists();$('pf').value=k;values();say(`Champ « ${k} » créé. Saisissez ses valeurs, puis placez-le sur la carte.`)};
+$('place').onclick=()=>{const k=$('pf').value,side=$('pside').value;if(!k)return;
+ P.layout[side].push(TX(506,side=='front'?590:560,34,`{${k}}`,{c:'@ink',a:'middle',m:930}));pick={side,k:P.layout[side].length-1};save();preview();
+ say(`« ${k} » ajouté au ${side=='front'?'recto':'verso'} : faites-le glisser à sa place.`)};
+$('link').onclick=async()=>{
+ if(!window.showOpenFilePicker){alert('La liaison directe fonctionne avec Edge ou Chrome sur ordinateur. Sinon : Importer CSV puis Exporter CSV.');return}
+ try{const [handle]=await showOpenFilePicker({types:[{description:'CSV',accept:{'text/csv':['.csv']}}]});
+  if(await handle.requestPermission({mode:'readwrite'})!='granted')return;
+  const file=await handle.getFile(),rows=parseCSV(await readText(file));
+  if(!rows.length||!('Nom' in rows[0])){alert('CSV non reconnu : colonne « Nom » absente.');return}
+  if(P.rows.length&&!confirm(`Remplacer les données du projet par celles de « ${handle.name} » ? Ce fichier sera ensuite modifié par l’application.`))return;
+  link=null;loadRows(rows);await save();link={handle,pid:P.id,mtime:file.lastModified,text:csvText(P.rows)};status(`Lié à ${handle.name}`)
+ }catch(e){if(e.name!='AbortError')alert('Impossible de lier ce fichier')}};
+setInterval(syncCSV,2000);
 async function build(side){
  const rows=$('scope').value=='one'?(sel?[sel]:[]):shown;
  $('print').innerHTML=(side=='back'&&$('rev').checked?[...rows].reverse():rows).map(r=>card(side,r)).join('');

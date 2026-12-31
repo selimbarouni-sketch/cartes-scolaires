@@ -9,7 +9,7 @@ Application web pour créer des cartes d'élèves (format CR80) : éditeur de de
 4. Imprimer RECTO, recharger les cartes, imprimer VERSO.
 
 ## Menus
-Élèves, Design (7 modèles recto verso, couleurs), Imprimer, Projet.
+Élèves, Publipostage (champs, valeurs, liaison avec le CSV sous Edge ou Chrome), Design (7 modèles recto verso, couleurs), Imprimer, Projet.
 
 ## Changer de PC
 Projet, « Sauvegarde complète (avec photos) », puis sur l’autre PC « Restaurer une sauvegarde ». Le fichier contient des données d’élèves : ne pas le publier.
