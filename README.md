@@ -12,7 +12,10 @@ Application web pour créer des cartes d'élèves (format CR80) : éditeur de de
 Élèves, Publipostage (champs, valeurs, liaison avec le CSV sous Edge ou Chrome), Design (7 modèles recto verso, couleurs), Imprimer, Projet.
 
 ## Personnel et visiteurs
-Menu « Personnel » : professeurs, AED, direction, administration, visiteurs. Deux modèles sans QR code.
+Menu « Personnel » : professeurs, AED, direction, administration, visiteurs. Cinq modèles sans QR code, avec le logo complet.
+
+## Designs
+Toute modification s’enregistre comme un nouveau design (★), conservé dans le projet et ses sauvegardes.
 
 ## Guide ZC100
 Menu « Guide » dans l’application.
