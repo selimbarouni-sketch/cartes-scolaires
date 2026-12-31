@@ -2489,11 +2489,11 @@ function outline(){
 }
 const FIELDS={text:[['text','Texte'],['s','Taille'],['b','Gras','check'],['a','Alignement',['start','middle','end']],['c','Couleur'],['m','Largeur max']],
  rect:[['c','Couleur'],['w','Largeur'],['h','Hauteur']],img:[['w','Largeur'],['h','Hauteur'],['si','Afficher si colonne remplie']],
- photo:[['w','Largeur'],['h','Hauteur']],qr:[['w','Largeur'],['h','Hauteur']]};
+ path:[['c','Couleur']],photo:[['w','Largeur'],['h','Hauteur']],qr:[['w','Largeur'],['h','Hauteur']]};
 function props(){
  const e=cur(),el=$('props');
  if(!e){el.innerHTML='Cliquez sur un élément de la carte pour le déplacer ou le modifier.';return}
- el.innerHTML=[['x','X'],['y','Y'],...FIELDS[e.t]].map(([k,l,type])=>{
+ el.innerHTML=[['x','X'],['y','Y'],...(FIELDS[e.t]||[])].map(([k,l,type])=>{
   if(type=='check')return `<label>${l} <input type="checkbox" data-p="${k}" ${e[k]?'checked':''}></label>`;
   if(Array.isArray(type))return `<label>${l} <select data-p="${k}">${type.map((v,i)=>`<option value="${v}" ${e[k]==v?'selected':''}>${['Gauche','Centre','Droite'][i]}</option>`).join('')}</select></label>`;
   return `<label>${l} <input data-p="${k}" size="${k=='text'?36:k=='si'||k=='c'?14:5}" value="${esc(e[k]??'')}"></label>`}).join('')
