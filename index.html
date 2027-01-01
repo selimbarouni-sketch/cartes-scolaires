@@ -36,7 +36,7 @@ figure{margin:0 16px 0 0;display:inline-block;width:100%;max-width:560px}
  body[data-tab=eleves] .bar:not([data-in~=eleves]),body[data-tab=staff] .bar:not([data-in~=staff]),body[data-tab=guide] .bar,body[data-tab=fields] .bar:not([data-in~=fields]),body[data-tab=design] .bar:not([data-in~=design]),body[data-tab=print] .bar:not([data-in~=print]),body[data-tab=projet] .bar:not([data-in~=projet]){display:none}
  body[data-tab=projet] main,body[data-tab=guide] main,body[data-tab=guide] #msg,body[data-tab=guide] #who{display:none}
  #guide{display:none;margin:10px 12px;padding:8px 20px;background:var(--panel);border:1px solid var(--line);border-radius:14px;line-height:1.55;max-width:820px}body[data-tab=guide] #guide{display:block}#guide a{color:var(--main2)}
- #dirty{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 12px 0;padding:10px 14px;border-radius:12px;background:#fff3cd;color:#5c4300;border:1px solid #e0b100;position:sticky;top:6px;z-index:5}#dirty[hidden]{display:none}#delDesign[hidden]{display:none}#catbar[hidden]{display:none}
+ #dirty{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 12px 0;padding:10px 14px;border-radius:12px;background:#fff3cd;color:#5c4300;border:1px solid #e0b100;position:sticky;top:6px;z-index:5}#dirty[hidden]{display:none}#delDesign[hidden]{display:none}#gallery h4{flex-basis:100%;margin:8px 0 0}#catbar[hidden]{display:none}
  #who{margin:8px 12px 0;padding:8px 14px;border-radius:12px;background:var(--soft);border:1px solid var(--main2)}#who[hidden]{display:none}#list input{margin-right:8px;vertical-align:middle}#tabs{flex-wrap:wrap;border-radius:18px}body[data-tab=design] main{grid-template-columns:1fr}body[data-tab=design] #list{display:none}
  summary{cursor:pointer;list-style:none;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-weight:600}summary::-webkit-details-marker{display:none}
  details[open]{flex-basis:100%}details>div{display:flex;flex-wrap:wrap;gap:8px;padding-top:8px;align-items:center}
@@ -2825,6 +2825,69 @@ function useCat(c){
  const d=P.byCat[c]||fromTpl(CATDEF.h[c]);
  P.cat=c;P.tpl=d.tpl;P.layout=copy(d.layout);P.pal={...d.pal};pick=null;P.base=designState();save();gallery();colors();props()}
 function catBar(){$('catbar').hidden=P.kind!='staff';document.querySelectorAll('[data-cat]').forEach(b=>b.classList.toggle('p',b.dataset.cat==P.cat))}
+// ---- Collection Pro : 10 verticaux (P01-P10) et 10 horizontaux (P11-P20)
+(()=>{
+const NV='#0f1b35',OR='#b8933d',GR='#5b6275',WH='#ffffff',LN='#dfe2e8';
+const nom=(x,y,s,o={})=>TI(x,y,s,'{Nom}',{b:1,m:560,...o}), pre=(x,y,s,o={})=>TI(x,y,s,'{Prenom}',{m:560,...o}),
+ fn=(x,y,s,o={})=>TI(x,y,s,'{Fonction}',{c:GR,m:560,...o}), cat=(x,y,s,o={})=>TI(x,y,s,'{Classe}',{c:'@Couleur',b:1,u:1,ls:5,m:500,...o}),
+ an=(x,y,o={})=>TI(x,y,22,'Année scolaire '+YEAR,{c:GR,ls:2,...o}), mid={a:'middle'}, S={f:'serif'};
+const row=(x,y,w,label,field,s=32)=>[TI(x,y,17,label,{c:GR,ls:3,m:w}),TI(x,y+s+4,s,field,{b:1,m:w}),RC(x,y+s+18,w,2,LN)];
+const V=(id,name,pal,front,deco,o={})=>TPL[id]={staff:true,pro:1,g:'Collection Pro · verticaux',name,pal:{c2:OR,c3:NV,ink:NV,...pal},layout:()=>portrait(front(),deco(),o)};
+const H=(id,name,pal,front,deco,o={})=>TPL[id]={staff:true,pro:1,g:'Collection Pro · horizontaux',name,pal:{c2:OR,c3:NV,ink:NV,...pal},layout:()=>land(front(),deco(),o)};
+const frameV=()=>[RC(18,140,602,854,'none',{rx:14,sc:'@Couleur',sw:3}),RC(30,152,578,830,'none',{rx:8,sc:'@c2',sw:1.5})];
+const frameH=()=>[RC(18,152,976,468,'none',{rx:14,sc:'@Couleur',sw:3}),RC(30,164,952,444,'none',{rx:8,sc:'@c2',sw:1.5})];
+const dark={text:WH,title:'@c2'};
+
+V('P01','01 · Liseré',{},()=>[VLOGO(26),...frameV(),PH(159,182,320,400,12),nom(319,658,56,{...mid,...S}),pre(319,708,40,{...mid,...S}),fn(319,764,28,mid),RC(269,800,100,3,'@c2'),cat(319,874,32,mid),an(319,942,mid)],
+ ()=>[VLOGO(26),...frameV()]);
+V('P02','02 · Oblique',{},()=>[VLOGO(26),WAVE('M0 142H638V380L0 520Z','@c3'),WAVE('M0 520L638 380V394L0 534Z','@c2'),RC(145,196,348,428,WH,{rx:18}),PH(155,206,328,408,12),
+   nom(319,700,58,mid),pre(319,750,40,mid),fn(319,802,28,mid),cat(319,890,32,mid),RC(0,996,638,16,'@Couleur'),an(319,955,mid)],
+ ()=>[VLOGO(26),WAVE('M0 142H638V190L0 260Z','@c3'),WAVE('M0 1012V960L638 920V1012Z','@c3')]);
+V('P03','03 · Marge',{},()=>[VLOGO(26),RC(0,142,84,870,'@c3'),RC(84,142,8,870,'@Couleur'),PH(128,170,476,520,6),nom(128,766,60,{m:480}),pre(128,818,40,{m:480}),RC(128,842,70,5,'@c2'),fn(128,894,28,{m:480}),cat(128,962,30,{m:360}),TI(604,962,22,YEAR,{c:GR,a:'end'})],
+ ()=>[VLOGO(26),RC(0,142,28,870,'@c3'),RC(28,142,8,870,'@Couleur')]);
+V('P04','04 · Portrait',{},()=>[VLOGO(26),PH(0,146,638,590,0),RC(0,736,638,276,'@c3'),RC(0,736,638,7,'@c2'),nom(40,822,58,{c:WH}),pre(40,872,40,{c:WH}),fn(40,920,26,{c:'#c3c9d8'}),cat(40,978,30,{c:'@c2'}),RC(560,960,48,20,'@Couleur',{rx:10})],
+ ()=>[VLOGO(26),RC(0,146,638,866,'@c3'),RC(0,146,638,7,'@c2')],dark);
+V('P05','05 · Médaillon',{bg:'#fbf8f1'},()=>[RC(0,0,638,146,WH),VLOGO(26),RC(0,146,638,3,'@c2'),RC(113,182,412,412,'none',{rx:206,sc:'@c2',sw:2}),RC(127,196,384,384,'none',{rx:192,sc:'@Couleur',sw:8}),PH(143,212,352,352,176),
+   nom(319,676,56,{...mid,...S}),pre(319,728,40,{...mid,...S}),fn(319,784,28,mid),RC(219,822,200,2,'@c2'),cat(319,884,32,{...mid,f:'serif'}),an(319,956,mid)],
+ ()=>[RC(0,0,638,146,WH),VLOGO(26),RC(0,146,638,3,'@c2'),RC(30,180,578,802,'none',{rx:14,sc:'@c2',sw:2})]);
+V('P06','06 · Chevron',{},()=>[VLOGO(26),RC(0,146,638,4,'@c2'),PH(149,186,340,420,8),nom(319,682,58,mid),pre(319,732,40,mid),fn(319,784,28,mid),cat(319,850,32,mid),
+   WAVE('M0 878L319 948L638 878V1012H0Z','@Couleur'),WAVE('M0 878L319 948L638 878V890L319 960L0 890Z','@c2'),TI(319,992,22,'Année scolaire '+YEAR,{c:WH,a:'middle'})],
+ ()=>[VLOGO(26),RC(0,146,638,4,'@c2'),WAVE('M0 930L319 975L638 930V1012H0Z','@Couleur')]);
+V('P07','07 · Fiche',{},()=>[VLOGO(26),RC(0,142,638,10,'@Couleur'),PH(204,176,230,284,8),...row(60,505,518,'NOM','{Nom}',38),...row(60,606,518,'PRÉNOM','{Prenom}'),...row(60,701,518,'FONCTION','{Fonction}',28),...row(60,792,518,'SERVICE','{Classe}',30),
+   RC(0,912,638,100,'@c3'),TI(319,972,28,'CARTE PROFESSIONNELLE '+YEAR,{c:WH,a:'middle',ls:2,m:590})],
+ ()=>[VLOGO(26),RC(0,142,638,10,'@Couleur'),RC(0,984,638,28,'@c3')]);
+V('P08','08 · Duo',{},()=>[VLOGO(26),RC(0,142,319,470,'@Couleur'),RC(319,612,319,16,'@c2'),PH(119,196,400,480,10),nom(60,752,58,{m:520}),pre(60,804,40,{m:520}),fn(60,854,28),RC(60,890,518,2,LN),cat(60,952,30,{m:370}),TI(578,952,22,YEAR,{c:GR,a:'end'})],
+ ()=>[VLOGO(26),RC(0,142,319,36,'@Couleur'),RC(319,976,319,36,'@c2')]);
+V('P09','09 · Bloc service',{},()=>[VLOGO(26),PH(159,158,320,390,160),nom(319,624,58,mid),pre(319,674,40,mid),fn(319,728,28,mid),RC(28,766,582,218,'@Couleur',{rx:22}),cat(319,878,46,{...mid,c:WH,ls:6,m:530}),RC(259,906,120,3,'@c2'),TI(319,950,22,'Année scolaire '+YEAR,{c:WH,a:'middle',ls:2})],
+ ()=>[VLOGO(26),RC(28,158,582,826,'none',{rx:22,sc:'@Couleur',sw:3})]);
+V('P10','10 · Signature basse',{},()=>[RC(0,0,638,110,'@c3'),RC(0,110,638,7,'@c2'),cat(319,71,38,{...mid,c:WH,ls:9,m:580}),PH(159,148,320,390,14),nom(319,612,56,{...mid,...S}),pre(319,662,40,{...mid,...S}),fn(319,716,28,mid),an(319,782,mid),RC(60,835,518,2,'@c2'),VLOGO(872),RC(0,996,638,16,'@Couleur')],
+ ()=>[VLOGO(26),RC(0,146,638,4,'@c2'),RC(0,996,638,16,'@Couleur')]);
+
+H('P11','11 · Liseré',{},()=>[HLOGO(),...frameH(),PH(56,188,278,396,10),nom(380,272,62,{...S,m:580}),pre(380,330,42,{...S,m:580}),fn(380,388,30,{m:580}),RC(380,424,90,3,'@c2'),cat(380,500,34,{m:580}),an(380,574)],
+ ()=>[HLOGO(),...frameH()]);
+H('P12','12 · Oblique',{},()=>[HLOGO(),RC(0,150,1012,3,'@c2'),WAVE('M680 154H1012V638H570Z','@c3'),WAVE('M662 154H680L570 638H552Z','@c2'),RC(694,188,276,358,WH,{rx:16}),PH(702,196,260,342,10),
+   nom(52,268,60,{m:550}),pre(52,326,42,{m:520}),fn(52,384,30,{m:500}),cat(52,480,34,{m:470}),RC(0,620,574,18,'@Couleur'),an(52,580)],
+ ()=>[HLOGO(),WAVE('M0 154H1012V166L0 196Z','@c3'),WAVE('M0 638V600L1012 570V638Z','@c3')]);
+H('P13','13 · Colonne',{},()=>[HLOGO(),RC(0,154,330,484,'@c3'),RC(330,154,9,484,'@Couleur'),PH(44,190,242,306,12),cat(165,570,30,{...mid,c:'@c2',m:290}),nom(390,278,62,{m:580}),pre(390,336,42,{m:580}),RC(390,368,70,5,'@c2'),fn(390,426,30,{m:580}),an(390,580)],
+ ()=>[HLOGO(),RC(0,154,60,484,'@c3'),RC(60,154,9,484,'@Couleur')]);
+H('P14','14 · Portrait',{},()=>[HLOGO(),PH(0,154,370,484,0),RC(370,154,642,484,'@c3'),RC(370,154,7,484,'@c2'),nom(420,260,62,{c:WH,m:550}),pre(420,320,42,{c:WH,m:550}),fn(420,380,30,{c:'#c3c9d8',m:550}),cat(420,500,34,{c:'@c2',m:550}),RC(420,530,120,8,'@Couleur',{rx:4}),TI(968,600,22,'Année scolaire '+YEAR,{c:'#c3c9d8',a:'end'})],
+ ()=>[HLOGO(),RC(0,154,1012,484,'@c3'),RC(0,154,1012,7,'@c2')],dark);
+H('P15','15 · Médaillon',{bg:'#fbf8f1'},()=>[RC(0,0,1012,150,WH),HLOGO(),RC(0,150,1012,3,'@c2'),RC(660,196,312,312,'none',{rx:156,sc:'@c2',sw:2}),RC(672,208,288,288,'none',{rx:144,sc:'@Couleur',sw:7}),PH(686,222,260,260,130),
+   nom(56,274,62,{...S,m:570}),pre(56,334,42,{...S,m:570}),fn(56,392,30,{m:570}),RC(56,430,200,2,'@c2'),cat(56,500,34,{f:'serif',m:570}),an(56,584)],
+ ()=>[RC(0,0,1012,150,WH),HLOGO(),RC(0,150,1012,3,'@c2'),RC(30,176,952,436,'none',{rx:14,sc:'@c2',sw:2})]);
+H('P16','16 · Chevron',{},()=>[HLOGO(),RC(0,150,1012,4,'@c2'),PH(52,182,262,340,8),nom(356,268,62,{m:610}),pre(356,326,42,{m:610}),fn(356,384,30,{m:610}),cat(356,472,34,{m:610}),
+   WAVE('M0 536L506 598L1012 536V638H0Z','@Couleur'),WAVE('M0 536L506 598L1012 536V548L506 610L0 548Z','@c2'),TI(968,620,22,'Année scolaire '+YEAR,{c:WH,a:'end'})],
+ ()=>[HLOGO(),RC(0,150,1012,4,'@c2'),WAVE('M0 600L506 624L1012 600V638H0Z','@Couleur')]);
+H('P17','17 · Fiche',{},()=>[HLOGO(),RC(0,150,1012,10,'@Couleur'),PH(48,190,250,320,8),...row(336,192,300,'NOM','{Nom}',36),...row(668,192,296,'PRÉNOM','{Prenom}',36),...row(336,302,628,'FONCTION','{Fonction}'),...row(336,408,628,'SERVICE','{Classe}'),
+   RC(0,540,1012,98,'@c3'),TI(506,600,30,'CARTE PROFESSIONNELLE · '+YEAR,{c:WH,a:'middle',ls:4,m:940})],
+ ()=>[HLOGO(),RC(0,150,1012,10,'@Couleur'),RC(0,610,1012,28,'@c3')]);
+H('P18','18 · Bandeau',{},()=>[HLOGO(),RC(0,452,1012,112,'@Couleur'),RC(0,564,1012,8,'@c2'),RC(46,180,282,366,WH,{rx:14}),PH(54,188,266,350,10),nom(368,274,62,{m:600}),pre(368,334,42,{m:600}),fn(368,398,30,{m:600}),cat(368,522,40,{c:WH,m:600}),an(968,616,{a:'end'})],
+ ()=>[HLOGO(),RC(0,600,1012,30,'@Couleur'),RC(0,630,1012,8,'@c2')]);
+H('P19','19 · Bloc service',{},()=>[HLOGO(),PH(40,174,268,268,134),nom(344,262,58,{m:630}),pre(344,318,40,{m:630}),fn(344,372,28,{m:630}),RC(24,470,964,146,'@Couleur',{rx:20}),cat(506,548,48,{...mid,c:WH,ls:8,m:900}),RC(446,568,120,3,'@c2'),TI(506,600,20,'Année scolaire '+YEAR,{c:WH,a:'middle',ls:2})],
+ ()=>[HLOGO(),RC(24,168,964,448,'none',{rx:20,sc:'@Couleur',sw:3})]);
+H('P20','20 · Signature basse',{},()=>[RC(0,0,1012,88,'@c3'),RC(0,88,1012,6,'@c2'),cat(44,60,34,{c:WH,ls:8,m:620}),TI(968,56,24,YEAR,{c:WH,a:'end',ls:3}),PH(46,122,252,322,12),nom(340,200,62,{...S,m:630}),pre(340,260,42,{...S,m:630}),fn(340,320,30,{m:630}),RC(340,356,90,3,'@c2'),RC(46,474,920,2,'@c2'),IM(146,496,720,118,'banner'),RC(0,626,1012,12,'@Couleur')],
+ ()=>[HLOGO(),RC(0,152,1012,4,'@c2'),RC(0,626,1012,12,'@Couleur')]);
+})();
 const designState=()=>JSON.stringify([P.layout,P.pal||{},P.badges||{}]);
 const uid=()=>'u-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 const isDirty=()=>!!P.base&&designState()!==P.base;
@@ -2854,8 +2917,12 @@ const SAMPLE={Nom:'EXEMPLE',Prenom:'Alice',Classe:'4e A',QR:'DEMO-0001',BadgeExt
 function gallery(){
  const staff=P.kind=='staff',who=staff?demo(P.cat||'Professeur'):SAMPLE,now=P.tpl||'classique',mine=P.badges;
  const thumb=(k,name,d,own)=>{P.badges=own?d.badges:mine;const s=card('front',who,0,d);P.badges=mine;return `<button data-t="${esc(k)}" class="${now==k?'on':''}">${s}${esc(name)}</button>`};
- $('gallery').innerHTML=Object.entries(TPL).filter(([k,t])=>!!t.staff==staff&&(!t.cat||t.cat==P.cat)).map(([k,t])=>thumb(k,t.name,{layout:t.layout(),pal:t.pal})).join('')
-  +(P.custom||[]).map(d=>thumb(d.id,'★ '+d.name,d,1)).join('');
+ const group=([k,t])=>t.g||(!staff?'':t.cat?'Badges '+t.cat.toLowerCase():/^[VW]\d/.test(k)?'Signature':'Classiques');
+ const list=Object.entries(TPL).filter(([k,t])=>!!t.staff==staff&&(!t.cat||t.cat==P.cat)&&!(t.pro&&NOPHOTO(P.cat)));
+ const groups=[...new Set(list.map(group))].sort((a,b)=>(b.startsWith('Badges')-a.startsWith('Badges'))||(b.startsWith('Collection')-a.startsWith('Collection')));
+ const own=(P.custom||[]);
+ $('gallery').innerHTML=(own.length?'<h4>Mes designs</h4>'+own.map(d=>thumb(d.id,'★ '+d.name,d,1)).join(''):'')
+  +groups.map(g=>(g?`<h4>${g}</h4>`:'')+list.filter(e=>group(e)==g).map(([k,t])=>thumb(k,t.name,{layout:t.layout(),pal:t.pal})).join('')).join('');
  pal=P.pal||{};$('delDesign').hidden=!(P.custom||[]).some(d=>d.id==now)}
 const CNAMES={c1:'Principale',c2:'Secondaire',c3:'Accent',ink:'Texte',bg:'Fond'};
 function colors(){
