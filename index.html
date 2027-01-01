@@ -36,7 +36,7 @@ figure{margin:0 16px 0 0;display:inline-block;width:100%;max-width:560px}
  body[data-tab=eleves] .bar:not([data-in~=eleves]),body[data-tab=staff] .bar:not([data-in~=staff]),body[data-tab=guide] .bar,body[data-tab=fields] .bar:not([data-in~=fields]),body[data-tab=design] .bar:not([data-in~=design]),body[data-tab=print] .bar:not([data-in~=print]),body[data-tab=projet] .bar:not([data-in~=projet]){display:none}
  body[data-tab=projet] main,body[data-tab=guide] main,body[data-tab=guide] #msg,body[data-tab=guide] #who{display:none}
  #guide{display:none;margin:10px 12px;padding:8px 20px;background:var(--panel);border:1px solid var(--line);border-radius:14px;line-height:1.55;max-width:820px}body[data-tab=guide] #guide{display:block}#guide a{color:var(--main2)}
- #dirty{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 12px 0;padding:10px 14px;border-radius:12px;background:#fff3cd;color:#5c4300;border:1px solid #e0b100;position:sticky;top:6px;z-index:5}#dirty[hidden]{display:none}#delDesign[hidden]{display:none}
+ #dirty{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 12px 0;padding:10px 14px;border-radius:12px;background:#fff3cd;color:#5c4300;border:1px solid #e0b100;position:sticky;top:6px;z-index:5}#dirty[hidden]{display:none}#delDesign[hidden]{display:none}#catbar[hidden]{display:none}
  #who{margin:8px 12px 0;padding:8px 14px;border-radius:12px;background:var(--soft);border:1px solid var(--main2)}#who[hidden]{display:none}#list input{margin-right:8px;vertical-align:middle}#tabs{flex-wrap:wrap;border-radius:18px}body[data-tab=design] main{grid-template-columns:1fr}body[data-tab=design] #list{display:none}
  summary{cursor:pointer;list-style:none;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-weight:600}summary::-webkit-details-marker{display:none}
  details[open]{flex-basis:100%}details>div{display:flex;flex-wrap:wrap;gap:8px;padding-top:8px;align-items:center}
@@ -67,9 +67,9 @@ figure{margin:0 16px 0 0;display:inline-block;width:100%;max-width:560px}
 <button id="actOne">Élève sélectionné</button><button id="actList">Toute la liste affichée</button></div>
 
 <div class="bar" data-in="staff"><b>Ajouter une personne :</b><input type="text" id="s_nom" placeholder="Nom"><input type="text" id="s_pre" placeholder="Prénom">
-<select id="s_cat"><option>Professeur</option><option>AED</option><option>Direction</option><option>Administration</option><option>Visiteur</option></select>
+<select id="s_cat"><option>Professeur</option><option>AED</option><option>Direction</option><option>Administration</option><option>Visiteur</option><option>Invité</option></select>
 <input type="text" id="s_fon" placeholder="Fonction (ex. : Mathématiques)"><input type="text" id="s_num" placeholder="N° (facultatif)"><label class="f">📷 Photo<input id="s_photo" type="file" accept="image/*"></label><button class="p" id="s_add">Ajouter</button></div>
-<div class="bar" data-in="staff"><button id="s_visit">+ 10 badges visiteurs</button><label class="f">Importer CSV personnel<input id="s_csv" type="file" accept=".csv"></label><label class="f">Photos (fichiers)<input id="s_pfiles" type="file" accept="image/*" multiple></label><label class="f">Photo de la personne sélectionnée<input id="s_one" type="file" accept="image/*"></label><button id="s_del">Supprimer la sélection</button></div>
+<div class="bar" data-in="staff"><button id="s_visit">+ 10 badges visiteurs</button><button id="s_guest">+ 10 cartes invités</button><label class="f">Importer CSV personnel<input id="s_csv" type="file" accept=".csv"></label><label class="f">Photos (fichiers)<input id="s_pfiles" type="file" accept="image/*" multiple></label><label class="f">Photo de la personne sélectionnée<input id="s_one" type="file" accept="image/*"></label><button id="s_del">Supprimer la sélection</button></div>
 <div id="who" hidden>Vous travaillez sur les cartes du <b>personnel</b>. Les menus Publipostage, Design et Imprimer s’appliquent à ces cartes. Cliquez sur « Élèves » pour revenir.</div>
 <div class="bar" data-in="fields"><b>Fichier de données :</b><button class="p" id="link">Lier mon fichier CSV</button><span id="linked">Aucun fichier lié</span></div>
 <div class="bar" data-in="fields"><b>Nouveau champ :</b><input type="text" id="nf" placeholder="Ex. : Casier"><button id="addF">Créer le champ</button></div>
@@ -77,6 +77,7 @@ figure{margin:0 16px 0 0;display:inline-block;width:100%;max-width:560px}
 <div class="bar" data-in="fields" id="values"></div>
 
 <div id="dirty" hidden>✏️ <b>Design modifié, non enregistré.</b> <button class="p" id="saveNew">Enregistrer comme nouveau design</button><button id="discard">Abandonner</button></div>
+<div class="bar" data-in="design" id="catbar" hidden><b>Design de la catégorie :</b><button data-cat="Direction">Direction</button><button data-cat="Administration">Administration</button><button data-cat="Professeur">Professeur</button><button data-cat="AED">AED</button><button data-cat="Visiteur">Visiteur</button><button data-cat="Invité">Invité</button><button id="allH">▭ Tout en horizontal</button><button id="allV">▯ Tout en vertical</button></div>
 <div class="bar" data-in="design"><b>Modèles :</b><div id="gallery"></div><button id="saveNew2">➕ Enregistrer comme nouveau design</button><button id="delDesign">🗑️ Supprimer ce design</button></div>
 <div class="bar" data-in="design"><b>Couleurs :</b><span id="colors"></span><button id="aflec">Couleurs AFLEC</button><button id="nocol">Couleurs d’origine</button></div>
 <div class="bar" data-in="design"><select id="face"><option value="front">Recto</option><option value="back">Verso</option></select>
@@ -2494,14 +2495,20 @@ function draw(e,r,edit){
 }
 const vert=(l=P.layout)=>!!l.vertical, cardW=l=>vert(l)?638:1012;
 function card(side,r,edit,d=P){
+ if(d===P&&P.kind=='staff'&&r.Classe!=P.cat&&P.byCat?.[r.Classe])d=P.byCat[r.Classe];
  pal=d.pal||{};
  return `<svg xmlns="http://www.w3.org/2000/svg" data-face="${side}" viewBox="0 0 ${cardW(d.layout)} ${vert(d.layout)?1012:638}" font-family="Calibri,Carlito,Arial,sans-serif"><rect width="${cardW(d.layout)}" height="${vert(d.layout)?1012:638}" fill="${paint('@bg',r)}"/>${d.layout[side].map((e,i)=>`<g data-k="${i}">${draw(e,r,edit)}</g>`).join('')}</svg>`;
 }
 function fit(root){for(const t of root.querySelectorAll('text')){const m=+t.dataset.max;if(!m)continue;const w=t.getComputedTextLength();if(w>m){t.setAttribute('textLength',m);t.setAttribute('lengthAdjust','spacingAndGlyphs')}}}
 let pick=null;
 const cur=()=>pick&&P.layout[pick.side][pick.k];
-const sample=()=>sel||{Nom:'NOM',Prenom:'Prénom',Classe:'Classe',QR:'EXEMPLE'};
+const demo=c=>({Nom:NOPHOTO(c)?'':'EXEMPLE',Prenom:NOPHOTO(c)?'':'Alice',Classe:c,Fonction:c=='Professeur'?'Mathématiques':'',Numero:c=='Visiteur'?'V-001':c=='Invité'?'I-001':'',Couleur:CATS[c],QR:'EXEMPLE'});
+const sample=()=>{if(P.kind!='staff')return sel||{Nom:'NOM',Prenom:'Prénom',Classe:'Classe',QR:'EXEMPLE'};
+ if(['design','fields'].includes(document.body.dataset.tab))return sel?.Classe==P.cat?sel:P.rows.find(r=>r.Classe==P.cat)||demo(P.cat);
+ return sel||demo(P.cat)};
 function preview(){
+ if(P.kind=='staff'&&!['design','fields'].includes(document.body.dataset.tab)&&sel&&!isDirty())useCat(sel.Classe);
+ catBar();
  $('prev').innerHTML=['front','back'].map(s=>`<figure><figcaption>${s=='front'?'RECTO':'VERSO'}</figcaption>${card(s,sample(),1)}</figure>`).join('');
  fit($('prev'));outline();
 }
@@ -2546,13 +2553,13 @@ $('addR').onclick=()=>addEl(BX('rect',300,300,300,40,{c:'@Couleur'}));
 $('addI').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>addEl(BX('img',400,250,200,150,{src:r.result}));r.readAsDataURL(f);ev.target.value=''};
 $('field').onchange=ev=>{const v=ev.target.value;ev.target.value='';if(!v)return;
  const e=cur();if(e&&e.t=='text'){e.text+=`{${v}}`;props();changed()}else addEl(TX(100,320,40,`{${v}}`))};
-$('reset').onclick=()=>{if(!confirm('Revenir au modèle d’origine pour ce projet ?'))return;if(P.kind=='staff'){P.layout=TPL.V1.layout();P.tpl='V1';P.pal={...TPL.V1.pal}}else{P.layout=defaults('LFI Victor Hugo – Djerba');P.v=0;P.tpl='classique';P.pal={};upgrade()}pick=null;save();restyle()};
+$('reset').onclick=()=>{if(!confirm('Revenir au modèle d’origine pour ce projet ?'))return;if(P.kind=='staff'){const d=fromTpl(catDefault());P.layout=d.layout;P.tpl=d.tpl;P.pal=d.pal}else{P.layout=defaults('LFI Victor Hugo – Djerba');P.v=0;P.tpl='classique';P.pal={};upgrade()}pick=null;save();restyle()};
 function list(){
  const c=$('cls').value,q=$('q').value.toLowerCase();
  shown=P.rows.filter(r=>(!c||r.Classe==c)&&(!$('todo').checked||!r.Imprime)&&(r.Nom+' '+r.Prenom).toLowerCase().includes(q));
  if(!shown.includes(sel))sel=shown[0]||null;
- $('list').innerHTML=shown.map((r,i)=>`<div data-i="${i}" class="${r===sel?'on':''}"><input type="checkbox" data-c="${i}" ${marked.has(r)?'checked':''}>${esc(r.Nom||r.Numero||'')} ${esc(r.Prenom)} · ${esc(r.Classe)} ${photoOf(r)||r.Classe=='Visiteur'?'':'<em>sans photo</em>'}${r.Imprime?' ✅':''}</div>`).join('');
- const miss=P.rows.filter(r=>!photoOf(r)&&r.Classe!='Visiteur').length;
+ $('list').innerHTML=shown.map((r,i)=>`<div data-i="${i}" class="${r===sel?'on':''}"><input type="checkbox" data-c="${i}" ${marked.has(r)?'checked':''}>${esc(r.Nom||r.Numero||'')} ${esc(r.Prenom)} · ${esc(r.Classe)} ${photoOf(r)||NOPHOTO(r.Classe)?'':'<em>sans photo</em>'}${r.Imprime?' ✅':''}</div>`).join('');
+ const miss=P.rows.filter(r=>!photoOf(r)&&!NOPHOTO(r.Classe)).length;
  say(P.rows.length?`${P.rows.length} ${P.kind=='staff'?'personne(s)':'élèves'}, ${shown.length} affiché(s), ${miss} sans photo.`:'');
  preview();values();
 }
@@ -2562,7 +2569,7 @@ async function open(p){
  $('proj').innerHTML=projects.map(x=>`<option value="${esc(x.id)}" ${x===P?'selected':''}>${esc(x.name)}</option>`).join('');
  if(P.tint){P.pal={...P.pal,c1:P.tint};delete P.tint}$('rev').checked=!!P.rev;gallery();colors();fieldLists();status(link&&link.pid==P.id?`Lié à ${link.handle.name}`:'Aucun fichier lié');$('logo').src=asset('logo1');$('field').innerHTML='<option value="">Insérer un champ…</option>'+Object.keys(P.rows[0]||{Nom:1,Prenom:1,Classe:1}).map(k=>`<option>${esc(k)}</option>`).join('');props();$('q').value='';
  $('cls').innerHTML=`<option value="">${p.kind=='staff'?'Toutes les catégories':'Toutes les classes'}</option>`+[...new Set(P.rows.map(r=>r.Classe))].sort().map(c=>`<option>${esc(c)}</option>`).join('');
- migrate();gallery();dirtyBar();$('who').hidden=p.kind!='staff';$('dx').value=P.cal?.dx||0;$('dy').value=P.cal?.dy||0;$('rot').checked=!!P.cal?.rot;
+ migrate();initCats();gallery();dirtyBar();$('who').hidden=p.kind!='staff';$('dx').value=P.cal?.dx||0;$('dy').value=P.cal?.dy||0;$('rot').checked=!!P.cal?.rot;
  list();
 }
 async function add(p){projects.push(p);P=p;await save();await open(p)}
@@ -2672,6 +2679,9 @@ function land(front,deco,o){const t=o.text||'@ink',h=o.title||'@ink',V='Classe=V
   L(242,44,'Carte professionnelle',{c:h,f:'serif',b:1,si:N}),L(242,44,'Badge visiteur',{c:h,f:'serif',b:1,si:V}),
   L(310,28,'Cette carte est strictement personnelle.',{si:N}),L(310,28,'À porter de façon visible et à restituer à l’accueil.',{si:V}),L(352,28,'En cas de perte, merci de la rapporter au lycée.'),
   L(448,36,'Lycée Français International Victor Hugo',{f:'serif',b:1}),L(496,26,'Djerba · Tunisie',{ls:3}),L(552,24,'Année scolaire '+YEAR),L(590,24,'{Numero}',{si:'Numero',c:h,b:1})]}}
+function vback(title,lines,v){const x=v?319:506,m=v?560:900,y=v?330:262;
+ return [v?VLOGO(30):HLOGO(),RC(0,v?160:152,v?638:1012,8,'@Couleur'),TI(x,y,48,title,{c:'@Couleur',f:'serif',b:1,a:'middle',m}),
+  ...lines.map((t,i)=>TI(x,y+80+i*44,30,t,{a:'middle',m})),TI(x,v?790:490,v?32:36,'Lycée Français International',{f:'serif',b:1,a:'middle',m}),TI(x,v?834:534,v?32:36,'Victor Hugo · Djerba',{f:'serif',b:1,a:'middle',m}),TI(x,v?920:590,24,'Année scolaire '+YEAR,{a:'middle'}),RC(0,v?994:620,v?638:1012,18,'@Couleur')]}
 const TPL={
  classique:{name:'Actuel',layout:()=>defaults(SCHOOL),pal:{}},
  A:{name:'A · Bande latérale',pal:{c1:'#214e8c'},layout:()=>({front:[RC(0,0,330,638,'@c1'),PH(35,45,260,340,18),TI(165,470,30,'CLASSE',{c:'#ffffff',a:'middle',m:280}),TI(165,545,76,'{Classe}',{c:'#ffffff',b:1,a:'middle',m:290}),
@@ -2738,6 +2748,18 @@ const TPL={
    VP(RC(50,208,268,378,'@c2',{rx:6})),VP(PH(54,212,260,370,4)),...hname(366,284,590),VP(TI(366,402,30,'{Fonction}',{c:'@c2',m:590,ls:1})),...hvisit(506,900),
    RC(366,462,320,62,'@c2',{rx:4}),TI(526,504,28,'{Classe}',{c:'@c3',b:1,a:'middle',u:1,ls:5,m:280}),TI(960,586,22,'Année scolaire '+YEAR,{a:'end',ls:3,c:'#c9ccd4'}),RC(0,626,1012,12,'@Couleur')],
   [HLOGO(),RC(0,152,1012,486,'@c3'),RC(0,152,1012,5,'@c2'),RC(20,176,972,442,'none',{rx:6,sc:'@c2',sw:2}),RC(0,626,1012,12,'@Couleur')],{text:'#ffffff',title:'@c2'})},
+ X1:{staff:true,cat:'Visiteur',name:'Badge visiteur',pal:{},layout:()=>({front:[HLOGO(),RC(0,152,1012,486,'@Couleur'),TI(506,330,150,'VISITEUR',{c:'#ffffff',b:1,a:'middle',ls:12,m:920}),TI(506,398,40,'{Prenom} {Nom}',{c:'#ffffff',a:'middle',m:900}),
+   RC(356,430,300,92,'#ffffff',{rx:46}),TI(506,495,56,'{Numero}',{c:'@Couleur',b:1,a:'middle',m:270}),TI(506,596,28,'À porter de façon visible · À restituer à l’accueil',{c:'#ffffff',a:'middle',m:930})],
+  back:vback('Badge visiteur',['Ce badge doit rester visible dans l’établissement.','Merci de le restituer à l’accueil en partant.'])})},
+ Y1:{staff:true,cat:'Visiteur',name:'Badge visiteur vertical',pal:{},layout:()=>({vertical:true,front:[VLOGO(30),RC(0,160,638,852,'@Couleur'),TI(319,390,112,'VISITEUR',{c:'#ffffff',b:1,a:'middle',ls:6,m:580}),TI(319,480,38,'{Prenom} {Nom}',{c:'#ffffff',a:'middle',m:560}),
+   RC(149,560,340,130,'#ffffff',{rx:65}),TI(319,650,70,'{Numero}',{c:'@Couleur',b:1,a:'middle',m:300}),TI(319,880,30,'À porter de façon visible',{c:'#ffffff',a:'middle'}),TI(319,924,30,'À restituer à l’accueil',{c:'#ffffff',a:'middle'})],
+  back:vback('Badge visiteur',['Ce badge doit rester visible','dans l’établissement.','Merci de le restituer','à l’accueil en partant.'],1)})},
+ X2:{staff:true,cat:'Invité',name:'Carte invité',pal:{c2:'#d9b866',c3:'#4a1426'},layout:()=>({front:[HLOGO(),RC(0,152,1012,486,'@c3'),RC(22,174,968,442,'none',{rx:8,sc:'@c2',sw:3}),TI(506,305,118,'INVITÉ',{c:'@c2',f:'serif',b:1,a:'middle',ls:24,m:900}),RC(406,340,200,3,'@c2'),
+   TI(506,420,56,'{Prenom} {Nom}',{c:'#ffffff',f:'serif',a:'middle',m:900}),TI(506,472,30,'{Fonction}',{c:'#eadfc3',a:'middle',m:900}),TI(506,548,30,'Soyez le bienvenu',{c:'@c2',f:'serif',a:'middle',ls:3}),TI(956,594,24,'{Numero}',{c:'#eadfc3',a:'end'})],
+  back:vback('Carte invité',['Nous sommes heureux de vous accueillir.','Merci de porter cette carte de façon visible.'])})},
+ Y2:{staff:true,cat:'Invité',name:'Carte invité verticale',pal:{c2:'#d9b866',c3:'#4a1426'},layout:()=>({vertical:true,front:[VLOGO(30),RC(0,160,638,852,'@c3'),RC(24,184,590,804,'none',{rx:8,sc:'@c2',sw:3}),TI(319,380,104,'INVITÉ',{c:'@c2',f:'serif',b:1,a:'middle',ls:14,m:540}),RC(239,425,160,3,'@c2'),
+   TI(319,550,52,'{Nom}',{c:'#ffffff',f:'serif',b:1,a:'middle',m:540}),TI(319,610,44,'{Prenom}',{c:'#ffffff',f:'serif',a:'middle',m:540}),TI(319,670,28,'{Fonction}',{c:'#eadfc3',a:'middle',m:540}),TI(319,840,32,'Soyez le bienvenu',{c:'@c2',f:'serif',a:'middle',ls:3}),TI(319,940,24,'{Numero}',{c:'#eadfc3',a:'middle'})],
+  back:vback('Carte invité',['Nous sommes heureux','de vous accueillir.','Merci de porter cette carte','de façon visible.'],1)})},
  S1:{staff:true,name:'Prestige',pal:{c2:'#b8933d',c3:'#101c38'},layout:()=>staffLayout([RC(0,186,1012,10,'@c2'),{...PH(50,226,240,312,10),si:'Classe!=Visiteur'},
    ...person(330,300,640),RC(330,400,90,6,'@c2',{si:'Classe!=Visiteur'}),TI(330,460,38,'{Fonction}',{m:640,si:'Classe!=Visiteur'}),...visitor(390),
    RC(0,562,1012,76,'@c3'),RC(0,562,22,76,'@Couleur'),TI(506,613,40,'{Classe}',{c:'#ffffff',b:1,a:'middle'})],
@@ -2787,6 +2809,22 @@ const TPL={
   back:[RC(0,0,28,638,'@Couleur'),L1(357,50),TI(520,290,44,'Lycée Français International Victor Hugo',{b:1,a:'middle',m:900}),TI(520,345,32,'Djerba',{a:'middle'}),
    TI(520,430,30,'Cette carte est strictement personnelle.',{a:'middle',si:'Classe!=Visiteur'}),TI(520,430,30,'Badge à restituer à l’accueil en quittant l’établissement.',{a:'middle',si:'Classe=Visiteur',m:900}),TI(520,478,30,'En cas de perte, merci de la rapporter au lycée.',{a:'middle',m:900}),TI(520,575,30,'{Numero}',{c:'@Couleur',b:1,a:'middle',si:'Numero'})]})}
 };
+const NOPHOTO=c=>c=='Visiteur'||c=='Invité';
+const CATDEF={h:{Professeur:'W2',AED:'W3',Direction:'W1',Administration:'W4',Visiteur:'X1',Invité:'X2'},v:{Professeur:'V2',AED:'V3',Direction:'V1',Administration:'V4',Visiteur:'Y1',Invité:'Y2'}};
+const fromTpl=k=>({tpl:k,layout:TPL[k].layout(),pal:{...TPL[k].pal}});
+const catDefault=()=>P.kind=='staff'?CATDEF[vert()?'v':'h'][P.cat]:'classique';
+function initCats(){
+ if(P.kind!='staff'||P.byCat)return;
+ if(isDirty())keepDesign('Design non enregistré',{layout:P.layout,pal:P.pal||{},badges:P.badges});
+ P.byCat=Object.fromEntries(Object.entries(CATDEF.h).map(([c,k])=>[c,fromTpl(k)]));P.cat='Professeur';
+ const d=P.byCat[P.cat];P.tpl=d.tpl;P.layout=copy(d.layout);P.pal={...d.pal};P.base=designState();save()}
+// charge le design de la catégorie c (le design courant doit être enregistré)
+function useCat(c){
+ if(P.kind!='staff'||!CATS[c]||c==P.cat)return;
+ P.byCat[P.cat]={tpl:P.tpl,layout:P.layout,pal:P.pal};
+ const d=P.byCat[c]||fromTpl(CATDEF.h[c]);
+ P.cat=c;P.tpl=d.tpl;P.layout=copy(d.layout);P.pal={...d.pal};pick=null;P.base=designState();save();gallery();colors();props()}
+function catBar(){$('catbar').hidden=P.kind!='staff';document.querySelectorAll('[data-cat]').forEach(b=>b.classList.toggle('p',b.dataset.cat==P.cat))}
 const designState=()=>JSON.stringify([P.layout,P.pal||{},P.badges||{}]);
 const uid=()=>'u-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 const isDirty=()=>!!P.base&&designState()!==P.base;
@@ -2814,9 +2852,9 @@ function ensureSaved(){
 function dirtyBar(){$('dirty').hidden=!isDirty()||document.body.dataset.tab=='print'}
 const SAMPLE={Nom:'EXEMPLE',Prenom:'Alice',Classe:'4e A',QR:'DEMO-0001',BadgeExterne:'',BadgeDP:'oui',Sortie:'Sortie autorisée'};
 function gallery(){
- const staff=P.kind=='staff',who=staff?{Nom:'EXEMPLE',Prenom:'Alice',Classe:'Professeur',Fonction:'Mathématiques',Couleur:'#1d4f91'}:SAMPLE,now=P.tpl||'classique',mine=P.badges;
+ const staff=P.kind=='staff',who=staff?demo(P.cat||'Professeur'):SAMPLE,now=P.tpl||'classique',mine=P.badges;
  const thumb=(k,name,d,own)=>{P.badges=own?d.badges:mine;const s=card('front',who,0,d);P.badges=mine;return `<button data-t="${esc(k)}" class="${now==k?'on':''}">${s}${esc(name)}</button>`};
- $('gallery').innerHTML=Object.entries(TPL).filter(([k,t])=>!!t.staff==staff).map(([k,t])=>thumb(k,t.name,{layout:t.layout(),pal:t.pal})).join('')
+ $('gallery').innerHTML=Object.entries(TPL).filter(([k,t])=>!!t.staff==staff&&(!t.cat||t.cat==P.cat)).map(([k,t])=>thumb(k,t.name,{layout:t.layout(),pal:t.pal})).join('')
   +(P.custom||[]).map(d=>thumb(d.id,'★ '+d.name,d,1)).join('');
  pal=P.pal||{};$('delDesign').hidden=!(P.custom||[]).some(d=>d.id==now)}
 const CNAMES={c1:'Principale',c2:'Secondaire',c3:'Accent',ink:'Texte',bg:'Fond'};
@@ -2828,16 +2866,21 @@ $('gallery').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const
  if(!ensureSaved())return;
  const own=(P.custom||[]).find(d=>d.id==k),t=TPL[k];if(!own&&!t)return;
  P.layout=own?copy(own.layout):t.layout();P.pal={...(own?own.pal:t.pal)};if(own)P.badges=copy(own.badges||{});P.tpl=k;P.v=2;pick=null;P.base=designState();save();restyle()};
+$('catbar').onclick=e=>{const b=e.target.closest('button');if(!b||!ensureSaved())return;
+ if(b.dataset.cat){useCat(b.dataset.cat);preview();return}
+ const o=b.id=='allV'?'v':'h';if(!confirm(`Appliquer les designs ${o=='v'?'verticaux':'horizontaux'} à toutes les catégories ? (vos designs ★ restent dans la galerie)`))return;
+ P.byCat=Object.fromEntries(Object.entries(CATDEF[o]).map(([c,k])=>[c,fromTpl(k)]));const d=P.byCat[P.cat];P.tpl=d.tpl;P.layout=copy(d.layout);P.pal={...d.pal};pick=null;P.base=designState();save();restyle()};
 $('saveNew').onclick=$('saveNew2').onclick=()=>saveNew();
 $('discard').onclick=()=>{if(confirm('Abandonner les modifications ?'))discard()};
 $('delDesign').onclick=()=>{const d=(P.custom||[]).find(d=>d.id==P.tpl);if(!d||!confirm(`Supprimer le design « ${d.name} » ?`))return;
- P.custom=P.custom.filter(x=>x!==d);const k=P.kind=='staff'?'V1':'classique';P.layout=TPL[k].layout();P.pal={...TPL[k].pal};P.tpl=k;pick=null;if(k=='classique'){P.v=0;upgrade()}P.base=designState();save();restyle()};
+ P.custom=P.custom.filter(x=>x!==d);const k=catDefault();P.layout=TPL[k].layout();P.pal={...TPL[k].pal};P.tpl=k;pick=null;if(k=='classique'){P.v=0;upgrade()}P.base=designState();save();restyle()};
 $('colors').oninput=e=>{const k=e.target.dataset.c;if(!k)return;P.pal={...P.pal,[k]:e.target.value};save();gallery();preview()};
 // couleurs relevées sur le sigle AFLEC : bleu, rouge, vert
 $('aflec').onclick=()=>{P.pal={...P.pal,c1:'#235890',c2:'#e61022',c3:'#39a837'};save();restyle()};
-$('nocol').onclick=()=>{P.pal={...((P.custom||[]).find(d=>d.id==P.tpl)||TPL[P.tpl]||TPL[P.kind=='staff'?'V1':'classique']).pal};save();restyle()};
+$('nocol').onclick=()=>{P.pal={...((P.custom||[]).find(d=>d.id==P.tpl)||TPL[P.tpl]||TPL[catDefault()]).pal};save();restyle()};
 $('rev').onchange=e=>{P.rev=e.target.checked;save()};
 const okCustom=l=>(Array.isArray(l)?l:[]).filter(d=>d&&okLayout(d.layout)).map(d=>({id:/^u-[a-z0-9]+$/.test(d.id)?d.id:uid(),name:String(d.name||'Design').slice(0,40),layout:d.layout,pal:d.pal||{},badges:okImages(d.badges)}));
+const okCats=o=>o&&Object.fromEntries(Object.entries(o).filter(([c,d])=>CATS[c]&&okLayout(d?.layout)).map(([c,d])=>[c,{tpl:String(d.tpl),layout:d.layout,pal:d.pal||{}}]));
 const okDesigns=o=>Object.fromEntries(Object.entries(o||{}).filter(([k,d])=>TPL[k]&&okLayout(d?.layout)));
 const filesOf=id=>req(store('f').getAll(IDBKeyRange.bound([id,''],[id,'\uffff'])));
 async function pack(p,extra){const files=await filesOf(p.id),parts=[JSON.stringify({...p,...extra}).slice(0,-1),',"photos":{'];
@@ -2851,7 +2894,7 @@ $('save').onclick=async()=>{
  download(main.name.replace(/[^\p{L}\p{N} _-]/gu,'')+' sauvegarde.json',new Blob(parts),'application/json');
  say(`Sauvegarde créée : ${main.rows.length} élèves, ${staff?.rows.length||0} personnel(s), ${n} photos. Ce fichier contient des données personnelles.`)};
 async function unpack(p){
- const n={...blank(String(p.name||'Restauré')),kind:p.kind=='staff'?'staff':undefined,cal:p.cal,title:String(p.title||''),layout:okLayout(p.layout)?p.layout:undefined,v:p.v,tint:p.tint,pal:p.pal,tpl:TPL[p.tpl]||String(p.tpl).startsWith('u-')?p.tpl:undefined,custom:okCustom(p.custom),base:typeof p.base=='string'?p.base:undefined,rev:!!p.rev,badges:okImages(p.badges),rows:p.rows};
+ const n={...blank(String(p.name||'Restauré')),kind:p.kind=='staff'?'staff':undefined,cal:p.cal,title:String(p.title||''),layout:okLayout(p.layout)?p.layout:undefined,v:p.v,tint:p.tint,pal:p.pal,tpl:TPL[p.tpl]||String(p.tpl).startsWith('u-')?p.tpl:undefined,custom:okCustom(p.custom),byCat:okCats(p.byCat),cat:CATS[p.cat]?p.cat:undefined,base:typeof p.base=='string'?p.base:undefined,rev:!!p.rev,badges:okImages(p.badges),rows:p.rows};
  const photos=Object.entries(p.photos||{}).filter(([,v])=>String(v).startsWith('data:image/'));
  for(const [name,url] of photos){const blob=await (await fetch(url)).blob();await req(store('f','readwrite').put({pid:n.id,name,blob}))}
  return {n,count:photos.length}}
@@ -2939,7 +2982,7 @@ document.querySelectorAll('[data-side]').forEach(b=>b.onclick=async()=>{
  const side=b.dataset.side;let rows=chosen();
  if(side=='back'&&lastBatch&&(lastBatch.length!=rows.length||lastBatch.some((r,i)=>r!==rows[i]))&&confirm(`Imprimer le verso des mêmes ${lastBatch.length} carte(s) que le dernier recto ?`))rows=lastBatch;
  if(!rows.length){alert('Aucune carte choisie.');return}
- const miss=side=='front'?rows.filter(r=>!photoOf(r)&&r.Classe!='Visiteur').length:0;
+ const miss=side=='front'?rows.filter(r=>!photoOf(r)&&!NOPHOTO(r.Classe)).length:0;
  if((rows.length>1||miss)&&!confirm(`${rows.length} carte(s) ${side=='front'?'RECTO':'VERSO'}${miss?`, dont ${miss} SANS PHOTO`:''}. Continuer ?`))return;
  await build(side,rows);print();
  if(side=='front'){lastBatch=[...rows];say(`Recto envoyé (${rows.length}). Rechargez les cartes, puis « 2. Imprimer VERSO ».`)}
@@ -2954,22 +2997,23 @@ document.querySelectorAll('[data-test]').forEach(b=>b.onclick=async()=>{const si
  $('print').innerHTML=place(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1012 638" font-family="Arial"><rect x="24" y="24" width="964" height="590" fill="none" stroke="#000" stroke-width="4"/><text x="506" y="130" font-size="60" text-anchor="middle">▲ HAUT ▲</text><text x="506" y="350" font-size="120" font-weight="700" text-anchor="middle">${side=='front'?'RECTO':'VERSO'}</text><text x="60" y="580" font-size="44">GAUCHE</text><text x="952" y="580" font-size="44" text-anchor="end">DROITE</text></svg>`,side);print()});
 
 // ---------- personnel
-const CATS={Professeur:'#1d4f91',AED:'#127c78',Direction:'#7a1f2b',Administration:'#4b3f72',Visiteur:'#b45309'};
+const CATS={Professeur:'#1d4f91',AED:'#127c78',Direction:'#7a1f2b',Administration:'#4b3f72',Visiteur:'#b45309',Invité:'#7a5c1e'};
 const staffRow=o=>{const cat=Object.keys(CATS).find(k=>k.toLowerCase()==String(o.Classe||o.Categorie||'').toLowerCase())||'Professeur';
  return {Nom:o.Nom||'',Prenom:o.Prenom||'',Classe:cat,Fonction:o.Fonction||'',Numero:o.Numero||'',Couleur:color(o.Couleur,CATS[cat]),Photo:o.Photo||'',Imprime:o.Imprime||'',QR:o.QR||'P-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}};
-const blankStaff=()=>({...blank('Personnel'),kind:'staff',tpl:'V1',v:2,pal:{...TPL.V1.pal},layout:TPL.V1.layout(),base:JSON.stringify([TPL.V1.layout(),TPL.V1.pal,{}])});
+const blankStaff=()=>({...blank('Personnel'),kind:'staff',v:2});
 async function goTab(t){
  if(t=='staff'&&P.kind!='staff'){const s=projects.find(p=>p.kind=='staff');s?await open(s):await add(blankStaff())}
  if(t=='eleves'&&P.kind=='staff'){const s=projects.find(p=>p.kind!='staff');s?await open(s):await add(blank('Projet 1'))}}
 const refresh=async()=>{await save();await open(P)};
 async function putPhoto(row,file){if(!file)return;row.Photo=row.QR+(file.type=='image/png'?'.png':'.jpg');await req(store('f','readwrite').put({pid:P.id,name:row.Photo.toLowerCase(),blob:file}))}
 $('s_add').onclick=async()=>{const nom=$('s_nom').value.trim(),cat=$('s_cat').value;
- if(!nom&&cat!='Visiteur'){alert('Saisissez au moins le nom.');return}
+ if(!nom&&!NOPHOTO(cat)){alert('Saisissez au moins le nom.');return}
  const r=staffRow({Nom:nom.toUpperCase(),Prenom:$('s_pre').value.trim(),Classe:cat,Fonction:$('s_fon').value.trim(),Numero:$('s_num').value.trim()});
  await putPhoto(r,$('s_photo').files[0]);P.rows.push(r);for(const id of ['s_nom','s_pre','s_fon','s_num','s_photo'])$(id).value='';
  await refresh();sel=r;$('list').querySelectorAll('div').forEach((d,i)=>d.classList.toggle('on',shown[i]===r));preview();values();say(`${r.Prenom} ${r.Nom||'Visiteur'} ajouté(e).`)};
-$('s_visit').onclick=async()=>{const n=P.rows.filter(r=>r.Classe=='Visiteur').length;
- for(let i=1;i<=10;i++)P.rows.push(staffRow({Classe:'Visiteur',Numero:'V-'+String(n+i).padStart(3,'0')}));await refresh()};
+const addTen=async(cat,letter)=>{const n=P.rows.filter(r=>r.Classe==cat).length;
+ for(let i=1;i<=10;i++)P.rows.push(staffRow({Classe:cat,Numero:letter+'-'+String(n+i).padStart(3,'0')}));await refresh()};
+$('s_visit').onclick=()=>addTen('Visiteur','V');$('s_guest').onclick=()=>addTen('Invité','I');
 $('s_one').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!sel){alert('Choisissez une personne.');return}await putPhoto(sel,f);await refresh()};
 $('s_csv').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const rows=parseCSV(await readText(f));
  if(!rows.length||!('Nom' in rows[0])){alert('CSV non reconnu : colonnes attendues Nom;Prenom;Categorie;Fonction;Numero;Photo');return}
@@ -2981,8 +3025,8 @@ $('s_del').onclick=async()=>{const rows=marked.size?P.rows.filter(r=>marked.has(
 
 // ---------- design : annuler, dupliquer, centrer
 const history_={};
-function snapshot(){const s=JSON.stringify([P.layout,P.pal,P.tpl]),h=history_[P.id]||=[];if(h.at(-1)!==s){h.push(s);if(h.length>60)h.shift()}}
-$('undo').onclick=()=>{const h=history_[P.id];if(!h||h.length<2){say('Rien à annuler.');return}h.pop();[P.layout,P.pal,P.tpl]=JSON.parse(h.at(-1));pick=null;save();restyle()};
+function snapshot(){const s=JSON.stringify([P.layout,P.pal,P.tpl]),h=history_[P.id+(P.cat||'')]||=[];if(h.at(-1)!==s){h.push(s);if(h.length>60)h.shift()}}
+$('undo').onclick=()=>{const h=history_[P.id+(P.cat||'')];if(!h||h.length<2){say('Rien à annuler.');return}h.pop();[P.layout,P.pal,P.tpl]=JSON.parse(h.at(-1));pick=null;save();restyle()};
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='z'&&document.body.dataset.tab=='design'&&!/INPUT|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$('undo').click()}});
 $('props').addEventListener('click',ev=>{const e=cur();if(!e)return;const l=P.layout[pick.side];
  if(ev.target.id=='dup'){l.push({...e,x:e.x+25,y:e.y+25});pick.k=l.length-1;props();changed()}
