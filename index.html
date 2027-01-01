@@ -2663,6 +2663,15 @@ function portrait(front,deco,o){const t=o.text||'@ink',h=o.title||'@ink',V='Clas
   L(420,28,'Cette carte est strictement personnelle.',{si:N}),L(420,28,'À porter de façon visible',{si:V}),L(460,28,'et à restituer à l’accueil.',{si:V}),
   L(530,28,'En cas de perte, merci de la'),L(570,28,'rapporter au lycée.'),
   L(700,34,'Lycée Français International',{f:'serif',b:1}),L(744,34,'Victor Hugo',{f:'serif',b:1}),L(796,26,'Djerba · Tunisie',{ls:3}),L(880,24,'Année scolaire '+YEAR),L(924,26,'{Numero}',{si:'Numero',c:h,b:1})]}}
+const HLOGO=()=>IM(126,16,760,125,'banner');
+const hname=(x,y,m,a='start')=>[VP(TI(x,y,62,'{Nom}',{b:1,a,f:'serif',ls:1,m})),VP(TI(x,y+60,44,'{Prenom}',{a,f:'serif',m}))];
+const hvisit=(x,m)=>[TI(x,330,92,'VISITEUR',{c:'@Couleur',b:1,a:'middle',f:'serif',ls:4,si:'Classe=Visiteur',m}),TI(x,425,60,'{Numero}',{b:1,a:'middle',si:'Classe=Visiteur'})];
+function land(front,deco,o){const t=o.text||'@ink',h=o.title||'@ink',V='Classe=Visiteur',N='Classe!=Visiteur';
+ const L=(y,s,txt,extra={})=>TI(506,y,s,txt,{c:t,a:'middle',m:900,...extra});
+ return {front,back:[...deco,
+  L(242,44,'Carte professionnelle',{c:h,f:'serif',b:1,si:N}),L(242,44,'Badge visiteur',{c:h,f:'serif',b:1,si:V}),
+  L(310,28,'Cette carte est strictement personnelle.',{si:N}),L(310,28,'À porter de façon visible et à restituer à l’accueil.',{si:V}),L(352,28,'En cas de perte, merci de la rapporter au lycée.'),
+  L(448,36,'Lycée Français International Victor Hugo',{f:'serif',b:1}),L(496,26,'Djerba · Tunisie',{ls:3}),L(552,24,'Année scolaire '+YEAR),L(590,24,'{Numero}',{si:'Numero',c:h,b:1})]}}
 const TPL={
  classique:{name:'Actuel',layout:()=>defaults(SCHOOL),pal:{}},
  A:{name:'A · Bande latérale',pal:{c1:'#214e8c'},layout:()=>({front:[RC(0,0,330,638,'@c1'),PH(35,45,260,340,18),TI(165,470,30,'CLASSE',{c:'#ffffff',a:'middle',m:280}),TI(165,545,76,'{Classe}',{c:'#ffffff',b:1,a:'middle',m:290}),
@@ -2709,6 +2718,26 @@ const TPL={
    VP(RC(155,212,328,408,'@c2',{rx:6})),VP(PH(159,216,320,400,4)),...vname(698,'middle',319),VP(TI(319,806,28,'{Fonction}',{c:'@c2',a:'middle',m:540,ls:1})),...vvisit(),
    RC(159,840,320,62,'@c2',{rx:4}),TI(319,882,28,'{Classe}',{c:'@c3',b:1,a:'middle',u:1,ls:5,m:280}),TI(319,956,22,'Année scolaire '+YEAR,{a:'middle',ls:3,c:'#c9ccd4'}),RC(0,1000,638,12,'@Couleur')],
   [VLOGO(28),RC(0,150,638,862,'@c3'),RC(0,150,638,5,'@c2'),RC(22,176,594,814,'none',{rx:6,sc:'@c2',sw:2}),RC(0,1000,638,12,'@Couleur')],{text:'#ffffff',title:'@c2'})},
+ W1:{staff:true,name:'Marine horizontal',pal:{c2:'#b8933d',c3:'#0f1b35',ink:'#0f1b35'},layout:()=>land([HLOGO(),RC(0,152,1012,4,'@c2'),
+   VP(RC(48,178,262,336,'@c2',{rx:20})),VP(PH(54,184,250,324,15)),...hname(356,266,610),VP(RC(356,356,90,3,'@c2')),VP(TI(356,412,30,'{Fonction}',{c:'#5b6275',m:610})),...hvisit(506,900),
+   RC(0,538,1012,100,'@c3'),RC(0,538,1012,5,'@c2'),TI(356,598,36,'{Classe}',{c:'@c2',b:1,u:1,ls:7,m:400}),TI(968,596,22,'Année scolaire '+YEAR,{c:'#ffffff',a:'end',ls:2}),RC(0,626,1012,12,'@Couleur')],
+  [HLOGO(),RC(0,152,1012,486,'@c3'),RC(0,152,1012,5,'@c2'),RC(0,626,1012,12,'@Couleur')],{text:'#ffffff',title:'@c2'})},
+ W2:{staff:true,name:'Arche horizontal',pal:{bg:'#faf7f0',c2:'#b8933d',ink:'#22252e'},layout:()=>land([RC(0,0,1012,152,'#ffffff'),HLOGO(),RC(0,152,1012,3,'@c2'),
+   VP(RC(692,178,276,358,'none',{rx:138,sc:'@c2',sw:3})),VP(PH(704,190,252,334,126)),...hname(56,268,600),VP(TI(56,384,30,'{Fonction}',{c:'#6b6558',m:600})),...hvisit(350,590),
+   RC(56,440,320,62,'@Couleur',{rx:31}),TI(216,482,28,'{Classe}',{c:'#ffffff',b:1,a:'middle',u:1,ls:4,m:280}),RC(56,562,900,2,'@c2'),TI(506,608,24,'Lycée Français International Victor Hugo · Djerba · '+YEAR,{a:'middle',ls:1,m:900})],
+  [RC(0,0,1012,152,'#ffffff'),HLOGO(),RC(0,152,1012,3,'@c2'),RC(30,175,952,440,'none',{rx:14,sc:'@c2',sw:2})],{})},
+ W3:{staff:true,name:'Éditorial horizontal',pal:{c2:'#b8933d',ink:'#111827'},layout:()=>land([RC(0,0,24,638,'@Couleur'),HLOGO(),
+   VP(PH(56,164,340,444,10)),VP(TI(438,262,70,'{Nom}',{b:1,f:'serif',m:540})),VP(TI(438,324,44,'{Prenom}',{f:'serif',m:540})),VP(RC(438,356,70,5,'@c2')),VP(TI(438,416,30,'{Fonction}',{c:'#5b6275',m:540})),
+   ...hvisit(518,880),TI(438,594,32,'{Classe}',{c:'@Couleur',b:1,u:1,ls:6,m:400}),TI(972,594,24,YEAR,{a:'end',ls:2,c:'#5b6275'})],
+  [RC(0,0,24,638,'@Couleur'),HLOGO(),RC(56,162,900,3,'@c2')],{title:'@Couleur'})},
+ W4:{staff:true,name:'Courbe horizontal',pal:{c2:'#c9a14a',c3:'#14315c',ink:'#14213d'},layout:()=>land([HLOGO(),WAVE('M0 152H270Q430 395 270 638H0Z','@c3'),WAVE('M270 152Q430 395 270 638H286Q446 395 286 152Z','@c2'),
+   VP(RC(38,245,300,300,'#ffffff',{rx:150})),VP(PH(48,255,280,280,140)),...hname(440,268,530),VP(TI(440,384,30,'{Fonction}',{c:'#5b6275',m:530})),...hvisit(700,500),
+   RC(440,440,320,62,'@Couleur',{rx:8}),TI(600,482,28,'{Classe}',{c:'#ffffff',b:1,a:'middle',u:1,ls:4,m:280}),TI(972,606,22,'Année scolaire '+YEAR,{a:'end',ls:2,c:'#5b6275'})],
+  [HLOGO(),WAVE('M0 152H1012V170Q506 215 0 170Z','@c3'),WAVE('M0 638V614Q506 580 1012 614V638Z','@c3')],{title:'@c3'})},
+ W5:{staff:true,name:'Noir et Or horizontal',pal:{c2:'#d2ab55',c3:'#121317',ink:'#ffffff'},layout:()=>land([HLOGO(),RC(0,152,1012,486,'@c3'),RC(0,152,1012,5,'@c2'),RC(20,176,972,442,'none',{rx:6,sc:'@c2',sw:2}),
+   VP(RC(50,208,268,378,'@c2',{rx:6})),VP(PH(54,212,260,370,4)),...hname(366,284,590),VP(TI(366,402,30,'{Fonction}',{c:'@c2',m:590,ls:1})),...hvisit(506,900),
+   RC(366,462,320,62,'@c2',{rx:4}),TI(526,504,28,'{Classe}',{c:'@c3',b:1,a:'middle',u:1,ls:5,m:280}),TI(960,586,22,'Année scolaire '+YEAR,{a:'end',ls:3,c:'#c9ccd4'}),RC(0,626,1012,12,'@Couleur')],
+  [HLOGO(),RC(0,152,1012,486,'@c3'),RC(0,152,1012,5,'@c2'),RC(20,176,972,442,'none',{rx:6,sc:'@c2',sw:2}),RC(0,626,1012,12,'@Couleur')],{text:'#ffffff',title:'@c2'})},
  S1:{staff:true,name:'Prestige',pal:{c2:'#b8933d',c3:'#101c38'},layout:()=>staffLayout([RC(0,186,1012,10,'@c2'),{...PH(50,226,240,312,10),si:'Classe!=Visiteur'},
    ...person(330,300,640),RC(330,400,90,6,'@c2',{si:'Classe!=Visiteur'}),TI(330,460,38,'{Fonction}',{m:640,si:'Classe!=Visiteur'}),...visitor(390),
    RC(0,562,1012,76,'@c3'),RC(0,562,22,76,'@Couleur'),TI(506,613,40,'{Classe}',{c:'#ffffff',b:1,a:'middle'})],

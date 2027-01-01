@@ -12,7 +12,7 @@ Application web pour créer des cartes d'élèves (format CR80) : éditeur de de
 Élèves, Publipostage (champs, valeurs, liaison avec le CSV sous Edge ou Chrome), Design (7 modèles recto verso, couleurs), Imprimer, Projet.
 
 ## Personnel et visiteurs
-Menu « Personnel » : professeurs, AED, direction, administration, visiteurs. Cinq badges « Signature » au format vertical pour le personnel et l’administration, plus douze modèles horizontaux sans QR code (dix avec le logo complet et les deux anciens). Douze modèles élèves.
+Menu « Personnel » : professeurs, AED, direction, administration, visiteurs. Cinq badges « Signature » au format vertical et cinq au format horizontal pour le personnel et l’administration, plus douze modèles horizontaux sans QR code (dix avec le logo complet et les deux anciens). Douze modèles élèves.
 
 ## Designs
 Toute modification s’enregistre comme un nouveau design (★), conservé dans le projet et ses sauvegardes.
