@@ -77,7 +77,7 @@ figure{margin:0 16px 0 0;display:inline-block;width:100%;max-width:560px}
 <div class="bar" data-in="fields" id="values"></div>
 
 <div id="dirty" hidden>✏️ <b>Design modifié, non enregistré.</b> <button class="p" id="saveNew">Enregistrer comme nouveau design</button><button id="discard">Abandonner</button></div>
-<div class="bar" data-in="design" id="catbar" hidden><b>Design de la catégorie :</b><button data-cat="Direction">Direction</button><button data-cat="Administration">Administration</button><button data-cat="Professeur">Professeur</button><button data-cat="AED">AED</button><button data-cat="Visiteur">Visiteur</button><button data-cat="Invité">Invité</button><button id="allH">▭ Tout en horizontal</button><button id="allV">▯ Tout en vertical</button></div>
+<div class="bar" data-in="design" id="catbar" hidden><b>Design de la catégorie :</b><button data-cat="Direction">Direction</button><button data-cat="Administration">Administration</button><button data-cat="Professeur">Professeur</button><button data-cat="AED">AED</button><button data-cat="Visiteur">Visiteur</button><button data-cat="Invité">Invité</button><button id="allH">Designs par défaut</button></div>
 <div class="bar" data-in="design"><b>Modèles :</b><div id="gallery"></div><button id="saveNew2">➕ Enregistrer comme nouveau design</button><button id="delDesign">🗑️ Supprimer ce design</button></div>
 <div class="bar" data-in="design"><b>Couleurs :</b><span id="colors"></span><button id="aflec">Couleurs AFLEC</button><button id="nocol">Couleurs d’origine</button></div>
 <div class="bar" data-in="design"><select id="face"><option value="front">Recto</option><option value="back">Verso</option></select>
@@ -2569,7 +2569,7 @@ async function open(p){
  $('proj').innerHTML=projects.map(x=>`<option value="${esc(x.id)}" ${x===P?'selected':''}>${esc(x.name)}</option>`).join('');
  if(P.tint){P.pal={...P.pal,c1:P.tint};delete P.tint}$('rev').checked=!!P.rev;gallery();colors();fieldLists();status(link&&link.pid==P.id?`Lié à ${link.handle.name}`:'Aucun fichier lié');$('logo').src=asset('logo1');$('field').innerHTML='<option value="">Insérer un champ…</option>'+Object.keys(P.rows[0]||{Nom:1,Prenom:1,Classe:1}).map(k=>`<option>${esc(k)}</option>`).join('');props();$('q').value='';
  $('cls').innerHTML=`<option value="">${p.kind=='staff'?'Toutes les catégories':'Toutes les classes'}</option>`+[...new Set(P.rows.map(r=>r.Classe))].sort().map(c=>`<option>${esc(c)}</option>`).join('');
- migrate();initCats();gallery();dirtyBar();$('who').hidden=p.kind!='staff';$('dx').value=P.cal?.dx||0;$('dy').value=P.cal?.dy||0;$('rot').checked=!!P.cal?.rot;
+ migrate();initCats();toHorizontal();gallery();dirtyBar();$('who').hidden=p.kind!='staff';$('dx').value=P.cal?.dx||0;$('dy').value=P.cal?.dy||0;$('rot').checked=!!P.cal?.rot;
  list();
 }
 async function add(p){projects.push(p);P=p;await save();await open(p)}
@@ -2833,7 +2833,7 @@ const nom=(x,y,s,o={})=>TI(x,y,s,'{Nom}',{b:1,m:560,...o}), pre=(x,y,s,o={})=>TI
  an=(x,y,o={})=>TI(x,y,22,'Année scolaire '+YEAR,{c:GR,ls:2,...o}), mid={a:'middle'}, S={f:'serif'};
 const row=(x,y,w,label,field,s=32)=>[TI(x,y,17,label,{c:GR,ls:3,m:w}),TI(x,y+s+4,s,field,{b:1,m:w}),RC(x,y+s+18,w,2,LN)];
 const V=(id,name,pal,front,deco,o={})=>TPL[id]={staff:true,pro:1,g:'Collection Pro · verticaux',name,pal:{c2:OR,c3:NV,ink:NV,...pal},layout:()=>portrait(front(),deco(),o)};
-const H=(id,name,pal,front,deco,o={})=>TPL[id]={staff:true,pro:1,g:'Collection Pro · horizontaux',name,pal:{c2:OR,c3:NV,ink:NV,...pal},layout:()=>land(front(),deco(),o)};
+const H=(id,name,pal,front,deco,o={})=>TPL[id]={staff:true,pro:1,g:'Collection Pro',name,pal:{c2:OR,c3:NV,ink:NV,...pal},layout:()=>land(front(),deco(),o)};
 const frameV=()=>[RC(18,140,602,854,'none',{rx:14,sc:'@Couleur',sw:3}),RC(30,152,578,830,'none',{rx:8,sc:'@c2',sw:1.5})];
 const frameH=()=>[RC(18,152,976,468,'none',{rx:14,sc:'@Couleur',sw:3}),RC(30,164,952,444,'none',{rx:8,sc:'@c2',sw:1.5})];
 const dark={text:WH,title:'@c2'};
@@ -2863,31 +2863,61 @@ V('P09','09 · Bloc service',{},()=>[VLOGO(26),PH(159,158,320,390,160),nom(319,6
 V('P10','10 · Signature basse',{},()=>[RC(0,0,638,110,'@c3'),RC(0,110,638,7,'@c2'),cat(319,71,38,{...mid,c:WH,ls:9,m:580}),PH(159,148,320,390,14),nom(319,612,56,{...mid,...S}),pre(319,662,40,{...mid,...S}),fn(319,716,28,mid),an(319,782,mid),RC(60,835,518,2,'@c2'),VLOGO(872),RC(0,996,638,16,'@Couleur')],
  ()=>[VLOGO(26),RC(0,146,638,4,'@c2'),RC(0,996,638,16,'@Couleur')]);
 
-H('P11','11 · Liseré',{},()=>[HLOGO(),...frameH(),PH(56,188,278,396,10),nom(380,272,62,{...S,m:580}),pre(380,330,42,{...S,m:580}),fn(380,388,30,{m:580}),RC(380,424,90,3,'@c2'),cat(380,500,34,{m:580}),an(380,574)],
+H('P11','01 · Liseré',{},()=>[HLOGO(),...frameH(),PH(56,188,278,396,10),nom(380,272,62,{...S,m:580}),pre(380,330,42,{...S,m:580}),fn(380,388,30,{m:580}),RC(380,424,90,3,'@c2'),cat(380,500,34,{m:580}),an(380,574)],
  ()=>[HLOGO(),...frameH()]);
-H('P12','12 · Oblique',{},()=>[HLOGO(),RC(0,150,1012,3,'@c2'),WAVE('M680 154H1012V638H570Z','@c3'),WAVE('M662 154H680L570 638H552Z','@c2'),RC(694,188,276,358,WH,{rx:16}),PH(702,196,260,342,10),
+H('P12','02 · Oblique',{},()=>[HLOGO(),RC(0,150,1012,3,'@c2'),WAVE('M680 154H1012V638H570Z','@c3'),WAVE('M662 154H680L570 638H552Z','@c2'),RC(694,188,276,358,WH,{rx:16}),PH(702,196,260,342,10),
    nom(52,268,60,{m:550}),pre(52,326,42,{m:520}),fn(52,384,30,{m:500}),cat(52,480,34,{m:470}),RC(0,620,574,18,'@Couleur'),an(52,580)],
  ()=>[HLOGO(),WAVE('M0 154H1012V166L0 196Z','@c3'),WAVE('M0 638V600L1012 570V638Z','@c3')]);
-H('P13','13 · Colonne',{},()=>[HLOGO(),RC(0,154,330,484,'@c3'),RC(330,154,9,484,'@Couleur'),PH(44,190,242,306,12),cat(165,570,30,{...mid,c:'@c2',m:290}),nom(390,278,62,{m:580}),pre(390,336,42,{m:580}),RC(390,368,70,5,'@c2'),fn(390,426,30,{m:580}),an(390,580)],
+H('P13','03 · Colonne',{},()=>[HLOGO(),RC(0,154,330,484,'@c3'),RC(330,154,9,484,'@Couleur'),PH(44,190,242,306,12),cat(165,570,30,{...mid,c:'@c2',m:290}),nom(390,278,62,{m:580}),pre(390,336,42,{m:580}),RC(390,368,70,5,'@c2'),fn(390,426,30,{m:580}),an(390,580)],
  ()=>[HLOGO(),RC(0,154,60,484,'@c3'),RC(60,154,9,484,'@Couleur')]);
-H('P14','14 · Portrait',{},()=>[HLOGO(),PH(0,154,370,484,0),RC(370,154,642,484,'@c3'),RC(370,154,7,484,'@c2'),nom(420,260,62,{c:WH,m:550}),pre(420,320,42,{c:WH,m:550}),fn(420,380,30,{c:'#c3c9d8',m:550}),cat(420,500,34,{c:'@c2',m:550}),RC(420,530,120,8,'@Couleur',{rx:4}),TI(968,600,22,'Année scolaire '+YEAR,{c:'#c3c9d8',a:'end'})],
+H('P14','04 · Portrait',{},()=>[HLOGO(),PH(0,154,370,484,0),RC(370,154,642,484,'@c3'),RC(370,154,7,484,'@c2'),nom(420,260,62,{c:WH,m:550}),pre(420,320,42,{c:WH,m:550}),fn(420,380,30,{c:'#c3c9d8',m:550}),cat(420,500,34,{c:'@c2',m:550}),RC(420,530,120,8,'@Couleur',{rx:4}),TI(968,600,22,'Année scolaire '+YEAR,{c:'#c3c9d8',a:'end'})],
  ()=>[HLOGO(),RC(0,154,1012,484,'@c3'),RC(0,154,1012,7,'@c2')],dark);
-H('P15','15 · Médaillon',{bg:'#fbf8f1'},()=>[RC(0,0,1012,150,WH),HLOGO(),RC(0,150,1012,3,'@c2'),RC(660,196,312,312,'none',{rx:156,sc:'@c2',sw:2}),RC(672,208,288,288,'none',{rx:144,sc:'@Couleur',sw:7}),PH(686,222,260,260,130),
+H('P15','05 · Médaillon',{bg:'#fbf8f1'},()=>[RC(0,0,1012,150,WH),HLOGO(),RC(0,150,1012,3,'@c2'),RC(660,196,312,312,'none',{rx:156,sc:'@c2',sw:2}),RC(672,208,288,288,'none',{rx:144,sc:'@Couleur',sw:7}),PH(686,222,260,260,130),
    nom(56,274,62,{...S,m:570}),pre(56,334,42,{...S,m:570}),fn(56,392,30,{m:570}),RC(56,430,200,2,'@c2'),cat(56,500,34,{f:'serif',m:570}),an(56,584)],
  ()=>[RC(0,0,1012,150,WH),HLOGO(),RC(0,150,1012,3,'@c2'),RC(30,176,952,436,'none',{rx:14,sc:'@c2',sw:2})]);
-H('P16','16 · Chevron',{},()=>[HLOGO(),RC(0,150,1012,4,'@c2'),PH(52,182,262,340,8),nom(356,268,62,{m:610}),pre(356,326,42,{m:610}),fn(356,384,30,{m:610}),cat(356,472,34,{m:610}),
+H('P16','06 · Chevron',{},()=>[HLOGO(),RC(0,150,1012,4,'@c2'),PH(52,182,262,340,8),nom(356,268,62,{m:610}),pre(356,326,42,{m:610}),fn(356,384,30,{m:610}),cat(356,472,34,{m:610}),
    WAVE('M0 536L506 598L1012 536V638H0Z','@Couleur'),WAVE('M0 536L506 598L1012 536V548L506 610L0 548Z','@c2'),TI(968,620,22,'Année scolaire '+YEAR,{c:WH,a:'end'})],
  ()=>[HLOGO(),RC(0,150,1012,4,'@c2'),WAVE('M0 600L506 624L1012 600V638H0Z','@Couleur')]);
-H('P17','17 · Fiche',{},()=>[HLOGO(),RC(0,150,1012,10,'@Couleur'),PH(48,190,250,320,8),...row(336,192,300,'NOM','{Nom}',36),...row(668,192,296,'PRÉNOM','{Prenom}',36),...row(336,302,628,'FONCTION','{Fonction}'),...row(336,408,628,'SERVICE','{Classe}'),
+H('P17','07 · Fiche',{},()=>[HLOGO(),RC(0,150,1012,10,'@Couleur'),PH(48,190,250,320,8),...row(336,192,300,'NOM','{Nom}',36),...row(668,192,296,'PRÉNOM','{Prenom}',36),...row(336,302,628,'FONCTION','{Fonction}'),...row(336,408,628,'SERVICE','{Classe}'),
    RC(0,540,1012,98,'@c3'),TI(506,600,30,'CARTE PROFESSIONNELLE · '+YEAR,{c:WH,a:'middle',ls:4,m:940})],
  ()=>[HLOGO(),RC(0,150,1012,10,'@Couleur'),RC(0,610,1012,28,'@c3')]);
-H('P18','18 · Bandeau',{},()=>[HLOGO(),RC(0,452,1012,112,'@Couleur'),RC(0,564,1012,8,'@c2'),RC(46,180,282,366,WH,{rx:14}),PH(54,188,266,350,10),nom(368,274,62,{m:600}),pre(368,334,42,{m:600}),fn(368,398,30,{m:600}),cat(368,522,40,{c:WH,m:600}),an(968,616,{a:'end'})],
+H('P18','08 · Bandeau',{},()=>[HLOGO(),RC(0,452,1012,112,'@Couleur'),RC(0,564,1012,8,'@c2'),RC(46,180,282,366,WH,{rx:14}),PH(54,188,266,350,10),nom(368,274,62,{m:600}),pre(368,334,42,{m:600}),fn(368,398,30,{m:600}),cat(368,522,40,{c:WH,m:600}),an(968,616,{a:'end'})],
  ()=>[HLOGO(),RC(0,600,1012,30,'@Couleur'),RC(0,630,1012,8,'@c2')]);
-H('P19','19 · Bloc service',{},()=>[HLOGO(),PH(40,174,268,268,134),nom(344,262,58,{m:630}),pre(344,318,40,{m:630}),fn(344,372,28,{m:630}),RC(24,470,964,146,'@Couleur',{rx:20}),cat(506,548,48,{...mid,c:WH,ls:8,m:900}),RC(446,568,120,3,'@c2'),TI(506,600,20,'Année scolaire '+YEAR,{c:WH,a:'middle',ls:2})],
+H('P19','09 · Bloc service',{},()=>[HLOGO(),PH(40,174,268,268,134),nom(344,262,58,{m:630}),pre(344,318,40,{m:630}),fn(344,372,28,{m:630}),RC(24,470,964,146,'@Couleur',{rx:20}),cat(506,548,48,{...mid,c:WH,ls:8,m:900}),RC(446,568,120,3,'@c2'),TI(506,600,20,'Année scolaire '+YEAR,{c:WH,a:'middle',ls:2})],
  ()=>[HLOGO(),RC(24,168,964,448,'none',{rx:20,sc:'@Couleur',sw:3})]);
-H('P20','20 · Signature basse',{},()=>[RC(0,0,1012,88,'@c3'),RC(0,88,1012,6,'@c2'),cat(44,60,34,{c:WH,ls:8,m:620}),TI(968,56,24,YEAR,{c:WH,a:'end',ls:3}),PH(46,122,252,322,12),nom(340,200,62,{...S,m:630}),pre(340,260,42,{...S,m:630}),fn(340,320,30,{m:630}),RC(340,356,90,3,'@c2'),RC(46,474,920,2,'@c2'),IM(146,496,720,118,'banner'),RC(0,626,1012,12,'@Couleur')],
+H('P20','10 · Signature basse',{},()=>[RC(0,0,1012,88,'@c3'),RC(0,88,1012,6,'@c2'),cat(44,60,34,{c:WH,ls:8,m:620}),TI(968,56,24,YEAR,{c:WH,a:'end',ls:3}),PH(46,122,252,322,12),nom(340,200,62,{...S,m:630}),pre(340,260,42,{...S,m:630}),fn(340,320,30,{m:630}),RC(340,356,90,3,'@c2'),RC(46,474,920,2,'@c2'),IM(146,496,720,118,'banner'),RC(0,626,1012,12,'@Couleur')],
  ()=>[HLOGO(),RC(0,152,1012,4,'@c2'),RC(0,626,1012,12,'@Couleur')]);
+H('P21','11 · Lisières',{},()=>[HLOGO(),RC(0,154,20,484,'@Couleur'),RC(992,154,20,484,'@Couleur'),RC(20,154,972,3,'@c2'),PH(694,188,262,346,10),nom(58,272,62,{m:600}),pre(58,332,42,{m:600}),fn(58,390,30,{m:600}),cat(58,486,34,{m:600}),RC(58,530,600,2,LN),an(58,586)],
+ ()=>[HLOGO(),RC(0,154,20,484,'@Couleur'),RC(992,154,20,484,'@Couleur'),RC(20,154,972,3,'@c2')]);
+H('P22','12 · Angles',{},()=>[HLOGO(),WAVE('M842 154H1012V300Z','@c3'),WAVE('M812 154H842L1012 300V326Z','@c2'),WAVE('M0 520V638H150Z','@Couleur'),PH(54,182,266,350,10),nom(366,272,62,{m:580}),pre(366,332,42,{m:580}),fn(366,390,30,{m:580}),RC(366,426,90,3,'@c2'),cat(366,502,34,{m:580}),an(968,600,{a:'end'})],
+ ()=>[HLOGO(),WAVE('M842 154H1012V300Z','@c3'),WAVE('M0 500V638H180Z','@Couleur')]);
+H('P23','13 · Arc',{},()=>[HLOGO(),WAVE('M0 638V480Q506 590 1012 480V638Z','@c3'),WAVE('M0 480Q506 590 1012 480V492Q506 602 0 492Z','@c2'),RC(48,180,296,296,'@Couleur',{rx:148}),PH(58,190,276,276,138),nom(384,262,60,{m:580}),pre(384,320,42,{m:580}),fn(384,376,30,{m:580}),cat(384,460,34,{m:580}),TI(968,610,22,'Année scolaire '+YEAR,{c:WH,a:'end',ls:2})],
+ ()=>[HLOGO(),WAVE('M0 638V598Q506 640 1012 598V638Z','@c3')]);
+H('P24','14 · Ruban',{},()=>[HLOGO(),RC(0,152,1012,3,'@c2'),PH(708,182,258,340,10),nom(52,260,62,{m:610}),pre(52,320,42,{m:610}),fn(52,378,30,{m:610}),WAVE('M0 430H590L630 480L590 530H0Z','@Couleur'),WAVE('M0 530H590L580 542H0Z','@c2'),cat(52,494,38,{c:WH,m:500}),an(52,604)],
+ ()=>[HLOGO(),RC(0,152,1012,3,'@c2'),WAVE('M0 590H420L440 610L420 630H0Z','@Couleur')]);
+H('P25','15 · Trois traits',{},()=>[HLOGO(),RC(884,154,56,484,'@c3'),RC(952,154,22,484,'@c2'),RC(986,154,26,484,'@Couleur'),PH(50,184,266,350,10),nom(356,274,60,{m:500}),pre(356,332,42,{m:500}),fn(356,390,28,{m:500}),cat(356,486,34,{m:500}),an(356,584)],
+ ()=>[HLOGO(),RC(0,154,26,484,'@Couleur'),RC(38,154,22,484,'@c2')]);
+H('P26','16 · Prestige nuit',{},()=>[HLOGO(),RC(0,152,1012,486,'@c3'),RC(0,152,1012,6,'@c2'),RC(692,194,272,356,'@c2',{rx:12}),PH(698,200,260,344,8),nom(52,270,62,{c:WH,...S,m:600}),pre(52,330,42,{c:WH,...S,m:600}),fn(52,390,30,{c:'#c3c9d8',m:600}),RC(52,430,600,2,'@c2'),cat(52,498,36,{c:'@c2',m:600}),TI(52,580,22,'Année scolaire '+YEAR,{c:'#c3c9d8',ls:2}),RC(0,622,1012,16,'@Couleur')],
+ ()=>[HLOGO(),RC(0,152,1012,486,'@c3'),RC(0,152,1012,6,'@c2'),RC(0,622,1012,16,'@Couleur')],dark);
+H('P27','17 · Centré',{},()=>[HLOGO(),RC(0,152,1012,3,'@c2'),PH(421,168,170,200,85),TI(506,432,52,'{Prenom} {Nom}',{b:1,a:'middle',m:940}),fn(506,478,28,{...mid,m:900}),RC(316,502,380,62,'@Couleur',{rx:31}),cat(506,544,30,{...mid,c:WH,m:340}),an(506,610,mid)],
+ ()=>[HLOGO(),RC(0,152,1012,3,'@c2'),RC(316,610,380,28,'@Couleur',{rx:6})]);
+H('P28','18 · Épure',{},()=>[HLOGO(),PH(706,190,260,400,0),cat(52,222,28,{m:600}),nom(52,322,68,{m:620}),pre(52,386,46,{m:620}),RC(52,420,620,2,'@c3'),fn(52,470,30,{m:620}),an(52,588)],
+ ()=>[HLOGO(),RC(52,170,908,2,'@c3')]);
+H('P29','19 · Cartouche',{},()=>[HLOGO(),RC(0,152,1012,486,'#f6f2e9'),RC(0,152,1012,4,'@c2'),PH(40,184,276,368,14),RC(344,184,628,368,WH,{rx:14,sc:'@c2',sw:2}),nom(380,266,58,{m:556}),pre(380,322,40,{m:556}),fn(380,376,28,{m:556}),RC(380,412,556,2,LN),cat(380,490,34,{m:556}),an(506,606,mid),RC(0,626,1012,12,'@Couleur')],
+ ()=>[HLOGO(),RC(0,152,1012,486,'#f6f2e9'),RC(0,152,1012,4,'@c2'),RC(30,176,952,432,WH,{rx:14,sc:'@c2',sw:2}),RC(0,626,1012,12,'@Couleur')]);
+H('P30','20 · Équerre',{},()=>[HLOGO(),RC(0,154,18,484,'@c3'),RC(0,620,1012,18,'@c3'),RC(18,154,8,466,'@Couleur'),RC(26,612,986,8,'@Couleur'),PH(62,188,258,340,10),nom(364,276,62,{m:600}),pre(364,336,42,{m:600}),fn(364,394,30,{m:600}),cat(364,490,34,{m:600}),an(364,572)],
+ ()=>[HLOGO(),RC(0,154,18,484,'@c3'),RC(0,620,1012,18,'@c3'),RC(18,154,8,466,'@Couleur'),RC(26,612,986,8,'@Couleur')]);
 })();
+const TWIN={V1:'W1',V2:'W2',V3:'W3',V4:'W4',V5:'W5',Y1:'X1',Y2:'X2'};
+for(let i=1;i<=10;i++)TWIN['P'+String(i).padStart(2,'0')]='P'+(i+10);
+for(const k in TWIN)TPL[k].off=1;
+function toHorizontal(){
+ if(P.kind!='staff'||!P.byCat)return;
+ let changed=0;
+ for(const [c,d] of Object.entries(P.byCat))if(c!=P.cat&&TWIN[d.tpl]){P.byCat[c]=fromTpl(TWIN[d.tpl]);changed=1}
+ if(TWIN[P.tpl]){if(isDirty())keepDesign('Design non enregistré',{layout:P.layout,pal:P.pal||{},badges:P.badges});
+  const d=fromTpl(TWIN[P.tpl]);P.tpl=d.tpl;P.layout=d.layout;P.pal=d.pal;P.base=designState();changed=1}
+ if(changed)save()}
 const designState=()=>JSON.stringify([P.layout,P.pal||{},P.badges||{}]);
 const uid=()=>'u-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 const isDirty=()=>!!P.base&&designState()!==P.base;
@@ -2918,7 +2948,7 @@ function gallery(){
  const staff=P.kind=='staff',who=staff?demo(P.cat||'Professeur'):SAMPLE,now=P.tpl||'classique',mine=P.badges;
  const thumb=(k,name,d,own)=>{P.badges=own?d.badges:mine;const s=card('front',who,0,d);P.badges=mine;return `<button data-t="${esc(k)}" class="${now==k?'on':''}">${s}${esc(name)}</button>`};
  const group=([k,t])=>t.g||(!staff?'':t.cat?'Badges '+t.cat.toLowerCase():/^[VW]\d/.test(k)?'Signature':'Classiques');
- const list=Object.entries(TPL).filter(([k,t])=>!!t.staff==staff&&(!t.cat||t.cat==P.cat)&&!(t.pro&&NOPHOTO(P.cat)));
+ const list=Object.entries(TPL).filter(([k,t])=>!!t.staff==staff&&!t.off&&(!t.cat||t.cat==P.cat)&&!(t.pro&&NOPHOTO(P.cat)));
  const groups=[...new Set(list.map(group))].sort((a,b)=>(b.startsWith('Badges')-a.startsWith('Badges'))||(b.startsWith('Collection')-a.startsWith('Collection')));
  const own=(P.custom||[]);
  $('gallery').innerHTML=(own.length?'<h4>Mes designs</h4>'+own.map(d=>thumb(d.id,'★ '+d.name,d,1)).join(''):'')
@@ -2935,7 +2965,7 @@ $('gallery').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const
  P.layout=own?copy(own.layout):t.layout();P.pal={...(own?own.pal:t.pal)};if(own)P.badges=copy(own.badges||{});P.tpl=k;P.v=2;pick=null;P.base=designState();save();restyle()};
 $('catbar').onclick=e=>{const b=e.target.closest('button');if(!b||!ensureSaved())return;
  if(b.dataset.cat){useCat(b.dataset.cat);preview();return}
- const o=b.id=='allV'?'v':'h';if(!confirm(`Appliquer les designs ${o=='v'?'verticaux':'horizontaux'} à toutes les catégories ? (vos designs ★ restent dans la galerie)`))return;
+ const o='h';if(!confirm('Remettre les designs par défaut pour toutes les catégories ? (vos designs ★ restent dans la galerie)'))return;
  P.byCat=Object.fromEntries(Object.entries(CATDEF[o]).map(([c,k])=>[c,fromTpl(k)]));const d=P.byCat[P.cat];P.tpl=d.tpl;P.layout=copy(d.layout);P.pal={...d.pal};pick=null;P.base=designState();save();restyle()};
 $('saveNew').onclick=$('saveNew2').onclick=()=>saveNew();
 $('discard').onclick=()=>{if(confirm('Abandonner les modifications ?'))discard()};
