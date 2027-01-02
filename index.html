@@ -32,11 +32,19 @@ figure{margin:0 16px 0 0;display:inline-block;width:100%;max-width:560px}
 #cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(520px,100%),1fr));gap:14px;padding-bottom:16px}#cards>div{display:flex;gap:6px;content-visibility:auto;contain-intrinsic-size:auto 170px}#cards svg{width:50%;height:auto;box-shadow:0 1px 4px #0003}
  #tabs{display:flex;gap:6px;margin:10px 12px 0;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:999px}
  #tabs button{border-color:transparent;padding:9px 22px}
- body[data-tab=eleves] #tabs [data-go=eleves],body[data-tab=staff] #tabs [data-go=staff],body[data-tab=guide] #tabs [data-go=guide],body[data-tab=fields] #tabs [data-go=fields],body[data-tab=design] #tabs [data-go=design],body[data-tab=print] #tabs [data-go=print],body[data-tab=projet] #tabs [data-go=projet]{background:var(--main);color:#fff}
+ body[data-tab=eleves] #tabs [data-go=list],body[data-tab=staff] #tabs [data-go=list],body[data-tab=fields] #tabs [data-go=fields],body[data-tab=design] #tabs [data-go=design],body[data-tab=print] #tabs [data-go=print],body[data-tab=projet] #space [data-go=projet],body[data-tab=guide] #space [data-go=guide]{background:var(--main);color:#fff}
+ body[data-tab=projet] #tabs,body[data-tab=guide] #tabs{display:none}
  body[data-tab=eleves] .bar:not([data-in~=eleves]),body[data-tab=staff] .bar:not([data-in~=staff]),body[data-tab=guide] .bar,body[data-tab=fields] .bar:not([data-in~=fields]),body[data-tab=design] .bar:not([data-in~=design]),body[data-tab=print] .bar:not([data-in~=print]),body[data-tab=projet] .bar:not([data-in~=projet]){display:none}
  body[data-tab=projet] main,body[data-tab=guide] main,body[data-tab=guide] #msg,body[data-tab=guide] #who{display:none}
  #guide{display:none;margin:10px 12px;padding:8px 20px;background:var(--panel);border:1px solid var(--line);border-radius:14px;line-height:1.55;max-width:820px}body[data-tab=guide] #guide{display:block}#guide a{color:var(--main2)}
  #dirty{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 12px 0;padding:10px 14px;border-radius:12px;background:#fff3cd;color:#5c4300;border:1px solid #e0b100;position:sticky;top:6px;z-index:5}#dirty[hidden]{display:none}#delDesign[hidden]{display:none}#logocols{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}#logocols i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:2px}#kindbar button{font-size:1.05em;padding:10px 18px}#gallery h4{flex-basis:100%;margin:8px 0 0}#catbar[hidden]{display:none}
+ body[data-space=staff]{--main:#6d1f3c;--main2:#a93f62;--soft:#f8e6ec}
+ #space{display:flex;flex-wrap:wrap;gap:10px;margin:12px 12px 0;align-items:stretch}#space .sp{flex:1 1 260px;border-radius:14px;padding:12px 18px;text-align:left;border:2px solid var(--line);line-height:1.4}#space .sp b{font-size:18px;display:block}#space .sp small{font-weight:400;opacity:.8}
+ body[data-space=eleves] #space [data-go=eleves],body[data-space=staff] #space [data-go=staff]{background:linear-gradient(120deg,var(--main),var(--main2));color:#fff;border-color:transparent}#space .aside{display:flex;flex-direction:column;gap:6px;justify-content:center}
+ body[data-tab=design] #work{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,440px);align-items:start}body[data-tab=design] main{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto;grid-template-columns:1fr}
+ @media(max-width:900px){body[data-tab=design] #work{display:flex;flex-direction:column}body[data-tab=design] #work>*{width:100%}body[data-tab=design] main{position:static;order:-1;max-height:none;box-sizing:border-box}}
+ #steps{gap:14px;align-items:stretch}.step{display:flex;flex-direction:column;gap:8px;padding:12px 16px;border:2px solid var(--main);border-radius:14px;flex:1 1 220px}.step button{font-size:17px;padding:12px}.turn{align-self:center;font-weight:600;flex:0 1 200px;text-align:center}
+ #orient button{font-size:15px}#orientbar{display:flex;flex-wrap:wrap;gap:8px;flex-basis:100%}
  #who{margin:8px 12px 0;padding:8px 14px;border-radius:12px;background:var(--soft);border:1px solid var(--main2)}#who[hidden]{display:none}#list input{margin-right:8px;vertical-align:middle}#tabs{flex-wrap:wrap;border-radius:18px}body[data-tab=design] main{grid-template-columns:1fr}body[data-tab=design] #list{display:none}
  summary{cursor:pointer;list-style:none;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-weight:600}summary::-webkit-details-marker{display:none}
  details[open]{flex-basis:100%}details>div{display:flex;flex-wrap:wrap;gap:8px;padding-top:8px;align-items:center}
@@ -53,7 +61,9 @@ figure{margin:0 16px 0 0;display:inline-block;width:100%;max-width:560px}
 @media(max-width:760px){main{grid-template-columns:1fr}#list{height:35vh}#top h1{font-size:17px}#logo{height:42px}.bar{margin:6px 6px 0;padding:8px}#tabs{position:fixed;bottom:0;left:0;right:0;z-index:8;margin:0;border-radius:0;padding:4px;gap:2px;flex-wrap:nowrap;overflow-x:auto}#tabs button{flex:0 0 auto;padding:10px 9px;font-size:12px}body{padding-bottom:70px}button,select,.f{padding:9px 12px}input[data-p=text]{width:100%}}
 </style></head><body data-tab="eleves">
 <div id="top"><img id="logo" alt="Logo de l’établissement"><div><h1>Cartes scolaires</h1><small>LFI Victor Hugo – Djerba</small></div></div>
-<nav id="tabs"><button data-go="eleves">👥 Élèves</button><button data-go="staff">🧑‍💼 Personnel</button><button data-go="fields">🔗 Publipostage</button><button data-go="design">🎨 Design</button><button data-go="print">🖨️ Imprimer</button><button data-go="projet">💾 Projet</button><button data-go="guide">❓ Guide</button></nav>
+<nav id="space"><button data-go="eleves" class="sp"><b>🎓 ÉLÈVES</b><small>Cartes des élèves</small></button><button data-go="staff" class="sp"><b>🧑‍💼 PERSONNEL &amp; VISITEURS</b><small>Direction, professeurs, AED, administration, visiteurs, invités</small></button><span class="aside"><button data-go="projet">💾 Sauvegarde</button><button data-go="guide">❓ Guide</button></span></nav>
+<nav id="tabs"><button data-go="list">1 · Liste</button><button data-go="design">2 · Design</button><button data-go="print">3 · Imprimer recto puis verso</button><button data-go="fields">🔗 Champs / publipostage</button></nav>
+<div id="work"><div id="panels">
 
 <div class="bar" data-in="eleves">
 <label class="f">Importer CSV<input id="csv" type="file" accept=".csv"></label>
@@ -70,25 +80,23 @@ figure{margin:0 16px 0 0;display:inline-block;width:100%;max-width:560px}
 <select id="s_cat"><option>Professeur</option><option>AED</option><option>Direction</option><option>Administration</option><option>Visiteur</option><option>Invité</option></select>
 <input type="text" id="s_fon" placeholder="Fonction (ex. : Mathématiques)"><input type="text" id="s_num" placeholder="N° (facultatif)"><label class="f">📷 Photo<input id="s_photo" type="file" accept="image/*"></label><button class="p" id="s_add">Ajouter</button></div>
 <div class="bar" data-in="staff"><button id="s_visit">+ 10 badges visiteurs</button><button id="s_guest">+ 10 cartes invités</button><label class="f">Importer CSV personnel<input id="s_csv" type="file" accept=".csv"></label><label class="f">Photos (fichiers)<input id="s_pfiles" type="file" accept="image/*" multiple></label><label class="f">Photo de la personne sélectionnée<input id="s_one" type="file" accept="image/*"></label><button id="s_del">Supprimer la sélection</button></div>
-<div id="who" hidden>Vous travaillez sur les cartes du <b>personnel</b>. Les menus Publipostage, Design et Imprimer s’appliquent à ces cartes. Cliquez sur « Élèves » pour revenir.</div>
+<div id="who" hidden></div>
 <div class="bar" data-in="fields"><b>Fichier de données :</b><button class="p" id="link">Lier mon fichier CSV</button><span id="linked">Aucun fichier lié</span></div>
 <div class="bar" data-in="fields"><b>Nouveau champ :</b><input type="text" id="nf" placeholder="Ex. : Casier"><button id="addF">Créer le champ</button></div>
 <div class="bar" data-in="fields"><b>Placer sur la carte :</b><select id="pf"></select><select id="pside"><option value="front">Recto</option><option value="back">Verso</option></select><button id="place">Ajouter à la carte</button></div>
 <div class="bar" data-in="fields" id="values"></div>
 
 <div id="dirty" hidden>✏️ <b>Design modifié, non enregistré.</b> <button class="p" id="saveNew">Enregistrer comme nouveau design</button><button id="discard">Abandonner</button></div>
-<div class="bar" data-in="design" id="kindbar"><button data-kind="eleves">🎓 Designs élèves</button><button data-kind="staff">🧑‍💼 Designs personnel et visiteurs</button></div>
-<div class="bar" data-in="design" id="catbar" hidden><b>Design de la catégorie :</b><button data-cat="Direction">Direction</button><button data-cat="Administration">Administration</button><button data-cat="Professeur">Professeur</button><button data-cat="AED">AED</button><button data-cat="Visiteur">Visiteur</button><button data-cat="Invité">Invité</button><button id="allH">Designs par défaut</button></div>
-<div class="bar" data-in="design"><b>Modèles :</b><div id="gallery"></div><button id="saveNew2">➕ Enregistrer comme nouveau design</button><button id="delDesign">🗑️ Supprimer ce design</button></div>
+<div class="bar" data-in="design" id="catbar" hidden><b>Design de la catégorie :</b><button data-cat="Direction">Direction</button><button data-cat="Administration">Administration</button><button data-cat="Professeur">Professeur</button><button data-cat="AED">AED</button><button data-cat="Visiteur">Visiteur</button><button data-cat="Invité">Invité</button><button id="allH">Tout en horizontal</button><button id="allV">Tout en vertical</button></div>
+<div class="bar" data-in="design"><div id="orientbar"><b>Format :</b><span id="orient"><button data-or="h">▭ Horizontal</button> <button data-or="v">▯ Vertical (tour de cou)</button></span></div><div id="gallery"></div><button id="saveNew2">➕ Enregistrer comme nouveau design</button><button id="delDesign">🗑️ Supprimer ce design</button></div>
 <div class="bar" data-in="design"><b>Couleurs :</b><span id="colors"></span><span id="logocols"><b>Couleurs du logo :</b><button data-logo="#1f4e92,#d8101f,#7fa0d0" title="Bleu"><i style="background:#1f4e92"></i><i style="background:#d8101f"></i><i style="background:#7fa0d0"></i> Bleu</button><button data-logo="#c8101e,#1f4e92,#7fa0d0" title="Rouge"><i style="background:#c8101e"></i><i style="background:#1f4e92"></i><i style="background:#7fa0d0"></i> Rouge</button><button data-logo="#4f7fc0,#1f4e92,#d8101f" title="Bleu ciel"><i style="background:#4f7fc0"></i><i style="background:#1f4e92"></i><i style="background:#d8101f"></i> Bleu ciel</button><button data-logo="#2f8f35,#1f4e92,#d8101f" title="Vert"><i style="background:#2f8f35"></i><i style="background:#1f4e92"></i><i style="background:#d8101f"></i> Vert</button></span><button id="nocol">Couleurs d’origine</button></div>
 <div class="bar" data-in="design"><select id="face"><option value="front">Recto</option><option value="back">Verso</option></select>
 <button id="undo" title="Ctrl+Z">↩️ Annuler</button><button id="addT">+ Texte</button><select id="field"></select><button id="addR">+ Bande</button><label class="f">+ Image<input id="addI" type="file" accept="image/*"></label><button id="reset">Modèle d’origine</button></div>
 <div class="bar" data-in="design"><b>Logo, badges, fichiers :</b><label class="f">Logo complet (bandeau)<input id="bannerin" type="file" accept="image/*"></label><label class="f">Changer le logo<input id="logoin" type="file" accept="image/*"></label><label class="f">Dossier badges<input id="bdir" type="file" webkitdirectory multiple></label><label class="f">Badges (fichiers)<input id="bfiles" type="file" accept="image/*" multiple></label><button id="dsave">Enregistrer le design</button><label class="f">Charger un design<input id="dload" type="file" accept=".json"></label></div>
 <div class="bar" data-in="design" id="props"></div>
 
-<div class="bar" data-in="print"><b>Imprimer :</b><select id="scope"><option value="one">La carte sélectionnée</option><option value="checked">Les cartes cochées</option><option value="list">Toute la liste affichée</option></select>
-<button id="all">Aperçu du publipostage</button><button class="p" data-side="front">1. Imprimer RECTO</button><button class="p" data-side="back">2. Imprimer VERSO</button>
-</div>
+<div class="bar" data-in="print"><b id="ptitle">Cartes des élèves</b><select id="scope"><option value="one">La carte sélectionnée</option><option value="checked">Les cartes cochées</option><option value="list">Toute la liste affichée</option></select><button id="all">Aperçu recto verso</button></div>
+<div class="bar" data-in="print" id="steps"><div class="step"><b>Étape 1 · une seule face</b><span>Cartes vierges dans le chargeur</span><button class="p" data-side="front">🖨️ Imprimer le RECTO</button></div><div class="turn">➜ Retournez les cartes et remettez-les dans le chargeur</div><div class="step"><b>Étape 2 · l’autre face</b><span>Les mêmes cartes</span><button class="p" data-side="back">🖨️ Imprimer le VERSO</button></div></div>
 <div class="bar" data-in="print"><button id="checkAll">☑️ Tout cocher</button><button id="checkNone">Tout décocher</button><label><input type="checkbox" id="todo"> Non imprimées seulement</label><button id="unprint">Effacer « imprimée »</button></div>
 <div class="bar" data-in="print"><b>Réglage ZC100 :</b><label><input type="checkbox" id="rev"> Verso en ordre inverse</label><label><input type="checkbox" id="rot"> Verso tourné à 180°</label>
 <label>Décalage horizontal (mm) <input type="number" id="dx" step="0.1" min="-5" max="5" style="width:70px"></label><label>vertical <input type="number" id="dy" step="0.1" min="-5" max="5" style="width:70px"></label>
@@ -104,13 +112,13 @@ figure{margin:0 16px 0 0;display:inline-block;width:100%;max-width:560px}
 <h2>Imprimer sur la Zebra ZC100 (recto puis verso)</h2>
 <h3>Réglages</h3><ol><li>Pilote Zebra installé, ruban en place, cartes au format CR80.</li><li>Options d’impression Windows, onglet <b>Setup</b> : orientation <b>Landscape</b>. Source : <b>Input Hopper</b> (chargeur) ou <b>Manual Feed Slot</b> (carte par carte).</li><li>Fenêtre d’impression du navigateur : marges <b>Aucune</b>, échelle <b>100 %</b>, <b>Graphiques d’arrière-plan</b> activés, 1 copie.</li></ol>
 <h3>Essai à faire une fois</h3><p>Marquez une carte vierge (« dessus » et une flèche), imprimez la <b>Carte test recto</b>, rechargez, imprimez la <b>Carte test verso</b>. Notez comment vous avez rechargé la carte.</p>
-<h3>Une carte à la fois</h3><ol><li>Sélectionnez la personne et vérifiez l’aperçu.</li><li>Imprimer, « La carte sélectionnée », <b>1. Imprimer RECTO</b>.</li><li>Rechargez la carte, puis <b>2. Imprimer VERSO</b>.</li><li>Vérifiez le nom et, pour les élèves, le QR code.</li></ol>
-<h3>Une série</h3><ol><li>Essayez d’abord avec 2 cartes.</li><li>Filtrez ou cochez, puis <b>1. Imprimer RECTO</b> (100 cartes au maximum dans le chargeur).</li><li>Retirez la pile sans la mélanger et rechargez-la comme lors de l’essai.</li><li><b>2. Imprimer VERSO</b>, puis contrôlez la première et la dernière carte.</li></ol>
+<h3>Une carte à la fois</h3><ol><li>Sélectionnez la personne et vérifiez l’aperçu.</li><li>Imprimer, « La carte sélectionnée », <b>Imprimer le RECTO</b>.</li><li>Rechargez la carte, puis <b>Imprimer le VERSO</b>.</li><li>Vérifiez le nom et, pour les élèves, le QR code.</li></ol>
+<h3>Une série</h3><ol><li>Essayez d’abord avec 2 cartes.</li><li>Filtrez ou cochez, puis <b>Imprimer le RECTO</b> (100 cartes au maximum dans le chargeur).</li><li>Retirez la pile sans la mélanger et rechargez-la comme lors de l’essai.</li><li><b>Imprimer le VERSO</b>, puis contrôlez la première et la dernière carte.</li></ol>
 <h3>Problèmes</h3><ul><li>Verso à l’envers : cochez « Verso tourné à 180° ».</li><li>Verso sur le mauvais élève : cochez « Verso en ordre inverse ».</li><li>Impression décalée : réglez le décalage en mm.</li><li>Voyant Card rouge fixe : chargeur vide ; clignotant : bourrage.</li><li>Voyant Ribbon ambre : ruban bientôt vide.</li><li>Voyant Cleaning ambre clignotant : Printing Preferences, Help &amp; Support, Clean Now.</li></ul>
 <p>Source : <a href="https://www.zebra.com/content/dam/zebra_new_ia/en-us/manuals/printers/card/zc100-zc300/zc100-zc300-ug-en.pdf" target="_blank" rel="noopener">guide Zebra ZC100/ZC300</a></p>
 </section>
 <p id="msg"></p>
-<main><div id="list"></div><div id="prev"></div></main>
+</div><main><div id="list"></div><div id="prev"></div></main></div>
 <div id="view" hidden><p><button id="close">Fermer l’aperçu</button> <b id="count"></b></p><div id="cards"></div></div>
 <div id="print"></div>
 <script>//---------------------------------------------------------------------
@@ -2484,7 +2492,7 @@ function qr(v,e){
 const img=(href,e,f)=>`<image href="${esc(href)}" x="${+e.x}" y="${+e.y}" width="${+e.w}" height="${+e.h}" preserveAspectRatio="${f}"/>`;
 const box=(e,f)=>`<rect x="${+e.x}" y="${+e.y}" width="${+e.w}" height="${+e.h}" rx="${+e.rx||0}" fill="${f}"/>`;
 function draw(e,r,edit){
- if(e.si&&!met(e,r))return edit&&!STATUS.test(e.src)&&!/^(Classe|Numero)/.test(e.si)?`<rect x="${+e.x}" y="${+e.y}" width="${+e.w}" height="${+e.h}" fill="none" stroke="#999" stroke-dasharray="8 6"/>`:'';
+ if(e.si&&!met(e,r))return edit&&!STATUS.test(e.src)&&!/^(Classe|Numero|Fonction)/.test(e.si)?`<rect x="${+e.x}" y="${+e.y}" width="${+e.w}" height="${+e.h}" fill="none" stroke="#999" stroke-dasharray="8 6"/>`:'';
  if(e.t=='rect')return e.sc?box(e,paint(e.c,r)).replace('/>',` stroke="${paint(e.sc,r)}" stroke-width="${+e.sw||4}"/>`):box(e,paint(e.c,r));
  if(e.t=='path')return `<path d="${esc(e.d)}" transform="translate(${+e.x} ${+e.y})" fill="${paint(e.c,r)}"/>`;
  if(e.t=='img')return img(asset(e.src),e,'xMidYMid meet');
@@ -2570,7 +2578,7 @@ async function open(p){
  $('proj').innerHTML=projects.map(x=>`<option value="${esc(x.id)}" ${x===P?'selected':''}>${esc(x.name)}</option>`).join('');
  if(P.tint){P.pal={...P.pal,c1:P.tint};delete P.tint}$('rev').checked=!!P.rev;gallery();colors();fieldLists();status(link&&link.pid==P.id?`Lié à ${link.handle.name}`:'Aucun fichier lié');$('logo').src=asset('logo1');$('field').innerHTML='<option value="">Insérer un champ…</option>'+Object.keys(P.rows[0]||{Nom:1,Prenom:1,Classe:1}).map(k=>`<option>${esc(k)}</option>`).join('');props();$('q').value='';
  $('cls').innerHTML=`<option value="">${p.kind=='staff'?'Toutes les catégories':'Toutes les classes'}</option>`+[...new Set(P.rows.map(r=>r.Classe))].sort().map(c=>`<option>${esc(c)}</option>`).join('');
- migrate();initCats();toHorizontal();gallery();dirtyBar();$('who').hidden=p.kind!='staff';$('dx').value=P.cal?.dx||0;$('dy').value=P.cal?.dy||0;$('rot').checked=!!P.cal?.rot;
+ migrate();initCats();gallery();dirtyBar();document.body.dataset.space=p.kind=='staff'?'staff':'eleves';$('dx').value=P.cal?.dx||0;$('dy').value=P.cal?.dy||0;$('rot').checked=!!P.cal?.rot;
  list();
 }
 async function add(p){projects.push(p);P=p;await save();await open(p)}
@@ -2825,7 +2833,7 @@ function useCat(c){
  P.byCat[P.cat]={tpl:P.tpl,layout:P.layout,pal:P.pal};
  const d=P.byCat[c]||fromTpl(CATDEF.h[c]);
  P.cat=c;P.tpl=d.tpl;P.layout=copy(d.layout);P.pal={...d.pal};pick=null;P.base=designState();save();gallery();colors();props()}
-function catBar(){document.querySelectorAll('[data-kind]').forEach(b=>b.classList.toggle('p',(b.dataset.kind=='staff')==(P.kind=='staff')));$('catbar').hidden=P.kind!='staff';document.querySelectorAll('[data-cat]').forEach(b=>b.classList.toggle('p',b.dataset.cat==P.cat))}
+function catBar(){document.body.dataset.space=P.kind=='staff'?'staff':'eleves';$('ptitle').textContent=P.kind=='staff'?'Cartes du personnel et des visiteurs':'Cartes des élèves';$('catbar').hidden=P.kind!='staff';document.querySelectorAll('[data-cat]').forEach(b=>b.classList.toggle('p',b.dataset.cat==P.cat))}
 // ---- Collection Pro : 10 verticaux (P01-P10) et 10 horizontaux (P11-P20)
 (()=>{
 const NV='#0f1b35',OR='#b8933d',GR='#5b6275',WH='#ffffff',LN='#dfe2e8';
@@ -2909,16 +2917,6 @@ H('P29','19 · Cartouche',{},()=>[HLOGO(),RC(0,152,1012,486,'#f6f2e9'),RC(0,152,
 H('P30','20 · Équerre',{},()=>[HLOGO(),RC(0,154,18,484,'@c3'),RC(0,620,1012,18,'@c3'),RC(18,154,8,466,'@Couleur'),RC(26,612,986,8,'@Couleur'),PH(62,188,258,340,10),nom(364,276,62,{m:600}),pre(364,336,42,{m:600}),fn(364,394,30,{m:600}),cat(364,490,34,{m:600}),an(364,572)],
  ()=>[HLOGO(),RC(0,154,18,484,'@c3'),RC(0,620,1012,18,'@c3'),RC(18,154,8,466,'@Couleur'),RC(26,612,986,8,'@Couleur')]);
 })();
-const TWIN={V1:'W1',V2:'W2',V3:'W3',V4:'W4',V5:'W5',Y1:'X1',Y2:'X2'};
-for(let i=1;i<=10;i++)TWIN['P'+String(i).padStart(2,'0')]='P'+(i+10);
-for(const k in TWIN)TPL[k].off=1;
-function toHorizontal(){
- if(P.kind!='staff'||!P.byCat)return;
- let changed=0;
- for(const [c,d] of Object.entries(P.byCat))if(c!=P.cat&&TWIN[d.tpl]){P.byCat[c]=fromTpl(TWIN[d.tpl]);changed=1}
- if(TWIN[P.tpl]){if(isDirty())keepDesign('Design non enregistré',{layout:P.layout,pal:P.pal||{},badges:P.badges});
-  const d=fromTpl(TWIN[P.tpl]);P.tpl=d.tpl;P.layout=d.layout;P.pal=d.pal;P.base=designState();changed=1}
- if(changed)save()}
 // ---- cartes élèves verticales, aux couleurs du logo (c1 bleu, c2 rouge, c3 bleu ciel)
 (()=>{
 const WH='#ffffff', GR='#5b6275', INK='#14213d', S={f:'serif'}, mid={a:'middle'};
@@ -2979,11 +2977,13 @@ function ensureSaved(){
  return false}
 function dirtyBar(){$('dirty').hidden=!isDirty()||document.body.dataset.tab=='print'}
 const SAMPLE={Nom:'EXEMPLE',Prenom:'Alice',Classe:'4e A',QR:'DEMO-0001',BadgeExterne:'',BadgeDP:'oui',Sortie:'Sortie autorisée'};
+let orient=null;
 function gallery(){
+ const o=orient||(vert()?'v':'h');document.querySelectorAll('[data-or]').forEach(b=>b.classList.toggle('p',b.dataset.or==o));
  const staff=P.kind=='staff',who=staff?demo(P.cat||'Professeur'):SAMPLE,now=P.tpl||'classique',mine=P.badges;
  const thumb=(k,name,d,own)=>{P.badges=own?d.badges:mine;const s=card('front',who,0,d);P.badges=mine;return `<button data-t="${esc(k)}" class="${now==k?'on':''}">${s}${esc(name)}</button>`};
  const group=([k,t])=>t.g||(!staff?'Horizontales':t.cat?'Badges '+t.cat.toLowerCase():/^[VW]\d/.test(k)?'Signature':'Classiques');
- const list=Object.entries(TPL).filter(([k,t])=>!!t.staff==staff&&!t.off&&(!t.cat||t.cat==P.cat)&&!(t.pro&&NOPHOTO(P.cat)));
+ const list=Object.entries(TPL).filter(([k,t])=>!!t.staff==staff&&(t.layout().vertical?'v':'h')==o&&(!t.cat||t.cat==P.cat)&&!(t.pro&&NOPHOTO(P.cat)));
  const groups=[...new Set(list.map(group))].sort((a,b)=>(b.startsWith('Badges')-a.startsWith('Badges'))||(/^(Collection|Vertic)/.test(b)-/^(Collection|Vertic)/.test(a)));
  const own=(P.custom||[]);
  $('gallery').innerHTML=(own.length?'<h4>Mes designs</h4>'+own.map(d=>thumb(d.id,'★ '+d.name,d,1)).join(''):'')
@@ -2998,12 +2998,11 @@ $('gallery').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const
  if(!ensureSaved())return;
  const own=(P.custom||[]).find(d=>d.id==k),t=TPL[k];if(!own&&!t)return;
  P.layout=own?copy(own.layout):t.layout();P.pal={...(own?own.pal:t.pal)};if(own)P.badges=copy(own.badges||{});P.tpl=k;P.v=2;pick=null;P.base=designState();save();restyle()};
-$('kindbar').onclick=async e=>{const b=e.target.closest('[data-kind]');if(!b||(b.dataset.kind=='staff')==(P.kind=='staff')||!ensureSaved())return;
- await goTab(b.dataset.kind);document.body.dataset.tab='design';pick=null;props();preview();dirtyBar()};
 $('catbar').onclick=e=>{const b=e.target.closest('button');if(!b||!ensureSaved())return;
  if(b.dataset.cat){useCat(b.dataset.cat);preview();return}
- const o='h';if(!confirm('Remettre les designs par défaut pour toutes les catégories ? (vos designs ★ restent dans la galerie)'))return;
+ const o=b.id=='allV'?'v':'h';if(!confirm(`Appliquer les designs ${o=='v'?'verticaux':'horizontaux'} à toutes les catégories ? (vos designs ★ restent dans la galerie)`))return;orient=o;
  P.byCat=Object.fromEntries(Object.entries(CATDEF[o]).map(([c,k])=>[c,fromTpl(k)]));const d=P.byCat[P.cat];P.tpl=d.tpl;P.layout=copy(d.layout);P.pal={...d.pal};pick=null;P.base=designState();save();restyle()};
+$('orient').onclick=e=>{const b=e.target.closest('[data-or]');if(!b)return;orient=b.dataset.or;gallery()};
 $('saveNew').onclick=$('saveNew2').onclick=()=>saveNew();
 $('discard').onclick=()=>{if(confirm('Abandonner les modifications ?'))discard()};
 $('delDesign').onclick=()=>{const d=(P.custom||[]).find(d=>d.id==P.tpl);if(!d||!confirm(`Supprimer le design « ${d.name} » ?`))return;
@@ -3040,7 +3039,13 @@ $('load').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!
    if(!old||confirm('Remplacer le personnel actuel par celui de la sauvegarde ?')){const s=await unpack({...p.staff,kind:'staff'});if(old)await drop(old);projects.push(s.n);await req(store('p','readwrite').put(s.n));extra=`, ${s.n.rows.length} personnel(s)`;more=s.count}}
   const {n,count}=await unpack(p);await add(n);if(p.theme!==undefined){setTheme(p.theme);try{localStorage.theme=p.theme}catch{}}
   say(`Restauré : ${n.rows.length} ${n.kind=='staff'?'personnes':'élèves'}${extra}, ${count+more} photos.`)}catch{alert('Fichier non valide ou espace insuffisant')}};
-$('tabs').onclick=async e=>{const t=e.target.dataset.go;if(!t)return;const from=document.body.dataset.tab;if(['design','fields'].includes(from)&&!['design','fields'].includes(t)&&!ensureSaved())return;await goTab(t);document.body.dataset.tab=t;pick=null;props();preview();dirtyBar()};
+const STEPS=['design','fields','print'];
+$('tabs').onclick=$('space').onclick=async e=>{const b=e.target.closest('[data-go]');if(!b)return;let t=b.dataset.go;const from=document.body.dataset.tab;
+ const cur=P.kind=='staff'?'staff':'eleves';
+ if(t=='list')t=cur;
+ const other=(t=='eleves'||t=='staff')&&t!=cur, keep=other&&STEPS.includes(from);
+ if((other||['design','fields'].includes(from)&&!['design','fields'].includes(t))&&!ensureSaved())return;
+ await goTab(t);document.body.dataset.tab=keep?from:t;pick=null;orient=null;gallery();props();preview();dirtyBar()};
 const columns=()=>[...new Set(P.rows.flatMap(Object.keys))].filter(k=>k!='_m');
 function csvText(rows){const keys=columns(),q=v=>/[;"\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
  return [keys,...rows.map(r=>keys.map(k=>String(r[k]??'')))].map(l=>l.map(q).join(';')).join('\r\n')}

@@ -14,6 +14,9 @@ Application web pour créer des cartes d'élèves (format CR80) : éditeur de de
 ## Personnel et visiteurs
 Menu « Personnel » : professeurs, AED, direction, administration, visiteurs. Cinq modèles « Signature » horizontaux pour le personnel et l’administration, plus douze modèles horizontaux sans QR code (dix avec le logo complet et les deux anciens). Douze modèles élèves.
 
+## Organisation
+Deux espaces (Élèves ; Personnel et visiteurs), chacun : Liste, Design, Imprimer le recto puis le verso. Format horizontal ou vertical dans Design.
+
 ## Designs
 Élèves : 8 cartes verticales aux couleurs du logo, en plus des modèles horizontaux. Designs élèves et personnel séparés.
 Collection Pro : 20 modèles horizontaux pour le personnel.
